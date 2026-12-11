@@ -30,7 +30,7 @@ Under Build and deployment, choose Deploy from a branch.
 
 Select main and /(root).
 
-Your site will publish at https://adityadave2008.github.io/.
+Your site will publish at https://adityadave2008.github.io/aditya-portfolio/
 
 Option B: Keep your existing project-site structure
 
