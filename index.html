@@ -6,12 +6,12 @@
 <meta name="description" content="Aditya Dave’s portfolio of hardware prototypes, published iPad apps and AI reliability research.">
 <style>
 *{box-sizing:border-box}
-:root{--bg:#f5f5fa;--ink:#16151d;--dim:#565563;--violet:#6540e9;--line:#1e143324;--glass:#f5f5fae6;color-scheme:light}
-.dark{--bg:#14131c;--ink:#fafaff;--dim:#c4bfd1;--violet:#b29afa;--line:#ffffff33;--glass:#14131ce6;color-scheme:dark}
+:root{--bg:#ffffff;--ink:#09213b;--dim:#435e76;--blue:#0064b7;--line:#153d6426;--glass:#ffffffe6;color-scheme:light}
+.dark{--bg:#061b2c;--ink:#f0faff;--dim:#b7d4eb;--blue:#80cdff;--line:#ffffff33;--glass:#061b2ce6;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
 a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}
 button{background:none;border:0;padding:0}
-a:hover,button:hover{color:var(--violet)}
+a:hover,button:hover{color:var(--blue)}
 .wrap{width:min(86%,1320px);margin:auto}
 header{position:fixed;top:0;width:100%;background:var(--glass);backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid var(--line)}
 nav,.row,footer,.filters{display:flex;align-items:center;gap:26px}
@@ -19,19 +19,19 @@ nav{height:72px;font-size:14px;font-weight:600}
 .logo{margin-right:auto;display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:-.6px}
 .mark{width:40px;height:32px}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:19px;background:var(--ink);color:var(--bg);padding:14px 23px;border-radius:40px;font-size:15px;font-weight:600;transition:.25s}
-.pill:hover{background:#6741ec;color:white;transform:translateY(-2px)}
+.pill:hover{background:#0068c6;color:white;transform:translateY(-2px)}
 nav .pill{padding:9px 18px;font-size:14px}
 #theme{font-size:23px}
 #story{height:360svh}
-.stage{height:100svh;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse 45% 62% at 74% 52%,#9673ff35,transparent)}
+.stage{height:100svh;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse 45% 62% at 74% 52%,#56bcff55,transparent)}
 .stage>.wrap{height:100%;position:relative}
 .copy{position:absolute;top:50%;transform:translateY(-48%);width:52%}
-small,.label{font:600 12px/1.5 monospace;letter-spacing:1.35px;text-transform:uppercase;color:var(--violet)}
+small,.label{font:600 12px/1.5 monospace;letter-spacing:1.35px;text-transform:uppercase;color:var(--blue)}
 .label{display:flex;align-items:center;gap:12px}
 .label:before{content:'';width:28px;height:2px;background:currentColor}
 h1,h2,h3,p{margin:0}
 h1{font-size:min(9.6vw,152px);line-height:.87;letter-spacing:-.083em;margin: .21em 0 .24em -.055em}
-em{color:var(--violet);font-style:normal}
+em{color:var(--blue);font-style:normal}
 p{color:var(--dim);max-width:46ch}
 .copy p{font-size:clamp(18px,1.5vw,23px);line-height:1.45;letter-spacing:-.025em;max-width:37ch}
 .row{margin-top:32px;font-weight:600;font-size:15px}
@@ -40,10 +40,10 @@ p{color:var(--dim);max-width:46ch}
 @keyframes float{50%{transform:translateY(-8px)}}
 .bottom{position:absolute;bottom:4%;width:100%;display:flex;align-items:center;justify-content:space-between}
 .bottom small,.bottom a{color:var(--dim);font:12px monospace;letter-spacing:1px;text-transform:uppercase}
-.bottom a span{font-size:18px;margin-right:10px;color:var(--violet)}
+.bottom a span{font-size:18px;margin-right:10px;color:var(--blue)}
 #steps{display:flex;gap:6px}
 #steps button{width:34px;height:36px;background:linear-gradient(var(--line),var(--line)) center/100% 3px no-repeat}
-#steps [aria-current=true]{background-image:linear-gradient(var(--violet),var(--violet))}
+#steps [aria-current=true]{background-image:linear-gradient(var(--blue),var(--blue))}
 h2{font-size:clamp(44px,5.6vw,88px);line-height:1;letter-spacing:-.07em;margin:20px 0 30px}
 [hidden]{display:none!important}
 .block{padding:100px 0;border-top:1px solid var(--line);scroll-margin-top:50px}
@@ -57,19 +57,12 @@ strong,h3{font-size:clamp(23px,2.3vw,36px);letter-spacing:-.045em;line-height:1.
 .item b{font-size:26px;text-align:center}
 .entry{scroll-margin-top:80px;grid-template-columns:25% 1fr;align-items:start;gap:12px}
 .entry p{margin-top:12px;max-width:65ch}
-.entry a,dialog a{color:var(--violet);display:inline-block;margin-top:14px;font-weight:bold}
-dialog{width:min(92%,700px);background:var(--bg);color:var(--ink);border:0;border-radius:26px;padding:clamp(24px,4vw,55px);max-height:86svh}
-dialog::backdrop{background:#12102699;backdrop-filter:blur(8px)}
-dialog h2{font-size:clamp(36px,4vw,56px)}
-dialog p{max-width:none;margin:15px 0}
-dialog img{width:100%;border-radius:12px}
-dialog button{float:right;font-size:28px;line-height:1}
-body:has(dialog[open]){overflow:hidden}
+.entry a,dialog a{color:var(--blue);display:inline-block;margin-top:14px;font-weight:bold}
 .tag{display:inline-block;margin:4px 3px 4px 0}
 footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px}
 footer a:first-of-type{margin-left:auto}
 @media(max-width:760px){
-nav{height:60px;gap:16px}nav a:nth-child(3),.logo span{display:none}
+nav{height:60px;gap:16px}.logo span{display:none}
 nav .pill{padding:7px 13px;gap:7px}
 .copy{top:13%;width:100%;transform:none}
 h1{font-size:15vw;margin:.34em 0}
@@ -79,7 +72,7 @@ h1 br{display:none}
 .pill{padding:11px 18px;font-size:14px}
 .label,small{font-size:10px}
 #device{left:50%;top:68%;width:min(95vw,47svh)}
-.stage{background:radial-gradient(ellipse 68% 34% at 50% 69%,#997aff38,transparent)}
+.stage{background:radial-gradient(ellipse 68% 34% at 50% 69%,#70caff63,transparent)}
 .bottom{bottom:1.5%}.bottom small{display:none}.bottom a{font-size:10px}
 h2{font-size:38px;margin:12px 0 16px}
 .item{grid-template-columns:1fr auto;gap:8px}.item strong{grid-row:2;grid-column:1}.item b{grid-row:2;grid-column:2}.item span{text-align:right}
@@ -91,28 +84,90 @@ footer{gap:12px;font-size:12px}
 @media(max-height:560px){.stage{height:570px}#story{height:auto}.copy{top:88px;transform:none}#device{width:215px;top:72%}}
 @media(max-height:560px) and (min-width:761px){#device{top:53%;width:430px}h1{font-size:98px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#story{height:auto}.stage{position:relative}}
+:root{--ice:#eaf6ff;--blue:#0065b3}
+.dark{--ice:#0e314c;--blue:#8dd5ff}
+#press{cursor:pointer;pointer-events:visiblePainted;touch-action:manipulation}
+#press:hover{filter:brightness(1.07)}
+#tryKey{font:inherit;text-transform:uppercase;letter-spacing:1px;color:var(--blue)}
+#theme{display:grid;place-items:center}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.menu{position:relative}
+.menu summary,.fly a,.fly button{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.menu summary:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+details[open]>summary:after{transform:translateY(1px) rotate(225deg)}
+.menu[open]>summary,.menu summary:hover,.project[open] summary{color:var(--blue)}
+.fly{position:absolute;top:calc(100% + 19px);right:-18px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:9px;width:255px;box-shadow:0 18px 56px #08457824;max-height:74svh;overflow:auto}
+.fly a,.fly summary,.fly button{padding:12px 14px;width:100%;border-radius:12px;text-align:left}
+.fly details button{padding-left:27px;font-weight:400}
+.fly :is(summary,a,button):hover,.fly details[open]{background:var(--ice);border-radius:12px}
+.project{scroll-margin-top:86px}
+.item b{background:var(--ice);color:var(--blue);border-radius:50%;transition:transform .25s}
+.project[open] .item b{transform:rotate(45deg)}
+.info{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;padding:12px 0 46px;align-items:start}
+.info h3{font-size:23px}
+.info p{margin:16px 0;max-width:60ch}
+.info .tag{font-size:12px;padding:6px 11px}
+.visual{background:radial-gradient(ellipse at top right,#48bfff44,transparent 75%),var(--ice);border:1px solid var(--line);border-radius:24px;padding:32px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:295px;text-align:center}
+.visual strong{font-size:clamp(30px,4vw,62px);color:var(--blue);letter-spacing:-.065em}
+.visual span{font-size:14px;color:var(--dim)}
+.visual img{width:100%;max-height:310px;object-fit:contain;border-radius:14px}
+.visual .pill{margin-top:17px;font-size:14px}
+.leds{background:radial-gradient(circle,#eaffff 10%,#23c7ff 24%,#0070c4 38%,transparent 45%) 0 center/12.5% 100%;width:88%;height:46px;background-color:#07243c;border-radius:10px;margin:22px auto;box-shadow:0 10px 28px #089ff944}
+@media(prefers-reduced-motion:no-preference){
+details[open]>.info,details[open]>.fly,.fly details[open] button{animation:appear .3s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(-9px)}}
+}
+@media(max-width:850px){
+nav.wrap{width:94%;gap:clamp(10px,3vw,22px);font-size:13px}
+nav .logo span{display:none}
+.menu{position:static}.fly{top:100%;right:3%;width:min(94%,350px)}
+.menu summary{gap:6px}
+nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
+.mark{width:33px}
+.info{grid-template-columns:100%;gap:22px}.visual{grid-row:1}
+.visual{min-height:210px}
+.item b{width:36px;height:36px;line-height:36px;justify-self:end}
+}
+@media(max-width:760px){
+.bottom small{display:block;font-size:10px}
+.bottom a{font-size:0}.bottom a span{margin:0;font-size:22px}
+#steps button{width:26px}
+.copy p{max-width:46ch}
+.copy h2 br{display:none}
+#device{top:69%;width:min(92vw,44svh)}
+}
+@media(max-width:380px){nav.wrap{gap:9px;font-size:12px}nav .pill{padding:6px 9px}.mark{width:27px}}
+@media(max-width:760px) and (max-height:740px){#device{top:72%;width:37svh}.copy p{font-size:14px}.copy h2{font-size:30px}.copy{top:12%}.row{margin-top:12px}}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
-<header><nav class="wrap"><a class="logo" href="#top"><svg class="mark"><use href="#ad"/></svg><span>Aditya Dave</span></a><a href="#work">Work</a><a href="#about">About</a><button id="theme" aria-label="Toggle dark theme"><svg width="19" height="19" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button><a class="pill" href="#contact">Contact <span>↗</span></a></nav></header>
+<header><nav class="wrap"><a class="logo" href="#top"><svg class="mark"><use href="#ad"/></svg><span>Aditya Dave</span></a><details class="menu"><summary>Work</summary><div class="fly">
+<a href="#work">All projects <b>↓</b></a>
+<details><summary>Hardware</summary><button data-project="0">TAPELLE</button><button data-project="1">Textbook stand</button><button data-project="6">NeoPixel build</button><button data-project="7">Embedded sensors</button></details>
+<details><summary>Apps & software</summary><button data-project="3">Odontiv</button><button data-project="4">Chef’s Ledger</button><button data-project="2">KairoAI</button></details>
+<button data-project="5">ClearPolicy research</button></div></details>
+<details class="menu"><summary>About</summary><div class="fly"><a href="#about">Overview</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a></div></details>
+<details class="menu"><summary>Links</summary><div class="fly"><a id="cv">Résumé <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://github.com/AdityaDave2008">GitHub <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a id="report">Research paper <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></details>
+<button id="theme" aria-label="Toggle dark theme"><svg width="19" height="19" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button><a class="pill" href="#contact">Contact</a></nav></header>
 <main id="top">
 <section id="story"><div class="stage"><div class="wrap">
 <div class="copy">
 <div class="scene"><div class="label">Electrical & Computer Engineering</div>
 <h1>Aditya <br>Dave<em>.</em></h1>
-<p>I build iPad apps, prototype hardware, and study where AI gets things wrong.</p>
-<div class="row"><a class="pill" href="#work">Explore work ↓</a><a href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a></div></div>
+<p>I’m an engineering student who builds hardware and iPad apps. One project started with a question about typing with long nails.</p>
+<div class="row"><a class="pill" href="#work">Explore work ↓</a><a href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></div>
 <div class="scene" hidden><small>TAPELLE concept / 01 &nbsp; User research</small><h2>Where does a<br> fingertip land<em>?</em></h2><p>With long nails, a nail can reach the keyboard before the fingertip does. I asked people how nail length and shape change the way they type.</p></div>
 <div class="scene" hidden><small>TAPELLE concept / 02 &nbsp; Design question</small><h2>Room for<br> the nail<em>.</em></h2><p>Can I give the nail more clearance while keeping the key easy to press? I’m exploring that question before committing to a key shape.</p></div>
-<div class="scene" hidden><small>TAPELLE concept / 03 &nbsp; Next step</small><h2>Test the fit<em>.</em></h2><p>I plan to model a key in FreeCAD, print a prototype, and compare comfort and typing errors against a standard keyboard.</p><div class="row"><a class="pill" href="#work">All projects ↓</a></div></div>
+<div class="scene" hidden><small>TAPELLE concept / 03 &nbsp; Next step</small><h2>Test the fit<em>.</em></h2><p>A key can look right in FreeCAD and still feel awkward to type on. Comfort and typing accuracy are the two things I want to measure.</p><div class="row"><a class="pill" href="#work">All projects ↓</a></div></div>
 </div>
-<svg id="device" viewBox="0 0 600 600" role="img" aria-label="Concept illustration of a violet keycap, stem, copper spring and translucent switch housing">
+<svg id="device" viewBox="0 0 600 600" role="group" aria-label="Concept illustration of a blue keycap, stem, copper spring and translucent switch housing">
 <defs>
-<linearGradient id="vio"><stop stop-color="#7851f0"/><stop offset=".06" stop-color="#6542dc"/><stop offset=".53" stop-color="#4823bc"/><stop offset=".59" stop-color="#8862ff"/><stop offset=".65" stop-color="#582bd7"/><stop offset="1" stop-color="#351697"/></linearGradient>
-<linearGradient id="face" x2=".8" y2="1"><stop stop-color="#dbceff"/><stop offset=".32" stop-color="#a78aff"/><stop offset="1" stop-color="#6a38f6"/></linearGradient>
-<linearGradient id="glass"><stop stop-color="#9992b8"/><stop offset=".06" stop-color="#fff"/><stop offset=".14" stop-color="#bab6d6"/><stop offset=".51" stop-color="#827e9d"/><stop offset=".56" stop-color="#fff"/><stop offset=".61" stop-color="#bcb9d9"/><stop offset=".92" stop-color="#6e688e"/><stop offset="1" stop-color="white"/></linearGradient>
+<linearGradient id="ocean"><stop stop-color="#70c7ff"/><stop offset=".06" stop-color="#399aed"/><stop offset=".53" stop-color="#0a6ac5"/><stop offset=".59" stop-color="#71cfff"/><stop offset=".65" stop-color="#1588e8"/><stop offset="1" stop-color="#0053aa"/></linearGradient>
+<linearGradient id="face" x2=".8" y2="1"><stop stop-color="#ddffff"/><stop offset=".32" stop-color="#89d7ff"/><stop offset="1" stop-color="#2798f1"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#86acc7"/><stop offset=".06" stop-color="#fff"/><stop offset=".14" stop-color="#bbd7ed"/><stop offset=".51" stop-color="#6694b1"/><stop offset=".56" stop-color="#fff"/><stop offset=".61" stop-color="#b9e0ff"/><stop offset=".92" stop-color="#537e9e"/><stop offset="1" stop-color="white"/></linearGradient>
 <linearGradient id="gold"><stop stop-color="#7b3916"/><stop offset=".2" stop-color="#ffb55b"/><stop offset=".32" stop-color="#fff4cc"/><stop offset=".54" stop-color="#b05c24"/><stop offset=".77" stop-color="#ffca81"/><stop offset="1" stop-color="#86431c"/></linearGradient>
-<radialGradient id="shadow"><stop stop-color="#301577" stop-opacity=".36"/><stop offset="1" stop-color="#372277" stop-opacity="0"/></radialGradient>
-<g id="plate" stroke="#fff" stroke-width="2"><path fill="url(#glass)" d="M133 0V46Q133 56 147 63L298 137Q316 146 336 134L462 59Q470 54 470 43V0Z"/><path fill="#e9e7fb" d="M144 -12 267 -83Q286 -94 306 -85L459 -13Q482 0 459 14L335 88Q316 99 296 89L144 15Q121 3 144 -12Z"/></g>
+<radialGradient id="shadow"><stop stop-color="#004e93" stop-opacity=".36"/><stop offset="1" stop-color="#145989" stop-opacity="0"/></radialGradient>
+<g id="plate" stroke="#fff" stroke-width="2"><path fill="url(#glass)" d="M133 0V46Q133 56 147 63L298 137Q316 146 336 134L462 59Q470 54 470 43V0Z"/><path fill="#e2f4ff" d="M144 -12 267 -83Q286 -94 306 -85L459 -13Q482 0 459 14L335 88Q316 99 296 89L144 15Q121 3 144 -12Z"/></g>
 </defs>
 <ellipse cx="310" cy="554" rx="232" ry="43" fill="url(#shadow)"/>
 <g id="camera"><g id="float">
@@ -121,29 +176,29 @@ footer{gap:12px;font-size:12px}
 <use href="#plate" y="360"/>
 <use href="#plate" y="344" opacity=".74"/>
 <g transform="matrix(1 .48 -1 .58 288 266)">
-<rect x="0" y="0" width="161" height="140" rx="12" fill="#52487b" stroke="#b7b3cd" stroke-width="7"/>
-<rect x="12" y="13" width="137" height="116" rx="10" fill="#26213e"/>
+<rect x="0" y="0" width="161" height="140" rx="12" fill="#285c87" stroke="#b2cfe6" stroke-width="7"/>
+<rect x="12" y="13" width="137" height="116" rx="10" fill="#102c49"/>
 <path d="M22 100V24H110M130 36V110H70" fill="none" stroke="url(#gold)" stroke-width="12"/>
 </g>
-<ellipse cx="300" cy="346" rx="65" ry="33" fill="#131026"/>
+<ellipse cx="300" cy="346" rx="65" ry="33" fill="#061e32"/>
 </g>
 <g id="spring"></g>
 <g id="housing">
 <use href="#plate" transform="translate(31 -24) scale(.9) translate(0 307)" opacity=".85"/>
 <path fill="url(#glass)" stroke="white" stroke-width="3" d="M185 251 204 196 397 187 419 249 311 313Z"/>
-<path fill="#eeeaff" stroke="white" stroke-width="3" d="M204 196 291 146 397 187 310 244Z"/>
-<path fill="#302858" d="M234 193 292 161 364 190 308 225Z"/>
-<g fill="url(#vio)"><path d="M248 191V145L348 139V192L308 216Z"/><path d="M269 154V113H327V160L307 174Z"/></g>
+<path fill="#e8faff" stroke="white" stroke-width="3" d="M204 196 291 146 397 187 310 244Z"/>
+<path fill="#183d5f" d="M234 193 292 161 364 190 308 225Z"/>
+<g fill="url(#ocean)"><path d="M248 191V145L348 139V192L308 216Z"/><path d="M269 154V113H327V160L307 174Z"/></g>
 </g>
-<g id="cap">
-<path fill="url(#vio)" stroke="#5631cf" d="M126 126Q127 106 155 92L423 92Q463 99 466 127L498 214Q505 237 479 253L345 333Q319 349 286 334L111 251Q91 241 98 217Z"/>
-<path fill="url(#face)" stroke="#cdbeff" stroke-width="3" d="M144 111 258 49Q281 36 307 46L447 104Q482 120 451 140L337 208Q315 222 284 208L145 144Q112 129 144 111Z"/>
+<g id="cap"><g id="press" role="button" tabindex="0" aria-label="Press keycap to hear a switch click">
+<path fill="url(#ocean)" stroke="#1879bf" d="M126 126Q127 106 155 92L423 92Q463 99 466 127L498 214Q505 237 479 253L345 333Q319 349 286 334L111 251Q91 241 98 217Z"/>
+<path fill="url(#face)" stroke="#d6f6ff" stroke-width="3" d="M144 111 258 49Q281 36 307 46L447 104Q482 120 451 140L337 208Q315 222 284 208L145 144Q112 129 144 111Z"/>
 <use href="#ad" x="0" y="0" width="100" height="70" color="white" transform="matrix(.99 .44 -.86 .5 279 86)"/>
-<path d="M105 239 287 326Q319 341 344 326L494 236" fill="none" stroke="#ac91ff" opacity=".38" stroke-width="2"/>
-</g></g></g>
-<g id="pin" visibility="hidden"><path d="M0 0 64 -65" fill="none" stroke="currentColor" stroke-width="1.5"/><circle r="9" fill="#6841e8" stroke="white" stroke-width="4"/><rect x="49" y="-94" width="156" height="37" rx="18" fill="var(--ink)"/><text id="note" x="61" y="-69" fill="var(--bg)" font-family="monospace" font-size="19" font-weight="bold"></text></g>
+<path d="M105 239 287 326Q319 341 344 326L494 236" fill="none" stroke="#9feaff" opacity=".38" stroke-width="2"/>
+</g></g></g></g>
+<g id="pin" visibility="hidden"><path d="M0 0 64 -65" fill="none" stroke="currentColor" stroke-width="1.5"/><circle r="9" fill="#007ccb" stroke="white" stroke-width="4"/><rect x="49" y="-94" width="156" height="37" rx="18" fill="var(--ink)"/><text id="note" x="61" y="-69" fill="var(--bg)" font-family="monospace" font-size="19" font-weight="bold"></text></g>
 </svg>
-<div class="bottom"><a id="advance" href="#work"><span>↓</span> Scroll to explore</a><div id="steps"></div><small>TAPELLE &nbsp; / &nbsp; Concept illustration</small></div>
+<div class="bottom"><a id="advance" href="#work"><span>↓</span> Scroll to explore</a><div id="steps"></div><small><button id="tryKey">Press the keycap</button></small></div>
 </div></div></section>
 <section id="work" class="wrap block"><small>Project index / 08</small><h2>Selected work<em>.</em></h2><div class="filters"></div><div id="list"></div></section>
 <section id="about" class="wrap block"><small>About me</small><h2>Experience & education<em>.</em></h2>
@@ -153,25 +208,24 @@ footer{gap:12px;font-size:12px}
 <div class="entry" id="education"><small>Education / 2026 onward</small><div><h3>De Anza College & Ohlone College</h3><p>I study electrical and computer engineering, with coursework in data structures, linear algebra, and electricity and magnetism. My goal is to transfer in fall 2027.</p><p>I graduated with honors from Newark Memorial High School and completed IBM SkillsBuild courses in AI, data, IT, and cybersecurity.</p></div></div>
 <div class="entry" id="skills"><small>Tools & skills</small><div><h3>Software, hardware & research</h3><p>Swift, SwiftUI, C++, React, Node.js, Xcode, CloudKit, PDFKit, GitHub</p><p>Arduino, Raspberry Pi, FreeCAD, 3D printing, soldering, LEDs</p><p>AI evaluation, technical writing, user research, UI design</p></div></div>
 </section>
-<section id="contact" class="wrap block"><small>Contact</small><h2>Let’s build something<em>.</em></h2><p>I’m looking for summer 2027 internships and research opportunities in software, electronics, and AI.</p><div class="row"><a class="pill" href="mailto:realmwonders36@gmail.com">realmwonders36@gmail.com ↗</a></div></section></main>
-<footer class="wrap">© Aditya Dave<a href="https://github.com/AdityaDave2008">GitHub ↗</a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn ↗</a><a href="#top" aria-label="Back to top">↑</a></footer>
-<dialog><button aria-label="Close project">×</button><article></article></dialog>
+<section id="contact" class="wrap block"><small>Contact</small><h2>Let’s build something<em>.</em></h2><p>I’m looking for summer 2027 internships and research opportunities in software, electronics, and AI.</p><div class="row"><a class="pill" href="mailto:realmwonders36@gmail.com">realmwonders36@gmail.com <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></section></main>
+<footer class="wrap">© Aditya Dave<a href="https://github.com/AdityaDave2008">GitHub <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="#top" aria-label="Back to top">↑</a></footer>
 <script>
 
     const paperUrl = "https://docs.google.com/document/d/18umTlEGEg6DXdEpuKFZj4H7H9dqQoBe8/edit?usp=drivesdk&ouid=110374823140554729633&rtpof=true&sd=true";
 
     const projects = [
       {
-        title: "TAPELLE", category: "Hardware", status: "In progress", color: "#6ee7f9",
+        title: "TAPELLE", category: "Hardware", status: "In progress",
         subtitle: "Keyboard design and user research",
         summary: "I'm working on a keyboard design that is easier to use with long nails. The idea came from a typing problem I wanted to understand better.",
-        stage: "Talking with potential users and working toward an early prototype.",
+        stage: "The design focuses on comfort and typing accuracy.",
         tags: ["User research", "FreeCAD", "3D printing", "Design"],
-        details: ["Gathered feedback about how nail length and shape affect typing.", "Working toward a first design that can be tested for comfort and typing mistakes."],
-        plan: ["Collect feedback and choose a first design", "Make and test a prototype", "Adjust the parts based on results"]
+        details: ["Gathered feedback about how nail length and shape affect typing.", "Using CAD and 3D printing to explore the design."],
+        plan: ["Use feedback to refine the design"]
       },
       {
-        title: "Heavy-Duty Textbook Stand", category: "Hardware", status: "CAD prototype", color: "#54beb6",
+        title: "Heavy-Duty Textbook Stand", category: "Hardware", status: "CAD prototype",
         subtitle: "A screw-free stand for my physics textbook",
         summary: "I wanted to read my physics textbook upright and turn pages without holding both covers open. I designed two angled cradles that join with two slide-in connector bars. A removable finger on each side holds the pages in place.",
         stage: "CAD and printable files are available. Testing with an 8 lb book is still pending.",
@@ -183,7 +237,7 @@ footer{gap:12px;font-size:12px}
         link: "https://github.com/AdityaDave2008/heavy-duty-textbook-stand#readme", linkText: "View CAD and printable files"
       },
       {
-        title: "KairoAI", category: "Software", status: "In progress", color: "#7c9cff",
+        title: "KairoAI", category: "Software", status: "In progress",
         subtitle: "AI sports coaching idea",
         summary: "KairoAI is a sports coaching app idea I'm developing. I want it to give players feedback they can use when they practice.",
         stage: "Planning the first version and deciding what it should do well.",
@@ -192,7 +246,7 @@ footer{gap:12px;font-size:12px}
         plan: ["Build one working feedback feature", "Let a small group try it", "Improve it from their feedback"]
       },
       {
-        title: "Odontiv", category: "Apps", status: "Published", color: "#67e8a5",
+        title: "Odontiv", category: "Apps", status: "Published",
         subtitle: "iPad app for dental offices",
         summary: "An iPad app I made to help dental offices keep track of supplies, costs, expiration dates, and receipts.",
         stage: "Available on the App Store.",
@@ -202,7 +256,7 @@ footer{gap:12px;font-size:12px}
         link: "https://apps.apple.com/us/app/odontiv/id6761696456", linkText: "View app"
       },
       {
-        title: "Chef's Ledger", category: "Apps", status: "Published", color: "#f8cf75",
+        title: "Chef's Ledger", category: "Apps", status: "Published",
         subtitle: "iPad app for kitchen inventory",
         summary: "An app I built for tracking food supplies, shopping, and expenses in a kitchen.",
         stage: "Available on the App Store.",
@@ -212,7 +266,7 @@ footer{gap:12px;font-size:12px}
         link: "https://apps.apple.com/us/app/chefs-ledger/id675395668", linkText: "View app"
       },
       {
-        title: "ClearPolicy AI Research", category: "Research", status: "Completed", color: "#ff8aa1",
+        title: "ClearPolicy AI Research", category: "Research", status: "Completed",
         subtitle: "LLM reliability and policy research",
         summary: "During my ClearPolicy internship, I studied how AI can give wrong or misleading answers about laws and policies.",
         stage: "Internship and research report completed in October 2026.",
@@ -222,7 +276,7 @@ footer{gap:12px;font-size:12px}
         link: paperUrl, linkText: "Read research paper"
       },
       {
-        title: "NeoPixel Electronics Build", category: "Hardware", status: "Completed", color: "#b59cff",
+        title: "NeoPixel Electronics Build", category: "Hardware", status: "Completed",
         subtitle: "Arduino, LEDs, and 3D printing",
         summary: "I built an electronics project with a custom printed body, an Arduino Nano, and programmable LEDs.",
         stage: "Built and tested.",
@@ -231,7 +285,7 @@ footer{gap:12px;font-size:12px}
         plan: ["Add more photos and a clear build explanation"]
       },
       {
-        title: "Embedded Camera and Sensor Project", category: "Hardware", status: "Planned", color: "#82d4ff",
+        title: "Embedded Camera and Sensor Project", category: "Hardware", status: "Planned",
         subtitle: "A future engineering build",
         summary: "I want to build a small system that uses sensors or a camera to collect and work with real-world data.",
         stage: "Still planning. This is not a completed project.",
@@ -245,27 +299,89 @@ footer{gap:12px;font-size:12px}
 const $=s=>document.querySelector(s);
 $('#paper').href=paperUrl;
 $('#theme').onclick=()=>document.documentElement.classList.toggle('dark');
-const dialog=$('dialog');
-dialog.querySelector('button').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-function openProject(p){
- $('article').innerHTML=`<small>${p.category} / ${p.status}</small><h2>${p.title}</h2>
- ${p.image?'<img src="'+p.image+'" alt="'+p.imageAlt+'">':''}
- <p>${p.summary}</p>${p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}
- <ul>${p.details.map(t=>'<li>'+t+'</li>').join('')}</ul><p>${p.stage}</p>
- <small>Project plan</small><ol>${p.plan.map(t=>'<li>'+t+'</li>').join('')}</ol>
- ${p.link?'<a href="'+p.link+'" target="_blank" rel="noopener">'+p.linkText+' ↗</a>':''}`;
- dialog.showModal();dialog.scrollTop=0;
+$('#cv').href=$('.scene a[target]').href;
+$('#report').href=paperUrl;
+const menus=[...document.querySelectorAll('.menu')];
+function closeMenus(except){
+ for(const menu of menus)if(menu!==except)menu.open=false;
+}
+document.addEventListener('click',e=>{
+ const menu=e.target.closest('.menu');
+ closeMenus(e.target.closest('button,a')?null:menu);
+ const jump=e.target.closest('[data-project]');
+ if(jump){
+  filter('All');
+  const target=$('#project-'+jump.dataset.project);
+  target.open=true;
+  target.querySelector('summary').focus({preventScroll:true});
+  target.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+ }
+});
+document.addEventListener('focusin',e=>closeMenus(e.target.closest('.menu')));
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  const active=$('.menu[open]')||$('.project[open]');
+  if(active){active.open=false;active.querySelector('summary').focus()}
+ }
+});
+// A short noise transient and decaying resonances model the downstroke and return.
+let audioContext;
+function clickSwitch(){
+ const press=$('#press');
+ if(!reduced.matches)press.animate([{transform:'translateY(0)'},{transform:'translateY(33px)',offset:.3},{transform:'translateY(-3px)',offset:.85},{transform:'translateY(0)'}],{duration:230,easing:'ease-out'});
+ press.animate([{filter:'brightness(1.27)'},{filter:'brightness(1)'}],{duration:260});
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio)return;
+ const ctx=audioContext??=new Audio();
+ if(ctx.state==='suspended')ctx.resume();
+ for(const [delay,freq,volume] of [[0,480,.34],[.11,890,.19]]){
+  const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.095),ctx.sampleRate);
+  const samples=buffer.getChannelData(0);
+  for(let i=0;i<samples.length;i++){
+   const t=i/ctx.sampleRate,phase=2*Math.PI*freq*t;
+   samples[i]=volume*((Math.random()*2-1)*Math.exp(-340*t)+(.65*Math.sin(phase)+.31*Math.sin(phase*2.74)+.15*Math.sin(phase*5.31))*Math.exp(-83*t));
+  }
+  const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);source.start(ctx.currentTime+delay);
+ }
+}
+$('#press').onclick=$('#tryKey').onclick=clickSwitch;
+$('#press').onkeydown=e=>{
+ if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)clickSwitch()}
+};
+function visual(p,i){
+ const glyph=paths=>'<svg width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
+ const art=[
+ '<svg width="116" height="92" aria-hidden="true"><use href="#ad"/></svg><b>TAPELLE</b><span>Keyboard design · Interactive illustration</span>',
+ '',
+ glyph('<circle cx="28" cy="31" r="17"/><path d="M19 29H19.2M27 24H27.2M34 31H34.2M26 36H26.2M22 49H34M28 49V59M48 9 54 3M51 20H60"/>')+'<strong>01</strong><b>Sports coaching feedback</b><span>Early design concept</span>',
+ glyph('<path d="M31 10C5 -2 5 23 12 32S16 58 23 57 25 36 32 36 34 57 41 57 45 40 52 32 60 -3 31 10ZM21 16Q26 13 33 18"/>')+'<strong>Odontiv</strong><b>Inventory tracking</b><span>Supplies, receipts and costs</span>',
+ glyph('<path d="M15 37C-2 33 4 10 19 15 23 1 41 1 45 15 61 10 67 33 49 37V55H15ZM15 46H49M25 38 22 29M39 38 42 29"/>')+'<strong>Chef’s Ledger</strong><b>Low stock ↓</b><span>Plan the next shopping trip</span>',
+ '<strong>3 of 10</strong><b>Labels disagreed</b><span>California ballot measures reviewed</span>',
+ '<div class="leds"></div><b>Arduino Nano + NeoPixels</b><span>Printed enclosure · Programmable light</span>',
+ '<strong>Sensor →</strong><b>Microcontroller → Data</b><span>Proposed system</span>'
+ ];
+ return `<aside class="visual">${p.image?'<img src="'+p.image+'" alt="'+p.imageAlt+'">':art[i]}
+ ${p.link?'<a class="pill" href="'+p.link+'" target="_blank" rel="noopener">'+(p.category==='Apps'?'Open App Store':p.linkText)+' <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a>':''}
+ ${i===0?'<button class="pill" id="replay">Explore the keycap ↑</button>':''}</aside>`;
 }
 function filter(category){
  for(const b of $('.filters').children)b.setAttribute('aria-pressed',b.textContent===category);
  $('#list').replaceChildren();
- for(const i of [3,1,5,4,6,0,2,7]){
+ for(const i of [0,3,1,5,4,6,2,7]){
  const p=projects[i];
  if(category!=='All'&&category!==p.category)continue;
- const b=document.createElement('button');b.className='item';
- b.innerHTML=`<small>${p.category}</small><strong>${p.title}</strong><span>${p.status}</span><b>+</b>`;
- b.onclick=()=>openProject(p);$('#list').append(b);
+ const d=document.createElement('details');
+ d.name='projects';d.className='project';d.id='project-'+i;
+ d.innerHTML=`<summary class="item"><small>${p.category}</small><strong>${p.title}</strong><span>${p.status}</span><b aria-hidden="true">+</b></summary>
+ <div class="info"><div><h3>${p.subtitle}</h3><p>${p.summary}</p>
+ ${p.details.map(t=>'<p>'+t+'</p>').join('')}
+ ${!['Completed','Published'].includes(p.status)?'<p>'+p.stage+'</p><p><b>Next step</b> · '+p.plan.join('. ')+'.</p>':''}
+ ${p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}</div>${visual(p,i)}</div>`;
+ d.addEventListener('toggle',()=>{
+  if(d.open&&d.getBoundingClientRect().top<75)d.scrollIntoView({block:'start'});
+ });
+ $('#list').append(d);
+ if(i===0)$('#replay').onclick=()=>{go(1);if(reduced.matches)scrollTo(0,0)};
  }
 }
 for(const category of ['All','Apps','Hardware','Research','Software']){
@@ -304,10 +420,10 @@ function render(progress){
  if(i===current)return;
  current=i;
  scenes.forEach((s,j)=>{s.hidden=i!==j;$('#steps').children[j].setAttribute('aria-current',j===i)});
- if(!reduced.matches)scenes[i].animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:330});
+ if(!reduced.matches&&progress>0)scenes[i].animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:330});
  pin.setAttribute('visibility',i?'visible':'hidden');
  pin.setAttribute('transform',['','translate(317 230)','translate(331 266)','translate(329 422)'][i]);
- $('#note').textContent=['','KEY SURFACE','KEY TRAVEL','HOUSING'][i];
+ $('#note').textContent=['','KEY SURFACE','KEY HEIGHT','SWITCH'][i];
  $('#advance').innerHTML='<span>↓</span> '+(i===3?'View work':reduced.matches?'Next detail':'Scroll to explore');
 }
 let queued=false;
