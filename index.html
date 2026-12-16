@@ -1,326 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aditya Dave | Electrical & Computer Engineering</title>
+<meta name="description" content="Aditya Dave’s portfolio of hardware prototypes, published iPad apps and AI reliability research.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f5f5fa;--ink:#16151d;--dim:#565563;--violet:#6540e9;--line:#1e143324;--glass:#f5f5fae6;color-scheme:light}
+.dark{--bg:#14131c;--ink:#fafaff;--dim:#c4bfd1;--violet:#b29afa;--line:#ffffff33;--glass:#14131ce6;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}
+button{background:none;border:0;padding:0}
+a:hover,button:hover{color:var(--violet)}
+.wrap{width:min(86%,1320px);margin:auto}
+header{position:fixed;top:0;width:100%;background:var(--glass);backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid var(--line)}
+nav,.row,footer,.filters{display:flex;align-items:center;gap:26px}
+nav{height:72px;font-size:14px;font-weight:600}
+.logo{margin-right:auto;display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:-.6px}
+.mark{width:40px;height:32px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:19px;background:var(--ink);color:var(--bg);padding:14px 23px;border-radius:40px;font-size:15px;font-weight:600;transition:.25s}
+.pill:hover{background:#6741ec;color:white;transform:translateY(-2px)}
+nav .pill{padding:9px 18px;font-size:14px}
+#theme{font-size:23px}
+#story{height:360svh}
+.stage{height:100svh;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse 45% 62% at 74% 52%,#9673ff35,transparent)}
+.stage>.wrap{height:100%;position:relative}
+.copy{position:absolute;top:50%;transform:translateY(-48%);width:52%}
+small,.label{font:600 12px/1.5 monospace;letter-spacing:1.35px;text-transform:uppercase;color:var(--violet)}
+.label{display:flex;align-items:center;gap:12px}
+.label:before{content:'';width:28px;height:2px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:min(9.6vw,152px);line-height:.87;letter-spacing:-.083em;margin: .21em 0 .24em -.055em}
+em{color:var(--violet);font-style:normal}
+p{color:var(--dim);max-width:46ch}
+.copy p{font-size:clamp(18px,1.5vw,23px);line-height:1.45;letter-spacing:-.025em;max-width:37ch}
+.row{margin-top:32px;font-weight:600;font-size:15px}
+#device{position:absolute;left:75%;top:51%;width:min(51vw,76svh,820px);transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
+#float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.bottom{position:absolute;bottom:4%;width:100%;display:flex;align-items:center;justify-content:space-between}
+.bottom small,.bottom a{color:var(--dim);font:12px monospace;letter-spacing:1px;text-transform:uppercase}
+.bottom a span{font-size:18px;margin-right:10px;color:var(--violet)}
+#steps{display:flex;gap:6px}
+#steps button{width:34px;height:36px;background:linear-gradient(var(--line),var(--line)) center/100% 3px no-repeat}
+#steps [aria-current=true]{background-image:linear-gradient(var(--violet),var(--violet))}
+h2{font-size:clamp(44px,5.6vw,88px);line-height:1;letter-spacing:-.07em;margin:20px 0 30px}
+[hidden]{display:none!important}
+.block{padding:100px 0;border-top:1px solid var(--line);scroll-margin-top:50px}
+.filters{gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.filters button,.tag{border:1px solid var(--line);padding:7px 16px;border-radius:30px;font-size:14px}
+.filters [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.item,.entry{width:100%;display:grid;grid-template-columns:18% 1fr 22% 40px;align-items:center;text-align:left;border-top:1px solid var(--line);padding:28px 0;transition:.25s}
+.item:hover{padding-left:12px}
+strong,h3{font-size:clamp(23px,2.3vw,36px);letter-spacing:-.045em;line-height:1.16}
+.item span{color:var(--dim);font-size:14px}
+.item b{font-size:26px;text-align:center}
+.entry{scroll-margin-top:80px;grid-template-columns:25% 1fr;align-items:start;gap:12px}
+.entry p{margin-top:12px;max-width:65ch}
+.entry a,dialog a{color:var(--violet);display:inline-block;margin-top:14px;font-weight:bold}
+dialog{width:min(92%,700px);background:var(--bg);color:var(--ink);border:0;border-radius:26px;padding:clamp(24px,4vw,55px);max-height:86svh}
+dialog::backdrop{background:#12102699;backdrop-filter:blur(8px)}
+dialog h2{font-size:clamp(36px,4vw,56px)}
+dialog p{max-width:none;margin:15px 0}
+dialog img{width:100%;border-radius:12px}
+dialog button{float:right;font-size:28px;line-height:1}
+body:has(dialog[open]){overflow:hidden}
+.tag{display:inline-block;margin:4px 3px 4px 0}
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px}
+footer a:first-of-type{margin-left:auto}
+@media(max-width:760px){
+nav{height:60px;gap:16px}nav a:nth-child(3),.logo span{display:none}
+nav .pill{padding:7px 13px;gap:7px}
+.copy{top:13%;width:100%;transform:none}
+h1{font-size:15vw;margin:.34em 0}
+h1 br{display:none}
+.copy p{font-size:16px;max-width:42ch}
+.row{margin-top:20px;gap:20px;font-size:14px}
+.pill{padding:11px 18px;font-size:14px}
+.label,small{font-size:10px}
+#device{left:50%;top:68%;width:min(95vw,47svh)}
+.stage{background:radial-gradient(ellipse 68% 34% at 50% 69%,#997aff38,transparent)}
+.bottom{bottom:1.5%}.bottom small{display:none}.bottom a{font-size:10px}
+h2{font-size:38px;margin:12px 0 16px}
+.item{grid-template-columns:1fr auto;gap:8px}.item strong{grid-row:2;grid-column:1}.item b{grid-row:2;grid-column:2}.item span{text-align:right}
+.entry{display:block}.entry h3{margin-top:12px}
+.block{padding:65px 0}.filters button{font-size:12px;padding:6px 11px}
+footer{gap:12px;font-size:12px}
+}
+@media(max-height:710px) and (max-width:760px){.copy{top:12%}#device{top:72%;width:39svh}.copy p{font-size:14px}.row{margin-top:12px}h1{margin:.22em 0}.copy h2{font-size:31px}}
+@media(max-height:560px){.stage{height:570px}#story{height:auto}.copy{top:88px;transform:none}#device{width:215px;top:72%}}
+@media(max-height:560px) and (min-width:761px){#device{top:53%;width:430px}h1{font-size:98px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#story{height:auto}.stage{position:relative}}
+</style>
+<svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
+<header><nav class="wrap"><a class="logo" href="#top"><svg class="mark"><use href="#ad"/></svg><span>Aditya Dave</span></a><a href="#work">Work</a><a href="#about">About</a><button id="theme" aria-label="Toggle dark theme"><svg width="19" height="19" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button><a class="pill" href="#contact">Contact <span>↗</span></a></nav></header>
+<main id="top">
+<section id="story"><div class="stage"><div class="wrap">
+<div class="copy">
+<div class="scene"><div class="label">Electrical & Computer Engineering</div>
+<h1>Aditya <br>Dave<em>.</em></h1>
+<p>I build iPad apps, prototype hardware, and study where AI gets things wrong.</p>
+<div class="row"><a class="pill" href="#work">Explore work ↓</a><a href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a></div></div>
+<div class="scene" hidden><small>TAPELLE concept / 01 &nbsp; User research</small><h2>Where does a<br> fingertip land<em>?</em></h2><p>With long nails, a nail can reach the keyboard before the fingertip does. I asked people how nail length and shape change the way they type.</p></div>
+<div class="scene" hidden><small>TAPELLE concept / 02 &nbsp; Design question</small><h2>Room for<br> the nail<em>.</em></h2><p>Can I give the nail more clearance while keeping the key easy to press? I’m exploring that question before committing to a key shape.</p></div>
+<div class="scene" hidden><small>TAPELLE concept / 03 &nbsp; Next step</small><h2>Test the fit<em>.</em></h2><p>I plan to model a key in FreeCAD, print a prototype, and compare comfort and typing errors against a standard keyboard.</p><div class="row"><a class="pill" href="#work">All projects ↓</a></div></div>
+</div>
+<svg id="device" viewBox="0 0 600 600" role="img" aria-label="Concept illustration of a violet keycap, stem, copper spring and translucent switch housing">
+<defs>
+<linearGradient id="vio"><stop stop-color="#7851f0"/><stop offset=".06" stop-color="#6542dc"/><stop offset=".53" stop-color="#4823bc"/><stop offset=".59" stop-color="#8862ff"/><stop offset=".65" stop-color="#582bd7"/><stop offset="1" stop-color="#351697"/></linearGradient>
+<linearGradient id="face" x2=".8" y2="1"><stop stop-color="#dbceff"/><stop offset=".32" stop-color="#a78aff"/><stop offset="1" stop-color="#6a38f6"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#9992b8"/><stop offset=".06" stop-color="#fff"/><stop offset=".14" stop-color="#bab6d6"/><stop offset=".51" stop-color="#827e9d"/><stop offset=".56" stop-color="#fff"/><stop offset=".61" stop-color="#bcb9d9"/><stop offset=".92" stop-color="#6e688e"/><stop offset="1" stop-color="white"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#7b3916"/><stop offset=".2" stop-color="#ffb55b"/><stop offset=".32" stop-color="#fff4cc"/><stop offset=".54" stop-color="#b05c24"/><stop offset=".77" stop-color="#ffca81"/><stop offset="1" stop-color="#86431c"/></linearGradient>
+<radialGradient id="shadow"><stop stop-color="#301577" stop-opacity=".36"/><stop offset="1" stop-color="#372277" stop-opacity="0"/></radialGradient>
+<g id="plate" stroke="#fff" stroke-width="2"><path fill="url(#glass)" d="M133 0V46Q133 56 147 63L298 137Q316 146 336 134L462 59Q470 54 470 43V0Z"/><path fill="#e9e7fb" d="M144 -12 267 -83Q286 -94 306 -85L459 -13Q482 0 459 14L335 88Q316 99 296 89L144 15Q121 3 144 -12Z"/></g>
+</defs>
+<ellipse cx="310" cy="554" rx="232" ry="43" fill="url(#shadow)"/>
+<g id="camera"><g id="float">
+<g id="base">
+<path stroke="url(#gold)" stroke-width="14" d="M230 428l1 72m135 -80l1 71"/>
+<use href="#plate" y="360"/>
+<use href="#plate" y="344" opacity=".74"/>
+<g transform="matrix(1 .48 -1 .58 288 266)">
+<rect x="0" y="0" width="161" height="140" rx="12" fill="#52487b" stroke="#b7b3cd" stroke-width="7"/>
+<rect x="12" y="13" width="137" height="116" rx="10" fill="#26213e"/>
+<path d="M22 100V24H110M130 36V110H70" fill="none" stroke="url(#gold)" stroke-width="12"/>
+</g>
+<ellipse cx="300" cy="346" rx="65" ry="33" fill="#131026"/>
+</g>
+<g id="spring"></g>
+<g id="housing">
+<use href="#plate" transform="translate(31 -24) scale(.9) translate(0 307)" opacity=".85"/>
+<path fill="url(#glass)" stroke="white" stroke-width="3" d="M185 251 204 196 397 187 419 249 311 313Z"/>
+<path fill="#eeeaff" stroke="white" stroke-width="3" d="M204 196 291 146 397 187 310 244Z"/>
+<path fill="#302858" d="M234 193 292 161 364 190 308 225Z"/>
+<g fill="url(#vio)"><path d="M248 191V145L348 139V192L308 216Z"/><path d="M269 154V113H327V160L307 174Z"/></g>
+</g>
+<g id="cap">
+<path fill="url(#vio)" stroke="#5631cf" d="M126 126Q127 106 155 92L423 92Q463 99 466 127L498 214Q505 237 479 253L345 333Q319 349 286 334L111 251Q91 241 98 217Z"/>
+<path fill="url(#face)" stroke="#cdbeff" stroke-width="3" d="M144 111 258 49Q281 36 307 46L447 104Q482 120 451 140L337 208Q315 222 284 208L145 144Q112 129 144 111Z"/>
+<use href="#ad" x="0" y="0" width="100" height="70" color="white" transform="matrix(.99 .44 -.86 .5 279 86)"/>
+<path d="M105 239 287 326Q319 341 344 326L494 236" fill="none" stroke="#ac91ff" opacity=".38" stroke-width="2"/>
+</g></g></g>
+<g id="pin" visibility="hidden"><path d="M0 0 64 -65" fill="none" stroke="currentColor" stroke-width="1.5"/><circle r="9" fill="#6841e8" stroke="white" stroke-width="4"/><rect x="49" y="-94" width="156" height="37" rx="18" fill="var(--ink)"/><text id="note" x="61" y="-69" fill="var(--bg)" font-family="monospace" font-size="19" font-weight="bold"></text></g>
+</svg>
+<div class="bottom"><a id="advance" href="#work"><span>↓</span> Scroll to explore</a><div id="steps"></div><small>TAPELLE &nbsp; / &nbsp; Concept illustration</small></div>
+</div></div></section>
+<section id="work" class="wrap block"><small>Project index / 08</small><h2>Selected work<em>.</em></h2><div class="filters"></div><div id="list"></div></section>
+<section id="about" class="wrap block"><small>About me</small><h2>Experience & education<em>.</em></h2>
+<div class="entry" id="experience"><small>Aug to Dec 2026</small><div><h3>Beyond the Game Health</h3><p>As Product Lead Intern, I coordinated two interns across design and development. I scoped the first BTGH OS release around one task, getting an athlete from an event listing to a confirmed registration.</p></div></div>
+<div class="entry"><small>Jul to Oct 2026</small><div><h3>ClearPolicy · AI Research Intern</h3><p>I checked ten California ballot measures against official results and found three mismatched labels. I proposed twelve questions for testing how AI systems handle citations and uncertainty.</p><a id="paper">Read the paper ↗</a></div></div>
+<div class="entry"><small>Since May 2023</small><div><h3>Silliman Family Aquatic Center</h3><p>I work as a lifeguard and water safety instructor. Teaching swim lessons has taught me to recognize when a student needs a different explanation.</p></div></div>
+<div class="entry" id="education"><small>Education / 2026 onward</small><div><h3>De Anza College & Ohlone College</h3><p>I study electrical and computer engineering, with coursework in data structures, linear algebra, and electricity and magnetism. My goal is to transfer in fall 2027.</p><p>I graduated with honors from Newark Memorial High School and completed IBM SkillsBuild courses in AI, data, IT, and cybersecurity.</p></div></div>
+<div class="entry" id="skills"><small>Tools & skills</small><div><h3>Software, hardware & research</h3><p>Swift, SwiftUI, C++, React, Node.js, Xcode, CloudKit, PDFKit, GitHub</p><p>Arduino, Raspberry Pi, FreeCAD, 3D printing, soldering, LEDs</p><p>AI evaluation, technical writing, user research, UI design</p></div></div>
+</section>
+<section id="contact" class="wrap block"><small>Contact</small><h2>Let’s build something<em>.</em></h2><p>I’m looking for summer 2027 internships and research opportunities in software, electronics, and AI.</p><div class="row"><a class="pill" href="mailto:realmwonders36@gmail.com">realmwonders36@gmail.com ↗</a></div></section></main>
+<footer class="wrap">© Aditya Dave<a href="https://github.com/AdityaDave2008">GitHub ↗</a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn ↗</a><a href="#top" aria-label="Back to top">↑</a></footer>
+<dialog><button aria-label="Close project">×</button><article></article></dialog>
+<script>
 
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aditya Dave's portfolio. Software, AI research, and hands-on engineering projects.">
-  <title>Aditya Dave | Portfolio</title>
-  <style>
-    :root {
-      --bg: #07111f; --card: #0d1d30; --text: #ecf4ff;
-      --muted: #9cb1c9; --line: #25384b; --accent: #6ee7f9;
-      --green: #67e8a5; --shadow: 0 18px 55px #0006;
-    }
-    html[data-theme="light"] {
-      --bg: #f6f9ff; --card: #ffffff; --text: #17283d;
-      --muted: #52677f; --line: #d6e0eb; --accent: #146b88;
-      --green: #087849; --shadow: 0 18px 45px #25486918;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; color: var(--text); background: var(--bg);
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
-      background: radial-gradient(circle at 12% 6%, #6ee7f91c, transparent 34rem),
-                  radial-gradient(circle at 92% 18%, #7c9cff17, transparent 32rem);
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .container { width: min(1160px, calc(100% - 36px)); margin: auto; }
-    .nav-wrap { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
-    nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 72px; }
-    .brand { font-weight: 800; display: flex; align-items: center; gap: 12px; }
-    .brand-mark { border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px; color: var(--accent); }
-    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .nav-links a, .theme-button { color: var(--muted); padding: 8px 5px; }
-    .nav-links a:hover { color: var(--text); }
-    .theme-button { background: none; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; padding: 7px 11px; }
-    .hero { padding: 115px 0 90px; }
-    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 60px; }
-    .eyebrow { color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .04em; }
-    h1 { font-size: clamp(3.5rem, 8vw, 7rem); line-height: .98; letter-spacing: -.06em; margin: 14px 0 24px; }
-    h1 span { color: var(--muted); display: block; }
-    .hero-copy { color: var(--muted); font-size: 1.14rem; max-width: 700px; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-    .button { display: inline-block; border: 1px solid var(--line); padding: 11px 17px; border-radius: 12px; font-weight: 700; background: var(--card); }
-    .button:hover { border-color: var(--accent); }
-    .button.primary { background: var(--text); color: var(--bg); }
-    .button.small { padding: 8px 12px; font-size: .87rem; }
-    .panel, .project-card, .experience-card, .skill-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
-      padding: 24px; box-shadow: var(--shadow);
-    }
-    .panel h3, .experience-card h3, .skill-card h3 { margin-top: 0; }
-    .panel p, .experience-card p, .skill-card p { color: var(--muted); }
-    .signal-list { list-style: none; padding: 0; margin: 12px 0 0; }
-    .signal-list li { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 14px; }
-    .signal-list li:last-child { border: 0; }
-    .signal-list span { color: var(--muted); }
-    .signal-list strong { text-align: right; }
-    .proof-strip { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
-    .proof { padding: 20px; border-right: 1px solid var(--line); }
-    .proof:last-child { border: 0; }
-    .proof strong { display: block; font-size: 1.55rem; }
-    .proof span { color: var(--muted); font-size: .85rem; }
-    section { padding: 85px 0; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
-    h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -.04em; margin: 7px 0 0; }
-    .section-head p { max-width: 520px; color: var(--muted); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .focus-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
-    .focus-item { padding: 13px; border: 1px solid var(--line); border-radius: 12px; }
-    .focus-item strong { display: block; }
-    .focus-item span { color: var(--muted); font-size: .87rem; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .filter { border: 1px solid var(--line); border-radius: 30px; background: var(--card); color: var(--muted); padding: 8px 14px; cursor: pointer; }
-    .filter.active { background: var(--text); color: var(--bg); }
-    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .project-card { display: flex; flex-direction: column; gap: 15px; min-height: 325px; border-top: 3px solid var(--project-color, var(--accent)); }
-    .project-top { display: flex; justify-content: space-between; gap: 15px; }
-    .project-top h3 { font-size: 1.5rem; line-height: 1.15; margin: 5px 0; }
-    .project-kicker { font-size: .8rem; color: var(--muted); }
-    .status { font-size: .72rem; color: var(--accent); white-space: nowrap; }
-    .project-preview { display: block; width: 100%; height: auto; border-radius: 12px; }
-    .project-summary, .stage { color: var(--muted); margin: 0; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .tag { border: 1px solid var(--line); border-radius: 20px; padding: 4px 9px; color: var(--muted); font-size: .78rem; }
-    .project-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-    .details-button { border: 0; background: none; color: var(--accent); font-weight: 700; cursor: pointer; }
-    .plan-grid, .experience-grid, .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .plan-card { padding: 23px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
-    .plan-card span, .date { font-size: .8rem; color: var(--accent); font-weight: 700; }
-    .plan-card h3 { margin: 7px 0; }
-    .plan-card p { color: var(--muted); margin: 0; }
-    .skill-card .tags { margin-top: 15px; }
-    .contact-card { padding: 35px; background: var(--card); border: 1px solid var(--line); border-radius: 25px; }
-    footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); }
-    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-    dialog { border: 1px solid var(--line); border-radius: 22px; background: var(--card); color: var(--text); width: min(740px, calc(100% - 24px)); max-height: 88vh; overflow: auto; padding: 24px; }
-    dialog::backdrop { background: #000b; }
-    .dialog-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
-    .close-button { background: none; border: 1px solid var(--line); border-radius: 10px; padding: 4px 11px; font-size: 1.5rem; color: var(--text); cursor: pointer; }
-    .dialog-section { padding: 16px 0; border-top: 1px solid var(--line); }
-    .dialog-section h4 { margin: 0 0 9px; color: var(--accent); }
-    .dialog-section p { margin: 7px 0; }
-    .step { border-bottom: 1px solid var(--line); padding: 8px 0; }
-    .muted { color: var(--muted); }
-    @media (max-width: 900px) {
-      .hero-grid, .about-grid { grid-template-columns: 1fr; }
-      .plan-grid, .experience-grid, .skills-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 650px) {
-      .nav-links a:not(.nav-cta) { display: none; }
-      .hero { padding: 65px 0; }
-      .hero-grid, .about-grid, .project-grid, .plan-grid, .experience-grid, .skills-grid, .focus-list { grid-template-columns: 1fr; }
-      .proof-strip { grid-template-columns: 1fr 1fr; }
-      .proof:nth-child(2) { border-right: 0; }
-      .section-head { align-items: start; flex-direction: column; }
-      section { padding: 60px 0; }
-    }
-  </style>
-</head>
-<body>
-  <header class="nav-wrap">
-    <nav class="container">
-      <a class="brand" href="#top"><span class="brand-mark">AD</span>Aditya Dave</a>
-      <div class="nav-links">
-        <a href="#work">Projects</a>
-        <a href="#plan">Plan</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a class="nav-cta" href="#contact">Contact</a>
-        <button class="theme-button" id="themeToggle" type="button" aria-label="Switch color theme">◐</button>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Electrical and Computer Engineering | Software | AI</div>
-          <h1>I like building things <span>that people can actually use.</span></h1>
-          <p class="hero-copy">I'm Aditya. I study electrical and computer engineering, and I enjoy building apps, trying new hardware ideas, and figuring out how AI can be more useful and reliable. This site is where I share what I've made and what I'm working on.</p>
-          <div class="actions">
-            <a class="button primary" href="#work">My projects</a>
-            <a class="button" href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
-            <a class="button" href="https://github.com/AdityaDave2008" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </div>
-        <aside class="panel">
-          <div class="eyebrow">What I'm doing</div>
-          <ul class="signal-list">
-            <li><span>TAPELLE</span><strong>Keyboard research and prototypes</strong></li>
-            <li><span>KairoAI</span><strong>Working on the first version</strong></li>
-            <li><span>ClearPolicy</span><strong>Research finished, paper available</strong></li>
-            <li><span>School</span><strong>Data structures, linear algebra, physics</strong></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <div class="container">
-      <div class="proof-strip">
-        <div class="proof"><strong>2</strong><span>Apps on the App Store</span></div>
-        <div class="proof"><strong>3.92</strong><span>College GPA</span></div>
-        <div class="proof"><strong>AI</strong><span>Research on trustworthy answers</span></div>
-        <div class="proof"><strong>ECE</strong><span>Software and hands-on hardware</span></div>
-      </div>
-    </div>
-
-    <section id="about">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">About</div><h2>A little about me</h2></div>
-          <p>I learn the most when I get to try something, see what works, fix what doesn't, and try again.</p>
-        </div>
-        <div class="about-grid">
-          <article class="panel">
-            <h3>What I'm studying</h3>
-            <p>I'm studying electrical and computer engineering at De Anza College and Ohlone College. This fall I'm taking data structures, linear algebra, and electricity and magnetism.</p>
-            <div class="focus-list">
-              <div class="focus-item"><strong>Software</strong><span>Apps, coding, and making things easier to use</span></div>
-              <div class="focus-item"><strong>Hardware</strong><span>Arduino, electronics, CAD, and 3D printing</span></div>
-              <div class="focus-item"><strong>AI research</strong><span>Testing where AI gets things wrong</span></div>
-              <div class="focus-item"><strong>Design</strong><span>Listening to users and improving prototypes</span></div>
-            </div>
-          </article>
-          <article class="panel">
-            <h3>How I work</h3>
-            <p>I start small and try to get something working before making it bigger. I also like showing the process, including problems I ran into along the way.</p>
-            <div class="focus-list">
-              <div class="focus-item"><strong>Build</strong><span>Turn an idea into something I can test</span></div>
-              <div class="focus-item"><strong>Check</strong><span>Find out what works and what doesn't</span></div>
-              <div class="focus-item"><strong>Improve</strong><span>Make changes based on what I learn</span></div>
-              <div class="focus-item"><strong>Share</strong><span>Keep notes, photos, code, and research</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="work">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">Projects</div><h2>Things I've made and worked on</h2></div>
-          <p>Some are finished, some are still being built, and a few are ideas I'm planning to try.</p>
-        </div>
-        <div class="filters" id="filters"></div>
-        <div class="project-grid" id="projectGrid"></div>
-      </div>
-    </section>
-
-    <section id="plan">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">Plan</div><h2>What I'm working toward</h2></div>
-          <p>I want to keep getting better at both software and hardware, while putting more of my work out for people to use.</p>
-        </div>
-        <div class="plan-grid">
-          <div class="plan-card"><span>2025 to 2026</span><h3>Publish my first apps</h3><p>Released Chef's Ledger and Odontiv on the App Store.</p></div>
-          <div class="plan-card"><span>2026</span><h3>Learn through research</h3><p>Completed my ClearPolicy AI research internship and wrote a report on policy AI reliability.</p></div>
-          <div class="plan-card"><span>Fall 2026</span><h3>Keep building</h3><p>Work on TAPELLE prototypes and a small first version of KairoAI.</p></div>
-          <div class="plan-card"><span>Spring 2027</span><h3>More embedded projects</h3><p>Build more with sensors, microcontrollers, and cameras.</p></div>
-          <div class="plan-card"><span>Fall 2027 goal</span><h3>Transfer for ECE</h3><p>Continue studying engineering at a four-year university and keep building on what I've learned.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="education">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">Education</div><h2>School and learning</h2></div>
-          <p>I'm working on my engineering foundation through classes, personal projects, and research.</p>
-        </div>
-        <div class="experience-grid">
-          <article class="experience-card">
-            <div class="date">2026 to present</div>
-            <h3>De Anza College and Ohlone College</h3>
-            <p>Electrical and Computer Engineering. College GPA: 3.92. Current classes include data structures, linear algebra, and electricity and magnetism.</p>
-          </article>
-          <article class="experience-card">
-            <div class="date">Graduated 2026</div>
-            <h3>Newark Memorial High School</h3>
-            <p>Graduated with honors before continuing on to community college for engineering.</p>
-          </article>
-          <article class="experience-card">
-            <div class="date">Extra learning</div>
-            <h3>Online courses and certificates</h3>
-            <p>Completed courses through IBM SkillsBuild in AI, data, IT, and cybersecurity, along with additional AI learning.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">Experience</div><h2>Work I've done</h2></div>
-          <p>I've learned a lot from research, working with people, and building my own projects.</p>
-        </div>
-        <div class="experience-grid">
-          <article class="experience-card">
-            <div class="date">Jul 2026 to Oct 2026</div>
-            <h3>ClearPolicy | AI Research Intern</h3>
-            <p>Researched where AI tools can get policy information wrong. I compared 10 California ballot measures with official results, found 3 labels that didn't match, designed 12 test questions, and wrote a research paper with suggestions for improving accuracy.</p>
-            <div class="actions"><a class="button small" href="https://docs.google.com/document/d/18umTlEGEg6DXdEpuKFZj4H7H9dqQoBe8/edit?usp=drivesdk&amp;ouid=110374823140554729633&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Read research paper</a></div>
-          </article>
-          <article class="experience-card">
-            <div class="date">May 2023 to present</div>
-            <h3>Silliman Family and Aquatic Center</h3>
-            <p>I work as a lifeguard and water safety instructor. I watch over swimmers, teach lessons, and adapt how I teach to help students learn safely.</p>
-          </article>
-          <article class="experience-card">
-            <div class="date">Personal projects</div>
-            <h3>Software and hardware</h3>
-            <p>I've published two iPad apps and worked on electronics projects using Arduino, CAD, 3D printing, and soldering.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">Skills</div><h2>Tools I use and things I'm learning</h2></div>
-          <p>These are tools I've used in my work. I'm still learning and improving, especially on the engineering side.</p>
-        </div>
-        <div class="skills-grid">
-          <article class="skill-card"><h3>Software</h3><p>Apps, websites, and development tools.</p><div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">C++</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Xcode</span><span class="tag">CloudKit</span><span class="tag">PDFKit</span><span class="tag">GitHub</span></div></article>
-          <article class="skill-card"><h3>Hardware</h3><p>Building and testing physical projects.</p><div class="tags"><span class="tag">Arduino</span><span class="tag">Raspberry Pi</span><span class="tag">FreeCAD</span><span class="tag">3D printing</span><span class="tag">Soldering</span><span class="tag">LEDs</span></div></article>
-          <article class="skill-card"><h3>Research and design</h3><p>Understanding problems and checking results.</p><div class="tags"><span class="tag">AI evaluation</span><span class="tag">Research writing</span><span class="tag">Data checking</span><span class="tag">User research</span><span class="tag">UI/UX</span></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container contact-card">
-        <div class="eyebrow">Contact</div>
-        <h2>Get in touch</h2>
-        <p class="muted">I'm interested in internships, research, and projects involving software, AI, or electronics.</p>
-        <div class="actions">
-          <a class="button primary" href="mailto:realmwonders36@gmail.com">Email me</a>
-          <a class="button" href="https://www.linkedin.com/in/aditya-dave-2b23a8270/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="button" href="https://github.com/AdityaDave2008" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer><div class="container footer-row"><span>© <span id="year"></span> Aditya Dave</span><span>My portfolio</span></div></footer>
-
-  <dialog id="projectDialog">
-    <div class="dialog-head"><div><div class="eyebrow" id="dialogKicker"></div><h2 id="dialogTitle"></h2></div><button type="button" class="close-button" id="dialogClose" aria-label="Close details">×</button></div>
-    <p id="dialogSummary" class="muted"></p>
-    <div id="dialogContent"></div>
-  </dialog>
-
-  <script>
     const paperUrl = "https://docs.google.com/document/d/18umTlEGEg6DXdEpuKFZj4H7H9dqQoBe8/edit?usp=drivesdk&ouid=110374823140554729633&rtpof=true&sd=true";
 
     const projects = [
@@ -404,80 +241,82 @@
       }
     ];
 
-    const filters = document.getElementById("filters");
-    const grid = document.getElementById("projectGrid");
-    const dialog = document.getElementById("projectDialog");
-    const categories = ["All", "Apps", "Software", "Hardware", "Research"];
 
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[char]));
-    }
-
-    function renderProjects(category = "All") {
-      const visible = category === "All" ? projects : projects.filter(p => p.category === category);
-      grid.innerHTML = visible.map(p => {
-        const index = projects.indexOf(p);
-        return `<article class="project-card" style="--project-color:${p.color}">
-          <div class="project-top"><div><div class="project-kicker">${escapeHTML(p.subtitle)}</div><h3>${escapeHTML(p.title)}</h3></div><span class="status">${escapeHTML(p.status)}</span></div>
-          ${p.image ? `<img class="project-preview" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.imageAlt)}" width="1110" height="510" loading="lazy">` : ""}
-          <p class="project-summary">${escapeHTML(p.summary)}</p>
-          <p class="stage">${escapeHTML(p.stage)}</p>
-          <div class="tags">${p.tags.map(t => `<span class="tag">${escapeHTML(t)}</span>`).join("")}</div>
-          ${p.link && p.category === "Research" ? `<div><a class="button small primary" href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer">Read research paper</a></div>` : ""}
-          <div class="project-bottom"><span class="muted">${escapeHTML(p.status)}</span><button type="button" class="details-button" data-index="${index}">View details</button></div>
-        </article>`;
-      }).join("");
-    }
-
-    function renderFilters() {
-      filters.innerHTML = categories.map((c, i) => `<button type="button" class="filter ${i === 0 ? "active" : ""}" data-category="${c}">${c}</button>`).join("");
-    }
-
-    function openProject(index) {
-      const p = projects[index];
-      if (!p) return;
-      document.getElementById("dialogKicker").textContent = p.subtitle;
-      document.getElementById("dialogTitle").textContent = p.title;
-      document.getElementById("dialogSummary").textContent = p.summary;
-      document.getElementById("dialogContent").innerHTML = `
-        <div class="dialog-section"><h4>Where it stands</h4><p class="muted">${escapeHTML(p.stage)}</p></div>
-        <div class="dialog-section"><h4>What I've done</h4>${p.details.map(d => `<p class="muted">${escapeHTML(d)}</p>`).join("")}</div>
-        <div class="dialog-section"><h4>Plan</h4>${p.plan.map(s => `<div class="step muted">${escapeHTML(s)}</div>`).join("")}</div>
-        ${p.link ? `<div class="dialog-section"><a class="button primary" href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.linkText)}</a></div>` : ""}
-      `;
-      dialog.showModal();
-    }
-
-    filters.addEventListener("click", e => {
-      const button = e.target.closest("button[data-category]");
-      if (!button) return;
-      filters.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-      button.classList.add("active");
-      renderProjects(button.dataset.category);
-    });
-    grid.addEventListener("click", e => {
-      const button = e.target.closest("button[data-index]");
-      if (button) openProject(Number(button.dataset.index));
-    });
-    document.getElementById("dialogClose").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const themeToggle = document.getElementById("themeToggle");
-    try {
-      const savedTheme = localStorage.getItem("portfolio-theme");
-      if (["dark", "light"].includes(savedTheme)) document.documentElement.dataset.theme = savedTheme;
-    } catch (e) {}
-    themeToggle.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
-    });
-
-    renderFilters();
-    renderProjects();
-  </script>
-</body>
-</html>
+const $=s=>document.querySelector(s);
+$('#paper').href=paperUrl;
+$('#theme').onclick=()=>document.documentElement.classList.toggle('dark');
+const dialog=$('dialog');
+dialog.querySelector('button').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+function openProject(p){
+ $('article').innerHTML=`<small>${p.category} / ${p.status}</small><h2>${p.title}</h2>
+ ${p.image?'<img src="'+p.image+'" alt="'+p.imageAlt+'">':''}
+ <p>${p.summary}</p>${p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}
+ <ul>${p.details.map(t=>'<li>'+t+'</li>').join('')}</ul><p>${p.stage}</p>
+ <small>Project plan</small><ol>${p.plan.map(t=>'<li>'+t+'</li>').join('')}</ol>
+ ${p.link?'<a href="'+p.link+'" target="_blank" rel="noopener">'+p.linkText+' ↗</a>':''}`;
+ dialog.showModal();dialog.scrollTop=0;
+}
+function filter(category){
+ for(const b of $('.filters').children)b.setAttribute('aria-pressed',b.textContent===category);
+ $('#list').replaceChildren();
+ for(const i of [3,1,5,4,6,0,2,7]){
+ const p=projects[i];
+ if(category!=='All'&&category!==p.category)continue;
+ const b=document.createElement('button');b.className='item';
+ b.innerHTML=`<small>${p.category}</small><strong>${p.title}</strong><span>${p.status}</span><b>+</b>`;
+ b.onclick=()=>openProject(p);$('#list').append(b);
+ }
+}
+for(const category of ['All','Apps','Hardware','Research','Software']){
+ const b=document.createElement('button');b.textContent=category;b.onclick=()=>filter(category);$('.filters').append(b);
+}
+filter('All');
+for(let i=0;i<7;i++){
+ $('#spring').insertAdjacentHTML('beforeend',`<ellipse cx="300" cy="${251+i*16}" rx="46" ry="20" transform="rotate(-8 300 ${251+i*16})" stroke="url(#gold)" stroke-width="9" fill="none"/>`);
+}
+const scenes=[...document.querySelectorAll('.scene')];
+const reduced=matchMedia('(prefers-reduced-motion:reduce), (max-height:560px)');
+let current=-1;
+function go(i){
+ if(i===4){$('#work').scrollIntoView();return}
+ if(reduced.matches){render(i);return}
+ scrollTo({top:i*($('#story').offsetHeight-$('.stage').offsetHeight)/3,behavior:'smooth'});
+}
+scenes.forEach((s,i)=>{
+ const b=document.createElement('button');b.setAttribute('aria-label',['Introduction','Key surface','Clearance','Prototype'][i]);
+ b.onclick=()=>go(i);$('#steps').append(b);
+});
+$('#advance').onclick=e=>{e.preventDefault();go(current+1)};
+// Each camera pose defines zoom, vertical offset, part offsets and lateral shift.
+const poses=[[1,0,0,0,0,0],[1.35,130,-25,45,55,-45],[.84,8,-70,0,74,-30],[.95,12,-40,0,32,-35]];
+function render(progress){
+ const i=Math.round(progress),a=Math.floor(progress),t=progress-a;
+ const mix=t*t*(3-2*t);
+ const [z,y,c,h,b,x]=poses[a].map((v,k)=>v+(poses[Math.min(3,a+1)][k]-v)*mix);
+ $('#camera').setAttribute('transform',`translate(${300+x} ${300+y}) scale(${z}) translate(-300 -300)`);
+ for(const [id,v] of [['cap',c],['housing',h],['base',b]])$('#'+id).setAttribute('transform','translate(0 '+v+')');
+ $('#spring').setAttribute('transform',`translate(0 ${250+h}) scale(1 ${1+(b-h)/100}) translate(0 -250)`);
+ const zoomFade=Math.min(1,Math.abs(progress-1)*1.55);
+ for(const part of ['base','housing','spring'])$('#'+part).style.opacity=zoomFade;
+ const pin=$('#pin');
+ pin.style.opacity=Math.max(0,1-Math.abs(progress-i)*3);
+ if(i===current)return;
+ current=i;
+ scenes.forEach((s,j)=>{s.hidden=i!==j;$('#steps').children[j].setAttribute('aria-current',j===i)});
+ if(!reduced.matches)scenes[i].animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:330});
+ pin.setAttribute('visibility',i?'visible':'hidden');
+ pin.setAttribute('transform',['','translate(317 230)','translate(331 266)','translate(329 422)'][i]);
+ $('#note').textContent=['','KEY SURFACE','KEY TRAVEL','HOUSING'][i];
+ $('#advance').innerHTML='<span>↓</span> '+(i===3?'View work':reduced.matches?'Next detail':'Scroll to explore');
+}
+let queued=false;
+function sync(){
+ queued=false;
+ if(reduced.matches){render(current<0?0:current);return}
+ const distance=$('#story').offsetHeight-$('.stage').offsetHeight;
+ render(Math.max(0,Math.min(3,3*scrollY/distance)));
+}
+addEventListener('scroll',()=>{if(!queued&&!reduced.matches&&scrollY<=$('#story').offsetHeight){queued=true;requestAnimationFrame(sync)}},{passive:true});
+addEventListener('resize',sync);reduced.addEventListener('change',sync);sync();
+</script></html>
