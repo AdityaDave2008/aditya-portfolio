@@ -139,10 +139,53 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 }
 @media(max-width:380px){nav.wrap{gap:9px;font-size:12px}nav .pill{padding:6px 9px}.mark{width:27px}}
 @media(max-width:760px) and (max-height:740px){#device{top:72%;width:37svh}.copy p{font-size:14px}.copy h2{font-size:30px}.copy{top:12%}.row{margin-top:12px}}
+
+#press{outline:none;-webkit-tap-highlight-color:transparent}
+#press:focus-visible>path:nth-child(2){stroke:#072544;stroke-width:7}
+#press:focus-visible{filter:drop-shadow(0 0 7px white)}
+#intro{background:linear-gradient(180deg,var(--bg) 10%,var(--ice) 100%);text-align:center}
+#intro .wrap{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:110px 0 52px}
+#intro .label,#intro .row{justify-content:center}
+#intro .label:after{content:"";width:28px;height:2px;background:currentColor}
+#intro h1{font-size:clamp(68px,10vw,156px);line-height:1;margin:18px 0;letter-spacing:-.078em}
+#intro p{margin:auto auto 0;margin-top:0;max-width:55ch;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.02em;line-height:1.48}
+#intro .row{margin-top:24px}
+.previews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:clamp(38px,7vh,84px) auto 0;width:min(100%,1110px)}
+.previews button{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:linear-gradient(155deg,var(--bg) 25%,var(--ice));box-shadow:0 14px 35px #174b7910;border:1px solid var(--line);height:clamp(242px,31vh,330px);text-align:left;display:flex;flex-direction:column;padding:24px;transition:transform .3s,box-shadow .3s}
+.previews button:after{content:"";width:12px;height:12px;position:absolute;right:24px;top:25px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,84% 100%,84% 27%,12% 100%,0 88%,73% 16%,0 16%)}
+.previews strong{font-size:clamp(23px,2vw,32px);margin:7px 0 3px}
+.previews span{color:var(--dim);font-size:14px}
+.previews :is(svg,img){position:absolute;width:100%;height:56%;bottom:0;left:0;object-fit:contain;transition:transform .5s;filter:drop-shadow(0 8px 12px #00478022)}
+.previews img{height:49%;bottom:3%;padding:0 15px;border-radius:20px}
+.previews button:hover{transform:translateY(-5px);box-shadow:0 16px 36px #145a9820}
+.previews button:hover :is(svg,img){transform:scale(1.055)}
+#story{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){
+#intro .wrap>*{animation:appear .55s ease-out backwards}
+#intro p,#intro .row{animation-delay:.08s}
+#intro .previews{animation-delay:.18s}
+}
+@media(max-width:920px){
+.previews{gap:12px}.previews button{padding:18px 14px}.previews span{font-size:12px}
+}
+@media(max-width:760px){
+#intro .wrap{padding:92px 0 34px;width:90%}
+#intro .label{letter-spacing:.7px;gap:6px}
+#intro .label:before,#intro .label:after{width:14px}
+#intro h1{font-size:15vw}
+#intro p{font-size:16px;max-width:39ch}
+.previews{grid-template-columns:1fr;margin-top:30px;max-width:460px}
+.previews button{height:clamp(95px,13svh,125px);justify-content:center;padding:12px 16px;border-radius:18px}
+.previews strong{margin:3px 0;font-size:21px}
+.previews :is(svg,img){width:39%;left:auto;right:-2%;height:82%;bottom:0;padding:0}
+.previews img{right:1%;bottom:10%;height:75%}
+.previews button:after{display:none}
+.previews span{max-width:61%;line-height:1.2}
+}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
 <header><nav class="wrap"><a class="logo" href="#top"><svg class="mark"><use href="#ad"/></svg><span>Aditya Dave</span></a><details class="menu"><summary>Work</summary><div class="fly">
-<a href="#work">All projects <b>↓</b></a>
+<a href="#story">TAPELLE spotlight</a><a href="#work">All projects <b>↓</b></a>
 <details><summary>Hardware</summary><button data-project="0">TAPELLE</button><button data-project="1">Textbook stand</button><button data-project="6">NeoPixel build</button><button data-project="7">Embedded sensors</button></details>
 <details><summary>Apps & software</summary><button data-project="3">Odontiv</button><button data-project="4">Chef’s Ledger</button><button data-project="2">KairoAI</button></details>
 <button data-project="5">ClearPolicy research</button></div></details>
@@ -150,15 +193,46 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 <details class="menu"><summary>Links</summary><div class="fly"><a id="cv">Résumé <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://github.com/AdityaDave2008">GitHub <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a id="report">Research paper <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></details>
 <button id="theme" aria-label="Toggle dark theme"><svg width="19" height="19" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button><a class="pill" href="#contact">Contact</a></nav></header>
 <main id="top">
+<section id="intro"><div class="wrap">
+<div class="label">Electrical & Computer Engineering</div>
+<h1>Aditya Dave<em>.</em></h1>
+<p>I’m an engineering student building iPad apps, designing hardware, and studying how reliably AI answers real-world questions.</p>
+<div class="row"><a class="pill" href="#work">Explore work ↓</a><a href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div>
+<div class="previews">
+<button data-project="3"><small>iPad app</small><strong>Odontiv</strong><span>Dental inventory</span>
+<svg viewBox="0 0 300 160" aria-hidden="true">
+<g transform="rotate(-9 150 110)">
+<rect x="43" y="18" width="214" height="170" rx="15" fill="#122d48" stroke="#7099b4" stroke-width="3"/>
+<rect x="51" y="26" width="198" height="154" rx="9" fill="white"/>
+<path d="M60 26H104V180H51V35Q51 26 60 26" fill="#057ad8"/>
+<g stroke="#96d6ff" stroke-width="5" stroke-linecap="round"><path d="M64 71h25M64 85h18M64 99h23"/></g>
+<circle cx="69" cy="47" r="8" fill="white"/>
+<text x="116" y="52" font-size="12" font-weight="bold" fill="#0a3151">Inventory</text>
+<path stroke="#e4f3ff" stroke-width="22" d="M116 77H237M116 106H237M116 135H237"/>
+<path stroke="#438bc3" stroke-width="4" d="M126 77h44M126 106h56M126 135h35"/>
+<path stroke="#00bba6" stroke-width="7" stroke-linecap="round" d="M213 77h11M213 106h11M213 135h11"/>
+</g></svg></button>
+<button data-project="1"><small>Hardware</small><strong>Textbook stand</strong><span>3D-printable CAD model</span>
+<img src="images/textbook-stand-v3.png" alt=""></button>
+<button data-project="5"><small>AI research</small><strong>ClearPolicy</strong><span>Checking ballot measure labels</span>
+<svg viewBox="0 0 300 160" aria-hidden="true">
+<g transform="rotate(8 150 100)">
+<rect x="56" y="24" width="179" height="180" rx="9" fill="#71baff"/>
+<rect x="69" y="12" width="179" height="180" rx="9" fill="white"/>
+<text x="87" y="42" fill="#083d6b" font-size="13" font-weight="bold">ClearPolicy</text>
+<path d="M87 55h141M87 64h102M87 133h145M87 143h110" stroke="#c8e0f3" stroke-width="4"/>
+<path stroke="#3999df" stroke-width="10" d="M92 95h98"/>
+<path stroke="#f39662" stroke-width="10" d="M190 95h42"/>
+<text x="87" y="117" font-size="10" fill="#27506e">3 of 10 labels mismatched</text>
+</g></svg></button>
+</div></div></section>
+<section id="work" class="wrap block"><small>Project index / 08</small><h2>Selected work<em>.</em></h2><div class="filters"></div><div id="list"></div></section>
 <section id="story"><div class="stage"><div class="wrap">
 <div class="copy">
-<div class="scene"><div class="label">Electrical & Computer Engineering</div>
-<h1>Aditya <br>Dave<em>.</em></h1>
-<p>I’m an engineering student who builds hardware and iPad apps. One project started with a question about typing with long nails.</p>
-<div class="row"><a class="pill" href="#work">Explore work ↓</a><a href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></div>
+<div class="scene"><div class="label">Hardware spotlight</div><h2>TAPELLE<em>.</em></h2><p>What happens when a fingernail reaches the keyboard first? I’m exploring how keycap design can make typing more comfortable for people with long nails.</p><div class="row"><a href="#about">Skip to experience ↓</a></div></div>
 <div class="scene" hidden><small>TAPELLE concept / 01 &nbsp; User research</small><h2>Where does a<br> fingertip land<em>?</em></h2><p>With long nails, a nail can reach the keyboard before the fingertip does. I asked people how nail length and shape change the way they type.</p></div>
 <div class="scene" hidden><small>TAPELLE concept / 02 &nbsp; Design question</small><h2>Room for<br> the nail<em>.</em></h2><p>Can I give the nail more clearance while keeping the key easy to press? I’m exploring that question before committing to a key shape.</p></div>
-<div class="scene" hidden><small>TAPELLE concept / 03 &nbsp; Next step</small><h2>Test the fit<em>.</em></h2><p>A key can look right in FreeCAD and still feel awkward to type on. Comfort and typing accuracy are the two things I want to measure.</p><div class="row"><a class="pill" href="#work">All projects ↓</a></div></div>
+<div class="scene" hidden><small>TAPELLE concept / 03 &nbsp; Next step</small><h2>Test the fit<em>.</em></h2><p>A key can look right in FreeCAD and still feel awkward to type on. Comfort and typing accuracy are the two things I want to measure.</p><div class="row"><a class="pill" href="#about">Experience ↓</a></div></div>
 </div>
 <svg id="device" viewBox="0 0 600 600" role="group" aria-label="Concept illustration of a blue keycap, stem, copper spring and translucent switch housing">
 <defs>
@@ -198,9 +272,8 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 </g></g></g></g>
 <g id="pin" visibility="hidden"><path d="M0 0 64 -65" fill="none" stroke="currentColor" stroke-width="1.5"/><circle r="9" fill="#007ccb" stroke="white" stroke-width="4"/><rect x="49" y="-94" width="156" height="37" rx="18" fill="var(--ink)"/><text id="note" x="61" y="-69" fill="var(--bg)" font-family="monospace" font-size="19" font-weight="bold"></text></g>
 </svg>
-<div class="bottom"><a id="advance" href="#work"><span>↓</span> Scroll to explore</a><div id="steps"></div><small><button id="tryKey">Press the keycap</button></small></div>
+<div class="bottom"><a id="advance" href="#about"><span>↓</span> Scroll to explore</a><div id="steps"></div><small><button id="tryKey">Press the keycap</button></small></div>
 </div></div></section>
-<section id="work" class="wrap block"><small>Project index / 08</small><h2>Selected work<em>.</em></h2><div class="filters"></div><div id="list"></div></section>
 <section id="about" class="wrap block"><small>About me</small><h2>Experience & education<em>.</em></h2>
 <div class="entry" id="experience"><small>Aug to Dec 2026</small><div><h3>Beyond the Game Health</h3><p>As Product Lead Intern, I coordinated two interns across design and development. I scoped the first BTGH OS release around one task, getting an athlete from an event listing to a confirmed registration.</p></div></div>
 <div class="entry"><small>Jul to Oct 2026</small><div><h3>ClearPolicy · AI Research Intern</h3><p>I checked ten California ballot measures against official results and found three mismatched labels. I proposed twelve questions for testing how AI systems handle citations and uncertainty.</p><a id="paper">Read the paper ↗</a></div></div>
@@ -299,7 +372,7 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 const $=s=>document.querySelector(s);
 $('#paper').href=paperUrl;
 $('#theme').onclick=()=>document.documentElement.classList.toggle('dark');
-$('#cv').href=$('.scene a[target]').href;
+$('#cv').href=$('#intro a[target]').href;
 $('#report').href=paperUrl;
 const menus=[...document.querySelectorAll('.menu')];
 function closeMenus(except){
@@ -362,7 +435,7 @@ function visual(p,i){
  ];
  return `<aside class="visual">${p.image?'<img src="'+p.image+'" alt="'+p.imageAlt+'">':art[i]}
  ${p.link?'<a class="pill" href="'+p.link+'" target="_blank" rel="noopener">'+(p.category==='Apps'?'Open App Store':p.linkText)+' <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a>':''}
- ${i===0?'<button class="pill" id="replay">Explore the keycap ↑</button>':''}</aside>`;
+ ${i===0?'<button class="pill" id="replay">Explore the keycap ↓</button>':''}</aside>`;
 }
 function filter(category){
  for(const b of $('.filters').children)b.setAttribute('aria-pressed',b.textContent===category);
@@ -381,7 +454,7 @@ function filter(category){
   if(d.open&&d.getBoundingClientRect().top<75)d.scrollIntoView({block:'start'});
  });
  $('#list').append(d);
- if(i===0)$('#replay').onclick=()=>{go(1);if(reduced.matches)scrollTo(0,0)};
+ if(i===0)$('#replay').onclick=()=>go(0);
  }
 }
 for(const category of ['All','Apps','Hardware','Research','Software']){
@@ -395,9 +468,9 @@ const scenes=[...document.querySelectorAll('.scene')];
 const reduced=matchMedia('(prefers-reduced-motion:reduce), (max-height:560px)');
 let current=-1;
 function go(i){
- if(i===4){$('#work').scrollIntoView();return}
- if(reduced.matches){render(i);return}
- scrollTo({top:i*($('#story').offsetHeight-$('.stage').offsetHeight)/3,behavior:'smooth'});
+ if(i===4){$('#about').scrollIntoView();return}
+ if(reduced.matches){render(i);$('#story').scrollIntoView();return}
+ scrollTo({top:$('#story').offsetTop+i*($('#story').offsetHeight-$('.stage').offsetHeight)/3,behavior:'smooth'});
 }
 scenes.forEach((s,i)=>{
  const b=document.createElement('button');b.setAttribute('aria-label',['Introduction','Key surface','Clearance','Prototype'][i]);
@@ -424,15 +497,15 @@ function render(progress){
  pin.setAttribute('visibility',i?'visible':'hidden');
  pin.setAttribute('transform',['','translate(317 230)','translate(331 266)','translate(329 422)'][i]);
  $('#note').textContent=['','KEY SURFACE','KEY HEIGHT','SWITCH'][i];
- $('#advance').innerHTML='<span>↓</span> '+(i===3?'View work':reduced.matches?'Next detail':'Scroll to explore');
+ $('#advance').innerHTML='<span>↓</span> '+(i===3?'Experience':reduced.matches?'Next detail':'Scroll to explore');
 }
 let queued=false;
 function sync(){
  queued=false;
  if(reduced.matches){render(current<0?0:current);return}
  const distance=$('#story').offsetHeight-$('.stage').offsetHeight;
- render(Math.max(0,Math.min(3,3*scrollY/distance)));
+ render(Math.max(0,Math.min(3,3*(scrollY-$('#story').offsetTop)/distance)));
 }
-addEventListener('scroll',()=>{if(!queued&&!reduced.matches&&scrollY<=$('#story').offsetHeight){queued=true;requestAnimationFrame(sync)}},{passive:true});
+addEventListener('scroll',()=>{if(!queued&&!reduced.matches){queued=true;requestAnimationFrame(sync)}},{passive:true});
 addEventListener('resize',sync);reduced.addEventListener('change',sync);sync();
 </script></html>
