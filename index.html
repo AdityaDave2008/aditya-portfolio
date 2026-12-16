@@ -140,6 +140,11 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 @media(max-width:380px){nav.wrap{gap:9px;font-size:12px}nav .pill{padding:6px 9px}.mark{width:27px}}
 @media(max-width:760px) and (max-height:740px){#device{top:72%;width:37svh}.copy p{font-size:14px}.copy h2{font-size:30px}.copy{top:12%}.row{margin-top:12px}}
 
+#device,#device *,.bottom,.bottom *{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+ -webkit-tap-highlight-color:transparent;
+}
+#device ::selection,.bottom ::selection{background:transparent}
 #press{outline:none;-webkit-tap-highlight-color:transparent}
 #press:focus-visible>path:nth-child(2){stroke:#072544;stroke-width:7}
 #press:focus-visible{filter:drop-shadow(0 0 7px white)}
@@ -182,6 +187,22 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 .previews button:after{display:none}
 .previews span{max-width:61%;line-height:1.2}
 }
+
+.info ul,.entry ul{padding-left:1.18em;margin:14px 0 0;max-width:62ch;color:var(--dim)}
+.info li,.entry li{padding-left:5px;margin:7px 0;line-height:1.5}
+.info li::marker,.entry li::marker{color:var(--blue)}
+.info .next{border-left:3px solid var(--blue);padding:3px 0 3px 15px;margin:19px 0}
+.next ul{margin:5px 0 0}
+.entry h3{font-size:clamp(22px,2vw,30px)}
+.entry .role{font-weight:600;color:var(--blue);margin-top:6px}
+.entry{padding:32px 0}
+.info p{margin:10px 0 12px}
+.info .tags{margin-top:16px}
+.skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.skill-groups h3{font-size:19px;margin-bottom:10px}
+.skill-groups .tag{font-size:13px;padding:4px 10px;background:var(--ice);border:0}
+@media(max-width:900px){.skill-groups{grid-template-columns:1fr;gap:12px}}
+@media(max-width:760px){.entry{padding:23px 0}.entry li,.info li{font-size:15px}.item{padding:20px 0}.filters{margin-bottom:22px}}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
 <header><nav class="wrap"><a class="logo" href="#top"><svg class="mark"><use href="#ad"/></svg><span>Aditya Dave</span></a><details class="menu"><summary>Work</summary><div class="fly">
@@ -275,11 +296,25 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 <div class="bottom"><a id="advance" href="#about"><span>↓</span> Scroll to explore</a><div id="steps"></div><small><button id="tryKey">Press the keycap</button></small></div>
 </div></div></section>
 <section id="about" class="wrap block"><small>About me</small><h2>Experience & education<em>.</em></h2>
-<div class="entry" id="experience"><small>Aug to Dec 2026</small><div><h3>Beyond the Game Health</h3><p>As Product Lead Intern, I coordinated two interns across design and development. I scoped the first BTGH OS release around one task, getting an athlete from an event listing to a confirmed registration.</p></div></div>
-<div class="entry"><small>Jul to Oct 2026</small><div><h3>ClearPolicy · AI Research Intern</h3><p>I checked ten California ballot measures against official results and found three mismatched labels. I proposed twelve questions for testing how AI systems handle citations and uncertainty.</p><a id="paper">Read the paper ↗</a></div></div>
-<div class="entry"><small>Since May 2023</small><div><h3>Silliman Family Aquatic Center</h3><p>I work as a lifeguard and water safety instructor. Teaching swim lessons has taught me to recognize when a student needs a different explanation.</p></div></div>
-<div class="entry" id="education"><small>Education / 2026 onward</small><div><h3>De Anza College & Ohlone College</h3><p>I study electrical and computer engineering, with coursework in data structures, linear algebra, and electricity and magnetism. My goal is to transfer in fall 2027.</p><p>I graduated with honors from Newark Memorial High School and completed IBM SkillsBuild courses in AI, data, IT, and cybersecurity.</p></div></div>
-<div class="entry" id="skills"><small>Tools & skills</small><div><h3>Software, hardware & research</h3><p>Swift, SwiftUI, C++, React, Node.js, Xcode, CloudKit, PDFKit, GitHub</p><p>Arduino, Raspberry Pi, FreeCAD, 3D printing, soldering, LEDs</p><p>AI evaluation, technical writing, user research, UI design</p></div></div>
+<div class="entry" id="experience"><small>Aug to Dec 2026</small><div>
+<h3>Beyond the Game Health</h3><p class="role">Product Lead Intern</p>
+<ul><li>Coordinated two interns working on product design and development.</li>
+<li>Defined the first BTGH OS registration flow, from browsing events to receiving confirmation.</li></ul></div></div>
+<div class="entry"><small>Jul to Oct 2026</small><div>
+<h3>ClearPolicy</h3><p class="role">AI Research Intern</p>
+<ul><li>Checked 10 California ballot measures against official results and found 3 mismatched labels.</li>
+<li>Proposed 12 questions to test how AI systems handle citations and uncertainty.</li></ul>
+<a id="paper">Read the research paper ↗</a></div></div>
+<div class="entry"><small>Since May 2023</small><div>
+<h3>Silliman Family Aquatic Center</h3><p class="role">Lifeguard & Water Safety Instructor</p>
+<ul><li>Monitor swimmers and teach water safety.</li><li>Adapt swim drills and explanations to each student’s needs.</li></ul></div></div>
+<div class="entry" id="education"><small>Education</small><div>
+<h3>De Anza College & Ohlone College</h3><p class="role">Electrical & Computer Engineering · Aiming to transfer in fall 2027</p>
+<ul><li>Coursework in data structures, linear algebra, and electricity and magnetism.</li>
+<li>Completed IBM SkillsBuild courses in AI, data, IT, and cybersecurity.</li>
+<li>Graduated with honors from Newark Memorial High School.</li></ul></div></div>
+<div class="entry" id="skills"><small>Skills & tools</small><div class="skill-groups">
+<div><h3>Software</h3><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">C++</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Xcode</span><span class="tag">CloudKit</span><span class="tag">PDFKit</span><span class="tag">GitHub</span></div><div><h3>Hardware</h3><span class="tag">Arduino</span><span class="tag">Raspberry Pi</span><span class="tag">FreeCAD</span><span class="tag">3D printing</span><span class="tag">Soldering</span><span class="tag">LEDs</span></div><div><h3>Research & design</h3><span class="tag">AI evaluation</span><span class="tag">Technical writing</span><span class="tag">User research</span><span class="tag">UI design</span></div></div></div>
 </section>
 <section id="contact" class="wrap block"><small>Contact</small><h2>Let’s build something<em>.</em></h2><p>I’m looking for summer 2027 internships and research opportunities in software, electronics, and AI.</p><div class="row"><a class="pill" href="mailto:realmwonders36@gmail.com">realmwonders36@gmail.com <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></section></main>
 <footer class="wrap">© Aditya Dave<a href="https://github.com/AdityaDave2008">GitHub <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="#top" aria-label="Back to top">↑</a></footer>
@@ -291,8 +326,7 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
       {
         title: "TAPELLE", category: "Hardware", status: "In progress",
         subtitle: "Keyboard design and user research",
-        summary: "I'm working on a keyboard design that is easier to use with long nails. The idea came from a typing problem I wanted to understand better.",
-        stage: "The design focuses on comfort and typing accuracy.",
+        summary: "I’m exploring how key shapes affect comfort and accuracy for people who type with long nails.",
         tags: ["User research", "FreeCAD", "3D printing", "Design"],
         details: ["Gathered feedback about how nail length and shape affect typing.", "Using CAD and 3D printing to explore the design."],
         plan: ["Use feedback to refine the design"]
@@ -300,29 +334,26 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
       {
         title: "Heavy-Duty Textbook Stand", category: "Hardware", status: "CAD prototype",
         subtitle: "A screw-free stand for my physics textbook",
-        summary: "I wanted to read my physics textbook upright and turn pages without holding both covers open. I designed two angled cradles that join with two slide-in connector bars. A removable finger on each side holds the pages in place.",
-        stage: "CAD and printable files are available. Testing with an 8 lb book is still pending.",
+        summary: "Two angled cradles and slide-in bars keep my physics textbook upright while removable fingers hold the pages open.",
         tags: ["FreeCAD", "3D printing", "Mechanical design"],
         image: "images/textbook-stand-v3.png",
         imageAlt: "V3 assembly with two teal cradles joined by gray connector bars and a yellow page finger on each ledge",
-        details: ["I set the backrests at 70° and gave each page finger seven positions so it can move as the page stack changes thickness.", "In V3, I narrowed the inner frames and kept the cover supports wide. That reduced the modeled volume of each cradle by 49.6% compared with V2 while keeping the same bars and fingers."],
-        plan: ["Check the connector and page-finger fit on printed parts", "Load the stand in steps up to 8 lb and measure how far the ledges bend"],
+        details: ["Set the backrests at 70° and gave each page finger seven positions.", "Reduced the modeled volume of each cradle by 49.6% from V2 to V3 by narrowing the inner frames."],
+        plan: ["Check the connector and page-finger fit on printed parts", "Test loads up to 8 lb and measure ledge deflection"],
         link: "https://github.com/AdityaDave2008/heavy-duty-textbook-stand#readme", linkText: "View CAD and printable files"
       },
       {
         title: "KairoAI", category: "Software", status: "In progress",
         subtitle: "AI sports coaching idea",
-        summary: "KairoAI is a sports coaching app idea I'm developing. I want it to give players feedback they can use when they practice.",
-        stage: "Planning the first version and deciding what it should do well.",
+        summary: "I’m planning a coaching app that gives athletes feedback during practice.",
         tags: ["AI", "App design", "Sports", "UX"],
-        details: ["Working on a smaller first version before adding more features.", "Thinking through what useful and reliable coaching feedback should look like."],
+        details: ["Starting with a single coaching feature.", "Exploring how players can judge whether a suggestion helped."],
         plan: ["Build one working feedback feature", "Let a small group try it", "Improve it from their feedback"]
       },
       {
         title: "Odontiv", category: "Apps", status: "Published",
         subtitle: "iPad app for dental offices",
         summary: "An iPad app I made to help dental offices keep track of supplies, costs, expiration dates, and receipts.",
-        stage: "Available on the App Store.",
         tags: ["Swift", "SwiftUI", "CloudKit", "PDFKit"],
         details: ["Published in April 2026.", "Includes inventory tracking, alerts, receipt tools, and PDF exports."],
         plan: ["Get feedback from users", "Improve the app where people need it most"],
@@ -332,7 +363,6 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
         title: "Chef's Ledger", category: "Apps", status: "Published",
         subtitle: "iPad app for kitchen inventory",
         summary: "An app I built for tracking food supplies, shopping, and expenses in a kitchen.",
-        stage: "Available on the App Store.",
         tags: ["Swift", "SwiftUI", "Inventory", "PDFKit"],
         details: ["Published in November 2025.", "Includes shopping lists, low-stock alerts, expense tracking, and receipts."],
         plan: ["Keep improving how easy it is to use", "Reach more people who could benefit from it"],
@@ -342,9 +372,8 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
         title: "ClearPolicy AI Research", category: "Research", status: "Completed",
         subtitle: "LLM reliability and policy research",
         summary: "During my ClearPolicy internship, I studied how AI can give wrong or misleading answers about laws and policies.",
-        stage: "Internship and research report completed in October 2026.",
         tags: ["LLM evaluation", "Policy research", "Data checking", "Technical writing"],
-        details: ["Compared 10 California ballot measures with official election results and found 3 mismatched labels.", "Designed 12 test questions about legal status, citations, and uncertainty. These were proposed tests, not completed model experiments.", "Wrote a research paper with findings and ideas for improving AI reliability."],
+        details: ["Compared 10 California ballot measures with official election results and found 3 mismatched labels.", "Proposed 12 questions about legal status, citations, and uncertainty. Model testing remains open.", "Wrote a research paper with findings and ideas for improving AI reliability."],
         plan: ["Research and paper finished", "The 12 questions could be used for future testing"],
         link: paperUrl, linkText: "Read research paper"
       },
@@ -352,16 +381,14 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
         title: "NeoPixel Electronics Build", category: "Hardware", status: "Completed",
         subtitle: "Arduino, LEDs, and 3D printing",
         summary: "I built an electronics project with a custom printed body, an Arduino Nano, and programmable LEDs.",
-        stage: "Built and tested.",
         tags: ["Arduino", "FreeCAD", "3D printing", "Soldering"],
-        details: ["Worked on wiring, controls, the enclosure, and the LED behavior.", "Had to fix power and fit issues while testing."],
+        details: ["Worked on wiring, controls, the enclosure, and the LED behavior.", "Resolved power and enclosure fit issues during testing."],
         plan: ["Add more photos and a clear build explanation"]
       },
       {
         title: "Embedded Camera and Sensor Project", category: "Hardware", status: "Planned",
         subtitle: "A future engineering build",
         summary: "I want to build a small system that uses sensors or a camera to collect and work with real-world data.",
-        stage: "Still planning. This is not a completed project.",
         tags: ["ESP32", "Raspberry Pi", "Sensors", "OpenCV"],
         details: ["Interested in connecting hardware with software and testing the results."],
         plan: ["Choose one problem to solve", "Pick the hardware", "Build a small prototype and test it"]
@@ -417,6 +444,11 @@ function clickSwitch(){
   const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);source.start(ctx.currentTime+delay);
  }
 }
+// Keep rapid pointer presses from starting a selection in the adjacent SVG text.
+for(const control of [$('#press'),$('#tryKey')]){
+ control.addEventListener('mousedown',event=>{if(event.button===0)event.preventDefault()});
+ control.addEventListener('selectstart',event=>event.preventDefault());
+}
 $('#press').onclick=$('#tryKey').onclick=clickSwitch;
 $('#press').onkeydown=e=>{
  if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)clickSwitch()}
@@ -447,9 +479,9 @@ function filter(category){
  d.name='projects';d.className='project';d.id='project-'+i;
  d.innerHTML=`<summary class="item"><small>${p.category}</small><strong>${p.title}</strong><span>${p.status}</span><b aria-hidden="true">+</b></summary>
  <div class="info"><div><h3>${p.subtitle}</h3><p>${p.summary}</p>
- ${p.details.map(t=>'<p>'+t+'</p>').join('')}
- ${!['Completed','Published'].includes(p.status)?'<p>'+p.stage+'</p><p><b>Next step</b> · '+p.plan.join('. ')+'.</p>':''}
- ${p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}</div>${visual(p,i)}</div>`;
+ <ul>${p.details.map(t=>'<li>'+t+'</li>').join('')}</ul>
+ ${!['Completed','Published'].includes(p.status)?'<div class="next"><small>Next '+(p.plan.length===1?'step':'steps')+'</small><ul>'+p.plan.map(t=>'<li>'+t+'.</li>').join('')+'</ul></div>':''}
+ <div class="tags">${p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}</div></div>${visual(p,i)}</div>`;
  d.addEventListener('toggle',()=>{
   if(d.open&&d.getBoundingClientRect().top<75)d.scrollIntoView({block:'start'});
  });
