@@ -215,8 +215,13 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 #project-1 .visual{padding:12px 12px 20px;gap:12px}
 .standFrame{width:100%;aspect-ratio:16/9;background:var(--bg);display:grid;place-items:center}
 .standFrame img{width:100%;height:100%;max-height:100%;object-fit:contain}
-.standFrame img[hidden]{display:none}
-.standFrame:has(.side:not([hidden])){aspect-ratio:4/3}
+.standFrame img{transition:opacity .55s ease}
+.standFrame img[aria-hidden=true]{opacity:0;pointer-events:none}
+.standFrame{background:#0a1c2c}
+.views .photoLabel{min-width:96px;align-self:center;text-align:center;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.views [data-step]{font-size:20px;background:var(--bg);border-radius:50%;width:42px;height:42px;padding:0}
+.views .playback{min-width:66px;background:var(--bg);padding:8px}
+.cadLink{font-size:14px;color:var(--blue);font-weight:600}
 .standFrame img.side{position:absolute;inset:0}
 .views{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
 .views button{font-size:14px;padding:8px 13px;border-radius:22px;color:var(--ink)}
@@ -482,31 +487,57 @@ $('#press').onkeydown=e=>{
 const standViews=[
  ['Angle','images/stand-angle.webp','Assembled blue stand with red slide-in bars and adjustable page holders','turned'],
  ['Front','images/stand-front.webp','Front view of the two cradles and seven slots for each page holder','turned'],
- ['Side','images/stand-side.webp','Side profile of the angled support and the red page holder','side'],
- ['CAD',projects[1].image,projects[1].imageAlt,'']
+ ['Side','images/stand-side.webp','Side profile of the angled support and the red page holder','side']
 ];
 function gallery(large=false){
  const tag=large?'div':'button';
- return `<${tag} class="standFrame" ${large?'':'aria-label="Enlarge textbook stand image"'}>
- ${standViews.map(([label,src,alt,cls],n)=>`<img loading="lazy" class="${cls}" src="${src}" alt="${alt}" ${n?'hidden':''}>`).join('')}
- </${tag}><div class="views" role="group" aria-label="Choose view">${standViews.map(([label],n)=>`<button aria-pressed="${n===0}" data-view="${n}">${label}</button>`).join('')}</div>`;
+ return `<${tag} class="standFrame" ${large?'':'aria-label="Enlarge textbook stand photo"'}>
+ ${standViews.map(([label,src,alt,cls],n)=>`<img loading="lazy" class="${cls}" src="${src}" alt="${alt}" aria-hidden="${n!==0}">`).join('')}
+ </${tag}><div class="views" role="group" aria-label="Photo controls">
+ <button data-step="-1" aria-label="Previous photo">←</button>
+ <span class="photoLabel">1 / 3 · Angle</span>
+ <button data-step="1" aria-label="Next photo">→</button>
+ ${large?'':'<button class="playback">Pause</button>'}</div>
+ ${large?'':'<a class="cadLink" href="'+projects[1].image+'" target="_blank" rel="noopener">View CAD rendering</a>'}`;
 }
 const zoom=$('#zoom');
-let selectedView=0;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let selectedView=0, paused=motionPreference.matches, timer;
 function selectView(n){
  selectedView=(n+standViews.length)%standViews.length;
  document.querySelectorAll('.standFrame').forEach(frame=>{
-  [...frame.children].forEach((img,i)=>img.hidden=i!==selectedView);
-  [...frame.nextElementSibling.children].forEach((btn,i)=>btn.setAttribute('aria-pressed',i===selectedView));
+  [...frame.children].forEach((img,i)=>img.setAttribute('aria-hidden',i!==selectedView));
+  frame.nextElementSibling.querySelector('.photoLabel').textContent=
+    (selectedView+1)+' / '+standViews.length+' · '+standViews[selectedView][0];
  });
 }
+function scheduleSlide(){
+ clearTimeout(timer);
+ const play=$('#project-1 .playback');
+ if(!play)return;
+ play.textContent=paused?'Play':'Pause';
+ play.setAttribute('aria-label',play.textContent+' slideshow');
+ if(paused||zoom.open||document.hidden||!$('#project-1').open)return;
+ timer=setTimeout(()=>{
+  const frame=$('#project-1 .standFrame');
+  if(!frame||!$('#project-1').open)return;
+  const box=frame.getBoundingClientRect();
+  if(box.bottom>70&&box.top<innerHeight)selectView(selectedView+1);
+  scheduleSlide();
+ },4000);
+}
+motionPreference.addEventListener('change',()=>{paused=motionPreference.matches;scheduleSlide()});
+document.addEventListener('visibilitychange',scheduleSlide);
+zoom.addEventListener('close',scheduleSlide);
 document.addEventListener('click',e=>{
- const choice=e.target.closest('[data-view]');
- if(choice)selectView(Number(choice.dataset.view));
+ const step=e.target.closest('[data-step]');
+ if(step){selectView(selectedView+Number(step.dataset.step));scheduleSlide()}
+ if(e.target.closest('.playback')){paused=!paused;scheduleSlide()}
  if(e.target.closest('button.standFrame')){
   $('#large').innerHTML=gallery(true);
-  selectView($('#project-1 [aria-pressed=true]')?.dataset.view*1||0);
+  selectView(selectedView);
   zoom.showModal();
+  scheduleSlide();
  }
  if(e.target===zoom||e.target.closest('#zoom .close'))zoom.close();
 });
@@ -544,6 +575,7 @@ function filter(category){
  ${!['Completed','Published'].includes(p.status)?'<div class="next"><small>Next '+(p.plan.length===1?'step':'steps')+'</small><ul>'+p.plan.map(t=>'<li>'+t+'.</li>').join('')+'</ul></div>':''}
  <div class="tags">${p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}</div></div>${visual(p,i)}</div>`;
  d.addEventListener('toggle',()=>{
+  if(i===1&&d.isConnected){if(d.open)selectView(0);scheduleSlide()}
   if(d.open&&d.getBoundingClientRect().top<75)d.scrollIntoView({block:'start'});
  });
  $('#list').append(d);
