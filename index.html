@@ -301,10 +301,19 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 .timeline{bottom:0}#gold{width:37vw;max-width:66svh}
 }
 @media(prefers-reduced-motion:reduce){#leads .signal{display:none}}
+.fly{background:#101010fa;box-shadow:0 16px 46px #000a}
+@media(max-width:390px){nav.wrap{gap:9px;width:95%;font-size:12px}.menu summary{gap:5px}nav .pill{padding:7px 10px}}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
 <header><nav class="wrap"><button class="logo" data-stop="0" aria-label="Introduction"><svg class="mark"><use href="#ad"/></svg></button>
-<button data-open="work">Projects</button><button data-open="about">About</button><a id="cv" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing">Résumé</a><button class="pill" data-open="contact">Contact</button></nav></header>
+<details class="menu"><summary>Work</summary><div class="fly">
+<button data-open="story">TAPELLE spotlight</button><button data-open="work">All projects</button>
+<details><summary>Hardware</summary><button data-project="0">TAPELLE</button><button data-project="1">Textbook stand</button><button data-project="6">NeoPixel build</button><button data-project="7">Embedded sensors</button></details>
+<details><summary>Apps & software</summary><button data-project="3">Odontiv</button><button data-project="4">Chef’s Ledger</button><button data-project="2">KairoAI</button></details>
+<button data-project="5">ClearPolicy research</button></div></details>
+<details class="menu"><summary>About</summary><div class="fly"><button data-open="about">Overview</button><button data-open="experience">Experience</button><button data-open="education">Education</button><button data-open="skills">Skills</button></div></details>
+<details class="menu"><summary>Links</summary><div class="fly"><a id="cv" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing">Résumé <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://github.com/AdityaDave2008">GitHub <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a id="report">Research paper <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></details>
+<button class="pill" data-open="contact">Contact</button></nav></header>
 <main id="mind">
 <canvas width="950" height="950" aria-hidden="true" id="gold"></canvas>
 <svg id="leads" aria-hidden="true"><g id="w0"><path/><path class="signal" pathLength="100"/><circle r="3"/></g><g id="w1"><path/><path class="signal" pathLength="100"/><circle r="3"/></g></svg>
@@ -753,23 +762,23 @@ surface.onkeydown=e=>{
  }
  e.preventDefault();drawSoon();
 };
-// Two cortical hemispheres. The only camera motion is yaw around the vertical axis.
+// One continuous folded surface. The only camera motion is yaw around the vertical axis.
 function anatomy(){
  const {sin,cos,abs,pow,PI}=Math,points=[];
- for(const sign of [-1,1])for(let j=0;j<=132;j++){
+ for(let j=0;j<=132;j++){
   const lat=PI*(j/132-.5);
-  for(let i=0;i<=220;i++){
-   const lon=i*PI/110;
+  for(let i=0;i<=340;i++){
+   const lon=i*PI/170;
    const x=cos(lat)*cos(lon),z=cos(lat)*sin(lon),y=sin(lat);
-   const X=sign*(.49+.47*x),Z=z*1.08,Y=y*.78;
+   const X=x*.97,Z=z*1.09,Y=y*.77;
    const a=10*X+2.2*sin(5*Z+4*Y)+1.2*cos(6*Y-X);
    const b=10*Z+3.1*sin(4*Y+3*X)+cos(8*X);
    const g=sin(a)+cos(b)+.83*sin(12*Y+2*sin(6*Z-2*X))+.35*cos(16*Z-11*X+4*Y);
    const groove=Math.exp(-g*g*3.3);
    const fold=1-.115*groove+.034*sin(12*Z+4*X)*sin(7*Y+X*4);
-   const width=x<0?pow(1+x,1.9)-1:x*fold;
-   const h=Y*fold+.055*(z*z-.5)-.055*y*y*y+.044*sin(5*X)*z;
-   points.push(sign*(.488+width*.47),h,Z*fold,1-groove);
+   const width=X*fold*(1+.12*y*y+.07*z*z);
+   const h=Y*fold*(1+.16*x*x+.12*z*z)+.04*z*z+.04*sin(5*X)*z;
+   points.push(width,h,Z*fold*(1+.11*y*y),1-groove);
   }
  }
  return new Float32Array(points);
@@ -789,7 +798,7 @@ function brainImage(canvas,angle){
  }
  // Fine illuminated filaments with darker, recessed sulci.
  for(let i=4;i<neurons.length;i+=4){
-  if(i%884===0)continue;
+  if(i%1364===0)continue;
   const x=project[i-4],y=project[i-3],d=project[i-2];
   const dx=project[i]-x,dy=project[i+1]-y,dz=project[i+2]-d;
   const count=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy)));
@@ -808,10 +817,27 @@ function brainImage(canvas,angle){
  ctx.putImageData(pix,0,0);
 }
 const detail=$('#detail');
+$('#report').href=paperUrl;
+const menus=[...document.querySelectorAll('.menu')];
+function dismissMenus(keep){
+ for(const menu of menus)if(menu!==keep)menu.open=false;
+}
+document.addEventListener('click',e=>{
+ dismissMenus(e.target.closest('button,a')?null:e.target.closest('.menu'));
+},true);
+document.addEventListener('focusin',e=>dismissMenus(e.target.closest('.menu')));
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ const menu=menus.find(m=>m.open);
+ if(menu){dismissMenus();menu.querySelector('summary').focus()}
+});
 function showPanel(which){
+ const section=['skills','experience','education'].includes(which)?$('#'+which):null;
+ if(section)which='about';
  for(const el of detail.querySelectorAll(':scope > section,:scope > footer'))el.hidden=el.id!==which&&!(which==='contact'&&el.tagName==='FOOTER');
  if(!detail.open)detail.showModal();
  detail.scrollTop=0;
+ if(section)detail.scrollTop=section.getBoundingClientRect().top-detail.getBoundingClientRect().top-70;
  if(which==='story')render(0);
  if(which==='work')scheduleSlide();
 }
