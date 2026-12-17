@@ -233,6 +233,23 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 #zoom .views{padding:10px}
 #zoom .close{position:absolute;top:12px;right:12px;background:var(--bg);border-radius:50%;width:44px;height:44px;font-size:28px;z-index:2}
 @media(max-width:760px){.standCover{inset:12% 3% 12% 61%}.views button{padding:8px 10px;font-size:13px}}
+button.cadLink{display:flex;align-items:center;gap:9px;border:1px solid var(--blue);border-radius:30px;padding:10px 22px;font-size:15px}
+button.cadLink:hover{background:var(--bg)}
+#model{color:var(--ink);background:var(--bg);border:none;border-radius:22px;width:min(1060px,96vw);padding:0;max-height:96dvh}
+#model::backdrop{background:#02182dba;backdrop-filter:blur(6px)}
+body:has(#model[open]){overflow:hidden}
+.modelHead,.modelControls{display:flex;align-items:center;padding:16px 22px;justify-content:space-between}
+#model h3{font-size:24px;margin-top:4px}
+#model button{border-radius:24px;background:var(--ice);padding:9px 15px;min-width:42px;font-size:14px;font-weight:600}
+#model .modelHead button{font-size:24px;line-height:1}
+#model button:hover{color:white;background:#0065b3}
+#model canvas{display:block;width:100%;height:min(59dvh,585px);background:radial-gradient(ellipse,var(--bg),var(--ice));touch-action:none;cursor:grab;user-select:none}
+#model canvas:active{cursor:grabbing}
+.modelControls{justify-content:center;gap:6px;flex-wrap:wrap}
+#model p{text-align:center;max-width:none;font-size:14px;margin:0 8px 16px}
+#model a{margin:0}
+@media(max-width:650px){#model canvas{height:min(46dvh,82vw)}.modelControls{padding:12px 5px}#model button{padding:9px 11px}#model p{font-size:12px}}
+@media(max-height:480px){#model canvas{height:49dvh}.modelHead,.modelControls{padding:6px}.modelHead small{display:none}}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
 <header><nav class="wrap"><a class="logo" href="#top"><svg class="mark"><use href="#ad"/></svg><span>Aditya Dave</span></a><details class="menu"><summary>Work</summary><div class="fly">
@@ -348,6 +365,16 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 </section>
 <section id="contact" class="wrap block"><small>Contact</small><h2>Let’s build something<em>.</em></h2><p>I’m looking for summer 2027 internships and research opportunities in software, electronics, and AI.</p><div class="row"><a class="pill" href="mailto:realmwonders36@gmail.com">realmwonders36@gmail.com <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></section></main>
 <footer class="wrap">© Aditya Dave<a href="https://github.com/AdityaDave2008">GitHub <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="#top" aria-label="Back to top">↑</a></footer>
+<dialog id="model" aria-labelledby="modelTitle">
+ <div class="modelHead"><div><small>V3 · 440 × 190 × 186 mm</small><h3 id="modelTitle">Textbook stand</h3></div>
+ <button aria-label="Close 3D viewer" data-action="close">×</button></div>
+ <canvas tabindex="0" aria-label="3D model of the assembled stand. Drag or use arrow keys to rotate. Use plus and minus to zoom. Press Home to reset."></canvas>
+ <div class="modelControls">
+ <button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button>
+ <button data-action="reset">Reset</button><button data-action="front">Front</button><button data-action="side">Side</button><button data-action="back">Back</button><button data-action="top">Top</button><button data-action="bottom">Below</button>
+ </div>
+ <p>Drag to rotate · Scroll or pinch to zoom · <a href="images/textbook-stand-v3.png" target="_blank" rel="noopener">CAD image</a></p>
+</dialog>
 <dialog id="zoom" aria-label="Textbook stand gallery"><button class="close" aria-label="Close gallery">×</button><div id="large"></div></dialog>
 <script>
 
@@ -450,7 +477,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('focusin',e=>closeMenus(e.target.closest('.menu')));
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!zoom.open){
+ if(e.key==='Escape'&&!zoom.open&&!model.open){
   const active=$('.menu[open]')||$('.project[open]');
   if(active){active.open=false;active.querySelector('summary').focus()}
  }
@@ -498,7 +525,7 @@ function gallery(large=false){
  <span class="photoLabel">1 / 3 · Angle</span>
  <button data-step="1" aria-label="Next photo">→</button>
  ${large?'':'<button class="playback">Pause</button>'}</div>
- ${large?'':'<a class="cadLink" href="'+projects[1].image+'" target="_blank" rel="noopener">View CAD rendering</a>'}`;
+ ${large?'':'<button class="cadLink" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10"/></svg>Explore in 3D</button>'}`;
 }
 const zoom=$('#zoom');
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
@@ -517,7 +544,7 @@ function scheduleSlide(){
  if(!play)return;
  play.textContent=paused?'Play':'Pause';
  play.setAttribute('aria-label',play.textContent+' slideshow');
- if(paused||zoom.open||document.hidden||!$('#project-1').open)return;
+ if(paused||zoom.open||model.open||document.hidden||!$('#project-1').open)return;
  timer=setTimeout(()=>{
   const frame=$('#project-1 .standFrame');
   if(!frame||!$('#project-1').open)return;
@@ -633,4 +660,137 @@ function sync(){
 }
 addEventListener('scroll',()=>{if(!queued&&!reduced.matches){queued=true;requestAnimationFrame(sync)}},{passive:true});
 addEventListener('resize',sync);reduced.addEventListener('change',sync);sync();
-</script></html>
+// Indexed triangles from the V3 STEP assembly, in millimetres.
+const standParts=[[[-90,154.9237,159.5738,-90,167.5636,181.1447,-90,154.4079,185.933,-90,158.7142,156.8311,-90,145.9966,162.8229,-90,147.805,140.0153,-90,190,0,-90,190,10,-90,189.7408,10,-90,177.7408,10,-90,113.5047,73.5521,-90,138.8779,143.2645,-90,122.4317,70.303,-90,126,10,-90,109.6397,22,-90,126,22,-90,97.6326,29.944,-90,115.313,50.7445,-90,106.386,53.9937,-90,91,12.7658,-90,91,10,-90,75.9298,22.9446,-90,0.7544,50.3063,-90,26.2159,55.9375,-90,15.4578,79.0083,-90,11.6991,80.3764,-90,0,0,-90,0,10,-130,0,0,-130,0,10,-130,91,10,-220,91,0,-130,91,0,-220,91,12.7658,-130,75.9298,22.9446,-197.7,70.2068,26.8102,-130,62.2628,32.1757,-197.7,64.5691,30.618,-197.7,73.111,24.8486,-197.7,78.7487,21.0407,-220,62.2628,32.1757,-212.3,64.5691,30.618,-197.7,81.6529,19.0791,-212.3,70.2068,26.8102,-197.7,82.7633,18.3291,-212.3,73.111,24.8486,-212.3,78.7487,21.0407,-212.3,81.6529,19.0791,-212.3,82.7633,18.3291,-130,0.7544,50.3063,-130,8.2789,70.9795,-220,8.2789,70.9795,-220,11.6991,80.3764,-220,15.4578,79.0083,-220,26.2159,55.9375,-197.7,87.0141,33.8088,-197.7,93.216,31.5515,-197.7,83.8191,34.9717,-197.7,77.6171,37.229,-220,97.6326,29.944,-212.3,93.216,31.5515,-197.7,74.4222,38.3919,-212.3,87.0141,33.8088,-212.3,83.8191,34.9717,-197.7,68.2202,40.6492,-197.7,65.0253,41.8121,-212.3,77.6171,37.229,-212.3,74.4222,38.3919,-197.7,58.8233,44.0694,-197.7,55.6283,45.2323,-212.3,68.2202,40.6492,-212.3,65.0253,41.8121,-197.7,49.4264,47.4896,-197.7,46.2314,48.6525,-212.3,58.8233,44.0694,-212.3,55.6283,45.2323,-197.7,40.0294,50.9098,-197.7,36.8345,52.0727,-212.3,46.2314,48.6525,-212.3,49.4264,47.4896,-197.7,30.6325,54.33,-212.3,36.8345,52.0727,-212.3,40.0294,50.9098,-212.3,30.6325,54.33,-120.3,103.6179,46.3886,-129.8,103.6179,46.3886,-129.8,116.2727,81.1572,-220,154.4079,185.933,-129.8,136.1099,135.6594,-120.3,116.2727,81.1572,-120.3,136.1099,135.6594,-129.8,148.7646,170.428,-120.3,148.7646,170.428,-120.3,112.545,43.1394,-120.3,125.1998,77.908,-120.3,145.0369,132.4102,-120.3,157.6917,167.1788,-130,160.0461,183.8808,-220,160.0461,183.8808,-130,167.5636,181.1447,-130,189.7408,10,-130,190,10,-130,190,0,-130,126,0,-220,126,0,-130,126,10,-220,126,22,-130,177.7408,10,-130,109.6397,22,-220,101.1263,22,-130,101.1263,22,-130,158.7142,156.8311,-220,19.037,47.9087,-197.7,33.4143,42.6758,-130,19.037,47.9087,-197.7,27.2123,44.9331,-197.7,36.6092,41.5129,-212.3,27.2123,44.9331,-197.7,42.8112,39.2556,-197.7,46.0062,38.0927,-212.3,33.4143,42.6758,-212.3,36.6092,41.5129,-197.7,52.2081,35.8354,-197.7,55.4031,34.6725,-212.3,42.8112,39.2556,-212.3,46.0062,38.0927,-197.7,61.605,32.4152,-212.3,55.4031,34.6725,-212.3,52.2081,35.8354,-212.3,61.605,32.4152,-212.3,87.7437,16.5164,-197.7,87.7437,16.5164],[0,1,2,0,3,1,4,0,2,5,3,0,6,7,8,9,6,8,10,5,11,10,12,5,13,6,9,14,13,15,16,17,18,16,14,17,19,14,16,20,13,14,20,14,19,21,19,16,22,23,24,22,24,25,26,6,13,26,13,20,8,1,3,8,3,9,16,23,21,22,21,23,20,27,26,14,3,17,17,3,12,12,3,5,27,28,26,27,29,28,20,30,29,20,29,27,30,31,32,30,33,31,19,30,20,33,30,19,34,19,21,35,34,36,35,36,37,38,34,35,39,34,38,40,41,37,42,34,39,43,41,40,44,34,42,44,19,34,45,35,43,45,38,35,45,43,40,46,42,39,46,45,40,47,42,46,33,48,47,33,44,48,33,46,40,33,47,46,40,37,36,19,44,33,34,22,49,34,21,22,50,22,25,49,22,50,51,50,52,52,50,25,52,24,53,52,25,24,53,23,54,53,24,23,55,16,56,57,16,55,58,16,57,59,60,56,61,16,58,62,60,59,63,55,62,63,57,55,63,62,59,64,16,61,65,16,64,66,63,59,67,58,66,67,66,59,67,61,58,68,23,16,68,16,65,69,23,68,70,67,59,71,64,70,71,65,64,72,23,69,73,23,72,74,69,68,75,69,74,76,23,73,77,23,76,78,72,79,78,73,72,80,23,77,81,76,82,81,77,76,54,79,75,54,82,78,54,83,81,54,80,83,54,78,79,54,81,82,23,80,54,54,70,59,54,71,70,54,74,71,54,75,74,59,56,16,16,84,85,16,85,59,86,59,85,18,84,16,87,59,86,88,86,89,88,87,86,90,88,89,91,87,88,11,89,10,11,90,89,2,91,92,2,92,4,2,87,91,18,93,84,17,93,18,12,94,93,12,93,17,89,12,10,94,12,89,5,95,90,5,90,11,0,96,95,0,95,5,96,0,4,96,4,92,97,98,87,1,99,97,2,1,97,87,2,97,100,99,1,100,1,8,7,101,100,7,100,8,7,6,102,7,102,101,32,26,28,103,31,104,103,32,31,6,103,102,6,32,103,6,26,32,105,103,104,105,104,106,15,13,105,106,15,105,107,105,13,9,107,13,108,106,109,108,109,110,15,108,14,15,106,108,111,107,9,111,9,3,3,108,111,3,14,108,29,32,28,29,30,32,109,104,31,109,106,104,33,109,31,59,109,33,40,59,33,54,40,112,87,98,59,51,54,112,53,54,51,52,53,51,109,59,98,59,40,54,113,114,115,116,114,113,112,115,114,117,115,112,118,36,114,118,114,116,119,36,118,120,117,112,121,113,120,121,116,113,121,120,112,122,36,119,123,36,122,124,121,112,125,118,124,125,119,118,126,36,123,127,122,128,127,123,122,40,128,125,40,129,127,40,125,124,40,127,128,40,124,112,36,129,40,36,126,129,49,50,114,49,36,34,49,114,36,64,41,70,64,37,41,37,61,35,37,64,61,35,67,43,61,67,35,41,43,67,41,67,70,58,45,66,58,38,45,45,46,63,45,63,66,38,57,39,38,58,57,57,63,46,57,46,39,62,42,47,55,42,62,48,130,60,48,60,62,47,48,62,44,56,131,44,55,56,42,55,44,44,131,130,44,130,48,112,50,51,112,114,50,56,60,130,56,130,131,65,71,129,65,129,126,126,68,65,123,68,126,129,71,74,127,129,74,68,127,74,68,123,127,69,75,128,69,128,122,122,72,69,119,72,122,128,75,79,125,128,79,72,125,79,72,119,125,73,78,124,73,124,118,116,73,118,116,76,73,121,124,78,121,78,82,76,121,82,76,116,121,113,81,120,77,81,113,115,77,113,115,80,77,80,117,83,80,115,117,117,120,81,117,81,83,93,86,85,93,94,86,93,85,84,96,92,91,95,91,88,95,96,91,95,88,90,94,89,86,111,97,99,102,100,101,107,100,102,107,111,100,103,105,107,103,107,102,110,111,108,100,111,99,97,111,110,97,109,98,97,110,109]],[[90,154.9237,159.5738,90,154.4079,185.933,90,167.5636,181.1447,90,158.7142,156.8311,90,145.9966,162.8229,90,147.805,140.0153,90,190,0,90,189.7408,10,90,190,10,90,177.7408,10,90,113.5047,73.5521,90,138.8779,143.2645,90,122.4317,70.303,90,126,10,90,109.6397,22,90,126,22,90,97.6326,29.944,90,106.386,53.9937,90,115.313,50.7445,90,91,12.7658,90,91,10,90,75.9298,22.9446,90,0.7544,50.3063,90,15.4578,79.0083,90,26.2159,55.9375,90,11.6991,80.3764,90,0,0,90,0,10,130,91,0,130,0,0,130,126,0,130,190,0,220,126,0,220,91,0,130,0,10,130,91,10,220,91,12.7658,212.3,70.2068,26.8102,220,62.2628,32.1757,212.3,64.5691,30.618,212.3,73.111,24.8486,197.7,64.5691,30.618,212.3,78.7487,21.0407,212.3,81.6529,19.0791,212.3,82.7633,18.3291,197.7,73.111,24.8486,197.7,70.2068,26.8102,197.7,78.7487,21.0407,197.7,81.6529,19.0791,197.7,82.7633,18.3291,130,62.2628,32.1757,130,75.9298,22.9446,130,0.7544,50.3063,130,8.2789,70.9795,220,8.2789,70.9795,220,11.6991,80.3764,220,15.4578,79.0083,220,26.2159,55.9375,212.3,87.0141,33.8088,220,97.6326,29.944,212.3,93.216,31.5515,212.3,83.8191,34.9717,197.7,93.216,31.5515,212.3,77.6171,37.229,212.3,74.4222,38.3919,197.7,83.8191,34.9717,197.7,87.0141,33.8088,212.3,68.2202,40.6492,212.3,65.0253,41.8121,197.7,74.4222,38.3919,197.7,77.6171,37.229,212.3,58.8233,44.0694,197.7,65.0253,41.8121,197.7,68.2202,40.6492,197.7,55.6283,45.2323,197.7,58.8233,44.0694,212.3,55.6283,45.2323,212.3,49.4264,47.4896,212.3,46.2314,48.6525,212.3,40.0294,50.9098,212.3,36.8345,52.0727,197.7,46.2314,48.6525,197.7,49.4264,47.4896,212.3,30.6325,54.33,197.7,40.0294,50.9098,197.7,36.8345,52.0727,197.7,30.6325,54.33,120.3,103.6179,46.3886,129.8,103.6179,46.3886,129.8,116.2727,81.1572,120.3,136.1099,135.6594,120.3,116.2727,81.1572,129.8,136.1099,135.6594,120.3,148.7646,170.428,129.8,148.7646,170.428,220,154.4079,185.933,120.3,112.545,43.1394,120.3,125.1998,77.908,120.3,145.0369,132.4102,120.3,157.6917,167.1788,130,160.0461,183.8808,130,167.5636,181.1447,220,160.0461,183.8808,130,189.7408,10,130,190,10,130,126,10,220,126,22,130,177.7408,10,130,109.6397,22,220,101.1263,22,130,101.1263,22,130,158.7142,156.8311,220,19.037,47.9087,130,19.037,47.9087,212.3,33.4143,42.6758,212.3,27.2123,44.9331,212.3,36.6092,41.5129,197.7,27.2123,44.9331,212.3,42.8112,39.2556,197.7,36.6092,41.5129,197.7,33.4143,42.6758,212.3,46.0062,38.0927,212.3,52.2081,35.8354,212.3,55.4031,34.6725,197.7,42.8112,39.2556,197.7,46.0062,38.0927,212.3,61.605,32.4152,197.7,55.4031,34.6725,197.7,52.2081,35.8354,197.7,61.605,32.4152,197.7,87.7437,16.5164,212.3,87.7437,16.5164],[0,1,2,0,2,3,4,1,0,5,0,3,6,7,8,9,7,6,10,11,5,10,5,12,13,9,6,14,15,13,16,17,18,16,18,14,19,16,14,20,14,13,20,19,14,21,16,19,22,23,24,22,25,23,26,13,6,26,20,13,7,3,2,7,9,3,16,21,24,22,24,21,20,26,27,14,18,3,18,12,3,12,5,3,28,29,26,6,28,26,6,30,28,31,30,6,32,33,28,32,28,30,34,26,29,34,27,26,35,20,27,35,27,34,35,19,20,33,35,28,36,35,33,19,35,36,37,38,39,40,38,37,41,39,38,42,38,40,36,43,44,36,38,42,36,42,43,45,37,46,45,40,37,47,43,42,48,43,47,49,36,44,50,46,41,51,47,45,51,49,48,51,46,50,51,45,46,51,48,47,19,51,21,19,49,51,50,41,38,36,49,19,21,52,22,21,51,52,53,54,55,22,52,53,22,53,25,25,53,55,25,56,23,25,55,56,23,57,24,23,56,57,58,59,60,61,59,58,62,60,59,63,59,61,64,59,63,65,58,66,65,61,58,67,59,64,68,59,67,69,63,70,69,64,63,71,59,68,72,67,73,72,68,67,74,71,75,74,76,71,57,76,77,57,78,79,57,59,71,57,71,76,57,77,78,57,79,80,81,77,82,81,78,77,83,57,80,84,80,79,85,80,84,86,57,83,16,66,62,16,70,65,16,73,69,16,69,70,16,65,66,16,72,73,24,75,72,24,82,74,24,84,81,24,86,85,24,74,75,24,72,16,24,81,82,24,85,84,16,62,59,57,86,24,87,17,16,88,87,16,59,89,88,59,88,16,90,11,10,90,10,91,92,91,89,92,90,91,93,1,4,94,1,93,95,94,92,95,92,89,95,89,59,95,1,94,87,18,17,96,18,87,97,12,18,97,18,96,12,97,91,12,91,10,90,5,11,98,5,90,99,0,5,99,5,98,0,99,93,0,93,4,100,101,2,100,2,1,95,102,100,1,95,100,7,2,101,7,101,103,104,8,7,104,7,103,104,31,6,104,6,8,105,13,15,32,30,105,106,32,105,15,106,105,9,13,105,107,9,105,108,15,14,109,108,110,106,108,109,106,15,108,3,9,107,3,107,111,111,108,14,111,14,3,34,29,28,34,28,35,109,33,32,109,32,106,36,33,109,59,36,109,38,36,59,57,112,38,95,59,102,54,112,57,56,54,57,55,54,56,109,102,59,59,57,38,111,101,100,31,104,103,107,31,103,107,103,111,30,107,105,30,31,107,110,108,111,103,101,111,100,110,111,52,113,53,52,51,50,52,50,113,114,112,115,116,112,114,117,115,112,118,112,116,119,114,120,119,116,114,38,121,122,38,112,118,38,118,121,123,38,122,124,121,118,125,121,124,126,38,123,127,122,128,127,123,122,113,120,117,113,124,119,113,117,112,113,119,120,50,128,125,50,129,127,50,124,113,50,125,124,50,127,128,38,129,50,38,126,129,67,41,73,67,39,41,39,64,37,39,67,64,37,69,46,64,69,37,41,46,69,41,69,73,63,45,70,63,40,45,45,47,65,45,65,70,40,61,42,40,63,61,61,65,47,61,47,42,66,43,48,58,43,66,49,130,62,49,62,66,48,49,66,44,60,131,44,58,60,43,58,44,44,131,130,44,130,49,113,54,53,113,112,54,60,62,130,60,130,131,68,72,129,68,129,126,126,71,68,123,71,126,129,72,75,127,129,75,71,127,75,71,123,127,76,74,128,76,128,122,122,77,76,121,77,122,128,74,82,125,128,82,77,125,82,77,121,125,78,81,124,78,124,118,116,78,118,116,79,78,119,124,81,119,81,84,79,119,84,79,116,119,114,85,120,80,85,114,115,80,114,115,83,80,83,117,86,83,115,117,117,120,85,117,85,86,96,87,88,96,89,97,88,89,96,97,89,91,98,90,92,98,94,99,92,94,98,99,94,93,102,110,100,102,109,110]],[[-90,115.4522,51.1268,-120,104.2588,46.6874,-120,112.716,43.6093,-90,106.995,54.205,-120,116.5715,80.5164,-120,125.0288,77.4382,90,115.4522,51.1268,90,106.995,54.205,90,119.9627,49.4851,-90,119.9627,49.4851,-90,122.2926,69.9206,-90,113.8354,72.9988,90,113.8354,72.9988,120,116.5715,80.5164,120,104.2588,46.6874,120,112.716,43.6093,-90,126.8031,68.279,90,122.2926,69.9206,90,126.8031,68.279,120,125.0288,77.4382],[0,1,2,0,3,1,1,4,5,2,1,5,6,3,0,6,7,3,8,0,9,8,6,0,10,2,5,10,0,2,11,4,1,11,1,3,12,3,7,12,11,3,13,7,14,13,12,7,5,11,10,5,4,11,14,7,6,15,14,6,0,16,9,0,10,16,10,12,17,10,11,12,16,17,18,16,10,17,19,14,15,19,13,14,15,6,17,19,15,17,6,8,18,6,18,17,18,9,16,18,8,9,12,13,19,17,12,19]],[[-90,147.9441,140.3976,-120,136.7507,135.9582,-120,145.2079,132.8801,-90,139.4869,143.4758,-120,149.0634,169.7872,-120,157.5207,166.709,90,147.9441,140.3976,90,139.4869,143.4758,90,152.4546,138.7559,-90,152.4546,138.7559,-90,154.7845,159.1914,-90,146.3273,162.2696,90,146.3273,162.2696,120,136.7507,135.9582,120,149.0634,169.7872,120,145.2079,132.8801,-90,159.295,157.5498,90,154.7845,159.1914,90,159.295,157.5498,120,157.5207,166.709],[0,1,2,0,3,1,1,4,5,2,1,5,6,3,0,6,7,3,8,0,9,8,6,0,10,2,5,10,0,2,11,4,1,11,1,3,12,3,7,12,11,3,13,12,7,14,12,13,4,11,10,5,4,10,13,7,6,15,13,6,0,16,9,0,10,16,10,12,17,10,11,12,10,17,18,16,10,18,19,13,15,19,14,13,15,6,17,19,15,17,6,8,18,6,18,17,18,9,16,18,8,9,12,14,19,17,12,19]],[[-212,83.3886,110.685,-212,86.2077,109.6589,-212,88.0007,105.8138,-212,64.7433,41.9147,-212,67.9908,44.9894,-212,66.6227,41.2306,-212,66.1114,45.6735,-212,60.4733,47.7256,-212,59.1052,43.9668,-212,57.2258,44.6508,-212,58.5939,48.4096,-212,60.6391,30.6384,-212,55.0009,32.6905,-198,64.7433,41.9147,-198,66.6227,41.2306,-198,57.2258,44.6508,-198,59.1052,43.9668,-198,58.5939,48.4096,-198,66.1114,45.6735,-198,67.9908,44.9894,-198,60.4733,47.7256,-198,83.3886,110.685,-198,88.0007,105.8138,-198,86.2077,109.6589,-198,60.6391,30.6384,-198,55.0009,32.6905],[0,1,2,3,4,5,3,6,4,7,2,6,8,6,3,8,7,6,9,10,7,9,7,8,11,8,3,12,8,11,0,2,7,13,5,14,13,3,5,15,8,16,15,9,8,17,10,9,17,9,15,18,19,4,18,4,6,17,20,7,17,7,10,14,5,4,19,14,4,21,22,23,13,14,19,13,19,18,20,18,22,16,13,18,16,18,20,15,20,17,15,16,20,24,13,16,25,24,16,21,20,22,13,11,3,13,24,11,25,11,24,25,12,11,16,8,12,16,12,25,2,18,6,2,22,18,1,22,2,1,23,22,0,23,1,0,21,23,7,21,0,7,20,21]],[[198,83.3886,110.685,198,86.2077,109.6589,198,88.0007,105.8138,198,64.7433,41.9147,198,67.9908,44.9894,198,66.6227,41.2306,198,66.1114,45.6735,198,60.4733,47.7256,198,59.1052,43.9668,198,57.2258,44.6508,198,58.5939,48.4096,198,60.6391,30.6384,198,55.0009,32.6905,212,64.7433,41.9147,212,66.6227,41.2306,212,57.2258,44.6508,212,59.1052,43.9668,212,58.5939,48.4096,212,66.1114,45.6735,212,67.9908,44.9894,212,60.4733,47.7256,212,83.3886,110.685,212,88.0007,105.8138,212,86.2077,109.6589,212,60.6391,30.6384,212,55.0009,32.6905],[0,1,2,3,4,5,3,6,4,7,2,6,8,6,3,8,7,6,9,10,7,9,7,8,11,8,3,12,8,11,0,2,7,13,5,14,13,3,5,15,8,16,15,9,8,17,10,9,17,9,15,18,19,4,18,4,6,17,20,7,17,7,10,14,5,4,19,14,4,21,22,23,13,14,19,13,19,18,20,18,22,16,13,18,16,18,20,15,20,17,15,16,20,24,13,16,25,24,16,21,20,22,13,11,3,13,24,11,25,11,24,25,12,11,16,8,12,16,12,25,2,18,6,2,22,18,1,22,2,1,23,22,0,23,1,0,21,23,7,21,0,7,20,21]]];
+const model=$('#model'), surface=model.querySelector('canvas');
+const context=surface.getContext('2d');
+const pointers=new Map();
+let yaw,pitch,scale,framePending=false,pixels,depth;
+function drawSoon(){
+ if(framePending||!model.open)return;
+ framePending=true;
+ requestAnimationFrame(()=>{framePending=false;if(model.open)drawStand()});
+}
+// Orthographic projection with a depth buffer so the slots and underside
+// remain visible on devices without hardware acceleration.
+function drawStand(){
+ const ratio=Math.min(devicePixelRatio,2,1500/surface.clientWidth);
+ const w=Math.round(surface.clientWidth*ratio),h=Math.round(surface.clientHeight*ratio);
+ if(!w||!h)return;
+ if(!pixels||surface.width!==w||surface.height!==h){
+  surface.width=w; surface.height=h;
+  pixels=context.createImageData(w,h); depth=new Float32Array(w*h);
+ }
+ depth.fill(-Infinity);pixels.data.fill(0);
+ const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch);
+ const height=186*Math.abs(u)+(440*Math.abs(s)+190*Math.abs(c))*Math.abs(v);
+ const k=scale*Math.min(w/515,h/Math.max(365,height*1.06));
+ standParts.forEach(([positions,indices],part)=>{
+  const vertices=[];
+  for(let j=0;j<positions.length;j+=3){
+   const x=positions[j],y=positions[j+1]-95,z=positions[j+2]-93;
+   const d=s*x+c*y;
+   vertices.push([w/2+k*(c*x-s*y),h/2-k*(u*z+v*d),k*(v*z-u*d)]);
+  }
+  for(let j=0;j<indices.length;j+=3){
+   const a=vertices[indices[j]],b=vertices[indices[j+1]],f=vertices[indices[j+2]];
+   const bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2];
+   const fx=f[0]-a[0],fy=f[1]-a[1],fz=f[2]-a[2];
+   const det=bx*fy-by*fx;
+   if(Math.abs(det)<1e-6)continue;
+   const nx=by*fz-bz*fy,ny=bz*fx-bx*fz;
+   const light=(-.37*nx-.91*ny+.19*det)*Math.sign(det)/Math.hypot(nx,ny,det);
+   const shade=.59+.43*light;
+   const color=(part<2?[13,146,255]:[251,46,71]).map(x=>x*shade+8);
+   const left=Math.max(0,Math.floor(Math.min(a[0],b[0],f[0]))),right=Math.min(w-1,Math.ceil(Math.max(a[0],b[0],f[0])));
+   const top=Math.max(0,Math.floor(Math.min(a[1],b[1],f[1]))),bottom=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],f[1])));
+   for(let y=top;y<=bottom;y++){
+    const dy=y+.5-a[1];
+    for(let x=left;x<=right;x++){
+     const dx=x+.5-a[0],p=(dx*fy-dy*fx)/det,q=(dy*bx-dx*by)/det;
+     if(p<0||q<0||p+q>1)continue;
+     const z=a[2]+p*bz+q*fz,index=y*w+x;
+     if(z<=depth[index])continue;
+     depth[index]=z;
+     const offset=index*4;
+     pixels.data[offset]=color[0];pixels.data[offset+1]=color[1];
+     pixels.data[offset+2]=color[2];pixels.data[offset+3]=255;
+    }
+   }
+  }
+ });
+ context.putImageData(pixels,0,0);
+}
+function magnify(factor){scale=Math.max(.45,Math.min(3.5,scale*factor));drawSoon()}
+function pose(key){
+ if(key==='close'){model.close();return}
+ if(key==='in'||key==='out'){magnify(key==='in'?1.2:1/1.2);return}
+ const presets={reset:[-.48,.46],front:[0,0],back:[Math.PI,0],side:[-Math.PI/2,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2]};
+ [yaw,pitch]=presets[key];scale=1;drawSoon();
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('button.cadLink')){
+  model.showModal();pose('reset');scheduleSlide();surface.focus({preventScroll:true});
+ }
+});
+model.addEventListener('click',e=>{
+ if(e.target.dataset.action)pose(e.target.dataset.action);
+ if(e.target===model)model.close();
+});
+model.addEventListener('close',()=>{pointers.clear();scheduleSlide()});
+new ResizeObserver(drawSoon).observe(surface);
+surface.onpointerdown=e=>{
+ surface.focus({preventScroll:true});surface.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
+};
+surface.onlostpointercapture=e=>pointers.delete(e.pointerId);
+function separation(){
+ const [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1]);
+}
+surface.onpointermove=e=>{
+ const old=pointers.get(e.pointerId);
+ if(!old)return;
+ const dist=pointers.size===2?separation():0;
+ pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(dist>0){magnify(separation()/dist);return}
+ yaw+=(e.clientX-old[0])*.009;pitch+=(e.clientY-old[1])*.009;drawSoon();
+};
+surface.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0016))},{passive:false});
+surface.onkeydown=e=>{
+ switch(e.key){
+  case 'ArrowLeft':yaw-=.15;break;
+  case 'ArrowRight':yaw+=.15;break;
+  case 'ArrowUp':pitch-=.15;break;
+  case 'ArrowDown':pitch+=.15;break;
+  case '+':case '=':magnify(1.2);break;
+  case '-':magnify(1/1.2);break;
+  case 'Home':pose('reset');break;
+  default:return;
+ }
+ e.preventDefault();drawSoon();
+};
+</script>
+<!-- Assembly geometry license
+MIT License
+
+Copyright (c) 2026 Textbook Stand Project Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</html>
