@@ -220,7 +220,6 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 .standFrame{background:#0a1c2c}
 .views .photoLabel{min-width:96px;align-self:center;text-align:center;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
 .views [data-step]{font-size:20px;background:var(--bg);border-radius:50%;width:42px;height:42px;padding:0}
-.views .playback{min-width:66px;background:var(--bg);padding:8px}
 .cadLink{font-size:14px;color:var(--blue);font-weight:600}
 .standFrame img.side{position:absolute;inset:0}
 .views{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
@@ -524,12 +523,12 @@ function gallery(large=false){
  <button data-step="-1" aria-label="Previous photo">←</button>
  <span class="photoLabel">1 / 3 · Angle</span>
  <button data-step="1" aria-label="Next photo">→</button>
- ${large?'':'<button class="playback">Pause</button>'}</div>
+</div>
  ${large?'':'<button class="cadLink" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10"/></svg>Explore in 3D</button>'}`;
 }
 const zoom=$('#zoom');
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
-let selectedView=0, paused=motionPreference.matches, timer;
+let selectedView=0, timer;
 function selectView(n){
  selectedView=(n+standViews.length)%standViews.length;
  document.querySelectorAll('.standFrame').forEach(frame=>{
@@ -540,11 +539,7 @@ function selectView(n){
 }
 function scheduleSlide(){
  clearTimeout(timer);
- const play=$('#project-1 .playback');
- if(!play)return;
- play.textContent=paused?'Play':'Pause';
- play.setAttribute('aria-label',play.textContent+' slideshow');
- if(paused||zoom.open||model.open||document.hidden||!$('#project-1').open)return;
+ if(motionPreference.matches||zoom.open||model.open||document.hidden||!$('#project-1')?.open)return;
  timer=setTimeout(()=>{
   const frame=$('#project-1 .standFrame');
   if(!frame||!$('#project-1').open)return;
@@ -553,13 +548,12 @@ function scheduleSlide(){
   scheduleSlide();
  },4000);
 }
-motionPreference.addEventListener('change',()=>{paused=motionPreference.matches;scheduleSlide()});
+motionPreference.addEventListener('change',scheduleSlide);
 document.addEventListener('visibilitychange',scheduleSlide);
 zoom.addEventListener('close',scheduleSlide);
 document.addEventListener('click',e=>{
  const step=e.target.closest('[data-step]');
  if(step){selectView(selectedView+Number(step.dataset.step));scheduleSlide()}
- if(e.target.closest('.playback')){paused=!paused;scheduleSlide()}
  if(e.target.closest('button.standFrame')){
   $('#large').innerHTML=gallery(true);
   selectView(selectedView);
