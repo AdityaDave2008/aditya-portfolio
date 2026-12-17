@@ -203,6 +203,31 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 .skill-groups .tag{font-size:13px;padding:4px 10px;background:var(--ice);border:0}
 @media(max-width:900px){.skill-groups{grid-template-columns:1fr;gap:12px}}
 @media(max-width:760px){.entry{padding:23px 0}.entry li,.info li{font-size:15px}.item{padding:20px 0}.filters{margin-bottom:22px}}
+
+.standCover,.standFrame{position:relative;container-type:size;overflow:hidden;border-radius:14px}
+.standCover{position:absolute;inset:43% 5% 4%}
+.previews .standCover img,.standFrame img.turned{
+ position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;max-height:none;padding:0;border-radius:0;
+ transform:translate(-50%,-50%) rotate(-90deg);object-fit:contain;filter:none
+}
+.previews .standCover img{object-fit:cover}
+.previews button:hover .standCover img{transform:translate(-50%,-50%) rotate(-90deg) scale(1.04)}
+#project-1 .visual{padding:12px 12px 20px;gap:12px}
+.standFrame{width:100%;aspect-ratio:16/9;background:var(--bg);display:grid;place-items:center}
+.standFrame img{width:100%;height:100%;max-height:100%;object-fit:contain}
+.standFrame img[hidden]{display:none}
+.standFrame:has(.side:not([hidden])){aspect-ratio:4/3}
+.standFrame img.side{position:absolute;inset:0}
+.views{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.views button{font-size:14px;padding:8px 13px;border-radius:22px;color:var(--ink)}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#project-1 .pill{margin-top:2px}
+#zoom{padding:0;border:0;background:var(--bg);color:var(--ink);border-radius:18px;width:min(94vw,1150px);max-height:95svh}
+#zoom::backdrop{background:#02162acc}
+#zoom .standFrame{height:78svh;aspect-ratio:auto}
+#zoom .views{padding:10px}
+#zoom .close{position:absolute;top:12px;right:12px;background:var(--bg);border-radius:50%;width:44px;height:44px;font-size:28px;z-index:2}
+@media(max-width:760px){.standCover{inset:12% 3% 12% 61%}.views button{padding:8px 10px;font-size:13px}}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
 <header><nav class="wrap"><a class="logo" href="#top"><svg class="mark"><use href="#ad"/></svg><span>Aditya Dave</span></a><details class="menu"><summary>Work</summary><div class="fly">
@@ -233,8 +258,8 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 <path stroke="#438bc3" stroke-width="4" d="M126 77h44M126 106h56M126 135h35"/>
 <path stroke="#00bba6" stroke-width="7" stroke-linecap="round" d="M213 77h11M213 106h11M213 135h11"/>
 </g></svg></button>
-<button data-project="1"><small>Hardware</small><strong>Textbook stand</strong><span>3D-printable CAD model</span>
-<img src="images/textbook-stand-v3.png" alt=""></button>
+<button data-project="1"><small>Hardware</small><strong>Textbook stand</strong><span>3D-printed prototype</span>
+<div class="standCover" aria-hidden="true"><img src="images/stand-angle.webp" alt=""></div></button>
 <button data-project="5"><small>AI research</small><strong>ClearPolicy</strong><span>Checking ballot measure labels</span>
 <svg viewBox="0 0 300 160" aria-hidden="true">
 <g transform="rotate(8 150 100)">
@@ -318,6 +343,7 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
 </section>
 <section id="contact" class="wrap block"><small>Contact</small><h2>Let’s build something<em>.</em></h2><p>I’m looking for summer 2027 internships and research opportunities in software, electronics, and AI.</p><div class="row"><a class="pill" href="mailto:realmwonders36@gmail.com">realmwonders36@gmail.com <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></section></main>
 <footer class="wrap">© Aditya Dave<a href="https://github.com/AdityaDave2008">GitHub <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="#top" aria-label="Back to top">↑</a></footer>
+<dialog id="zoom" aria-label="Textbook stand gallery"><button class="close" aria-label="Close gallery">×</button><div id="large"></div></dialog>
 <script>
 
     const paperUrl = "https://docs.google.com/document/d/18umTlEGEg6DXdEpuKFZj4H7H9dqQoBe8/edit?usp=drivesdk&ouid=110374823140554729633&rtpof=true&sd=true";
@@ -332,14 +358,14 @@ nav .pill{font-size:12px;padding:8px 12px}nav .pill span{display:none}
         plan: ["Use feedback to refine the design"]
       },
       {
-        title: "Heavy-Duty Textbook Stand", category: "Hardware", status: "CAD prototype",
+        title: "Heavy-Duty Textbook Stand", category: "Hardware", status: "Printed prototype",
         subtitle: "A screw-free stand for my physics textbook",
-        summary: "Two angled cradles and slide-in bars keep my physics textbook upright while removable fingers hold the pages open.",
+        summary: "I designed and 3D-printed two angled cradles that slide together with red connector bars. Adjustable fingers hold the pages open.",
         tags: ["FreeCAD", "3D printing", "Mechanical design"],
         image: "images/textbook-stand-v3.png",
         imageAlt: "V3 assembly with two teal cradles joined by gray connector bars and a yellow page finger on each ledge",
         details: ["Set the backrests at 70° and gave each page finger seven positions.", "Reduced the modeled volume of each cradle by 49.6% from V2 to V3 by narrowing the inner frames."],
-        plan: ["Check the connector and page-finger fit on printed parts", "Test loads up to 8 lb and measure ledge deflection"],
+        plan: ["Test loads up to 8 lb and measure ledge deflection"],
         link: "https://github.com/AdityaDave2008/heavy-duty-textbook-stand#readme", linkText: "View CAD and printable files"
       },
       {
@@ -419,7 +445,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('focusin',e=>closeMenus(e.target.closest('.menu')));
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
+ if(e.key==='Escape'&&!zoom.open){
   const active=$('.menu[open]')||$('.project[open]');
   if(active){active.open=false;active.querySelector('summary').focus()}
  }
@@ -453,6 +479,41 @@ $('#press').onclick=$('#tryKey').onclick=clickSwitch;
 $('#press').onkeydown=e=>{
  if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)clickSwitch()}
 };
+const standViews=[
+ ['Angle','images/stand-angle.webp','Assembled blue stand with red slide-in bars and adjustable page holders','turned'],
+ ['Front','images/stand-front.webp','Front view of the two cradles and seven slots for each page holder','turned'],
+ ['Side','images/stand-side.webp','Side profile of the angled support and the red page holder','side'],
+ ['CAD',projects[1].image,projects[1].imageAlt,'']
+];
+function gallery(large=false){
+ const tag=large?'div':'button';
+ return `<${tag} class="standFrame" ${large?'':'aria-label="Enlarge textbook stand image"'}>
+ ${standViews.map(([label,src,alt,cls],n)=>`<img loading="lazy" class="${cls}" src="${src}" alt="${alt}" ${n?'hidden':''}>`).join('')}
+ </${tag}><div class="views" role="group" aria-label="Choose view">${standViews.map(([label],n)=>`<button aria-pressed="${n===0}" data-view="${n}">${label}</button>`).join('')}</div>`;
+}
+const zoom=$('#zoom');
+let selectedView=0;
+function selectView(n){
+ selectedView=(n+standViews.length)%standViews.length;
+ document.querySelectorAll('.standFrame').forEach(frame=>{
+  [...frame.children].forEach((img,i)=>img.hidden=i!==selectedView);
+  [...frame.nextElementSibling.children].forEach((btn,i)=>btn.setAttribute('aria-pressed',i===selectedView));
+ });
+}
+document.addEventListener('click',e=>{
+ const choice=e.target.closest('[data-view]');
+ if(choice)selectView(Number(choice.dataset.view));
+ if(e.target.closest('button.standFrame')){
+  $('#large').innerHTML=gallery(true);
+  selectView($('#project-1 [aria-pressed=true]')?.dataset.view*1||0);
+  zoom.showModal();
+ }
+ if(e.target===zoom||e.target.closest('#zoom .close'))zoom.close();
+});
+zoom.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft')selectView(selectedView-1);
+ if(e.key==='ArrowRight')selectView(selectedView+1);
+});
 function visual(p,i){
  const glyph=paths=>'<svg width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
  const art=[
@@ -465,7 +526,7 @@ function visual(p,i){
  '<div class="leds"></div><b>Arduino Nano + NeoPixels</b><span>Printed enclosure · Programmable light</span>',
  '<strong>Sensor →</strong><b>Microcontroller → Data</b><span>Proposed system</span>'
  ];
- return `<aside class="visual">${p.image?'<img src="'+p.image+'" alt="'+p.imageAlt+'">':art[i]}
+ return `<aside class="visual">${i===1?gallery():art[i]}
  ${p.link?'<a class="pill" href="'+p.link+'" target="_blank" rel="noopener">'+(p.category==='Apps'?'Open App Store':p.linkText)+' <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a>':''}
  ${i===0?'<button class="pill" id="replay">Explore the keycap ↓</button>':''}</aside>`;
 }
