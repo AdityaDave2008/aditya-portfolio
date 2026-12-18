@@ -770,12 +770,12 @@ function anatomy(){
   for(let i=0;i<=340;i++){
    const lon=i*PI/170;
    const x=cos(lat)*cos(lon),z=cos(lat)*sin(lon),y=sin(lat);
-   const X=x*.97,Z=z*1.09,Y=y*.77;
+   const X=x*.97,Z=z*1.09,Y=y*.795;
    const a=10*X+2.2*sin(5*Z+4*Y)+1.2*cos(6*Y-X);
    const b=10*Z+3.1*sin(4*Y+3*X)+cos(8*X);
    const g=sin(a)+cos(b)+.83*sin(12*Y+2*sin(6*Z-2*X))+.35*cos(16*Z-11*X+4*Y);
-   const groove=Math.exp(-g*g*3.3);
-   const fold=1-.115*groove+.034*sin(12*Z+4*X)*sin(7*Y+X*4);
+   const groove=Math.exp(-g*g*2.45);
+   const fold=1-.09*groove+.034*sin(12*Z+4*X)*sin(7*Y+X*4);
    const width=X*fold*(1+.12*y*y+.07*z*z);
    const h=Y*fold*(1+.16*x*x+.12*z*z)+.04*z*z+.04*sin(5*X)*z;
    points.push(width,h,Z*fold*(1+.11*y*y),1-groove);
@@ -784,38 +784,54 @@ function anatomy(){
  return new Float32Array(points);
 }
 const neurons=anatomy();
+// Cache normals and buffers for scroll-driven rotation.
+const normals=new Float32Array(neurons.length),project=new Float32Array(neurons.length);
+for(let i=0;i<neurons.length;i+=4){
+ const l=i%1364===0?i+1356:i-4,r=i%1364===1360?i-1356:i+4;
+ const t=i<1364?i:i-1364,b=i+1364>=neurons.length?i:i+1364;
+ const x=neurons[b]-neurons[t],y=neurons[b+1]-neurons[t+1],z=neurons[b+2]-neurons[t+2];
+ const u=neurons[r]-neurons[l],v=neurons[r+1]-neurons[l+1],w=neurons[r+2]-neurons[l+2];
+ const X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u,len=Math.hypot(X,Y,Z)||1;
+ normals[i]=X/len;normals[i+1]=Y/len;normals[i+2]=Z/len;
+}
+let pix,depths;
 function brainImage(canvas,angle,opening){
  const ctx=canvas.getContext('2d'),n=canvas.width;
  const c=Math.cos(angle),s=Math.sin(angle),k=n*(.398-.066*opening),gap=.36*opening;
- const pix=ctx.createImageData(n,n),data=pix.data;
- const depths=new Float32Array(n*n).fill(-2);
- const project=new Float32Array(neurons.length);
+ pix??=ctx.createImageData(n,n);depths??=new Float32Array(n*n);
+ depths.fill(-2);const data=pix.data;data.fill(0);
  for(let i=0;i<neurons.length;i+=4){
   const x=neurons[i],z=neurons[i+2];
-  project[i]=n*.5+k*(x*c+z*s);
-  const h=neurons[i+1],slice=(h<-.36?-1.5:h<0?-.5:h<.36?.5:1.5);
-  project[i+1]=n*.5+k*(h+slice*gap);
-  project[i+3]=slice;
-  project[i+2]=z*c-x*s;
+  project[i]=n*.5+k*(x*c+z*s);project[i+1]=n*.5+k*neurons[i+1];project[i+2]=z*c-x*s;
+  const X=normals[i]*c+normals[i+2]*s,Y=normals[i+1],Z=normals[i+2]*c-normals[i]*s;
+  const diffuse=Math.max(0,-.46*X-.69*Y+.55*Z);
+  const glint=Math.max(0,-.28*X-.4*Y+.872*Z)**19;
+  const edge=Math.max(0,.84*X+.14*Y+.52*Z)**9;
+  project[i+3]=(.32+.68*neurons[i+3])*(.18+.64*diffuse+.52*glint+.43*edge+.29*(1-Math.abs(Z))**3);
  }
- // Fine illuminated filaments with darker, recessed sulci.
- for(let i=4;i<neurons.length;i+=4){
-  if(i%1364===0||opening>.001&&project[i+3]!==project[i-1])continue;
-  const x=project[i-4],y=project[i-3],d=project[i-2];
-  const dx=project[i]-x,dy=project[i+1]-y,dz=project[i+2]-d;
-  const count=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy)));
-  const edge=Math.min(Math.abs(neurons[i+1]),Math.abs(Math.abs(neurons[i+1])-.36));
-  const glow=(opening*Math.max(0,1-edge*38)+.32+.68*neurons[i+3])*(.69+.51*d-.26*neurons[i+1]);
-  const glint=i%28===0?.28:0;
-  for(let j=0;j<count;j++){
-   const t=j/count,idx=Math.round(y+t*dy)*n+Math.round(x+t*dx),depth=d+dz*t;
-   if(depth<depths[idx])continue;
-   depths[idx]=depth;
-   const v=glow+glint*(1-t);
-   const p=idx*4;
-   data[p]=415*v;data[p+1]=275*v;data[p+2]=144*v*v;data[p+3]=255;
-   if(depths[idx+n]<depth-.035){data[p+4*n]=225*v;data[p+4*n+1]=121*v;data[p+4*n+2]=33*v;data[p+4*n+3]=255;}
+ // Split at three horizontal planes after projection to keep each cut crisp.
+ function face(a,b,d){
+  const x=project[a],y=project[a+1],u=project[b]-x,v=project[b+1]-y,w=project[d]-x,h=project[d+1]-y,det=u*h-v*w;
+  if(det<.00001)return;
+  const left=Math.ceil(x+Math.min(0,u,w)),right=x+Math.max(0,u,w),bottom=y+Math.max(0,v,h);
+  for(let j=Math.ceil(y+Math.min(0,v,h));j<=bottom;j++){
+   const level=(j-n/2)/k,layer=level<-.36?-1.5:level<0?-.5:level<.36?.5:1.5;
+   const row=j+Math.round(layer*gap*k);
+   const rim=opening*Math.max(0,1-Math.min(Math.abs(level),Math.abs(Math.abs(level)-.36))*k/3);
+   for(let i=left;i<=right;i++){
+    const p=((i-x)*h-(j-y)*w)/det,q=((j-y)*u-(i-x)*v)/det,r=1-p-q;
+    if(p<0||q<0||r<0)continue;
+    const idx=row*n+i,z=r*project[a+2]+p*project[b+2]+q*project[d+2];
+    if(z<=depths[idx])continue;
+    depths[idx]=z;
+    const light=r*project[a+3]+p*project[b+3]+q*project[d+3]+rim*.83;
+    const o=idx*4;
+    data[o]=290*light;data[o+1]=193*light+30*light*light;data[o+2]=95*light*light+12*light;data[o+3]=255;
+   }
   }
+ }
+ for(let a=0;a<neurons.length-1364;a+=4)if(a%1364!==1360){
+  face(a,a+1364,a+4);face(a+4,a+1364,a+1368);
  }
  ctx.putImageData(pix,0,0);
  // Light paths bridge the three exposed interfaces in model coordinates.
