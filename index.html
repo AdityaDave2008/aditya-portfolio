@@ -262,8 +262,8 @@ nav .pill:hover,.pill:hover{background:white;color:black}
 #hint{bottom:20px;color:#ddd;font-size:13px;white-space:nowrap}
 #detail{border:1px solid var(--line);background:var(--bg);color:white;border-radius:20px;width:min(1140px,96vw);max-height:90dvh;padding:0;overscroll-behavior:contain}
 #detail::backdrop{background:#000c;backdrop-filter:blur(10px)}
-.closeBar{position:sticky;top:0;text-align:center;padding:12px 24px;z-index:3;background:#090909f5}
-#return{padding:7px 14px;border:1px solid var(--line);border-radius:20px}
+.closeBar{position:sticky;top:0;display:flex;justify-content:flex-end;padding:12px 24px;z-index:3;background:#090909f5}
+#return{display:inline-grid;place-items:center;min-width:100px;min-height:40px;line-height:1;text-align:center;padding:8px 16px;border:1px solid var(--line);border-radius:20px}
 #detail .block{padding:16px 0 40px;border:0;width:92%}
 #detail #story,#story .stage{height:min(72svh,720px);position:relative;background:none}
 #story #device{width:min(44vw,58svh)}
@@ -417,8 +417,7 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 @keyframes stream{to{stroke-dashoffset:-100}}
 #flow{pointer-events:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:beat 3.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){#flow,#gold{animation:none}}
-#intro{max-width:68ch;line-height:1.75;font-size:clamp(17px,1.6vw,21px);color:#eee;padding:18px 0}
-#return{text-align:center;min-width:100px}
+#intro{width:100%;max-width:68ch;margin:0 auto;text-align:justify;text-align-last:center;text-wrap:pretty;hyphens:auto;line-height:1.75;font-size:clamp(17px,1.6vw,21px);color:#eee;padding:18px 0}
 #panels article button.moreProject{border:0;border-top:1px solid #ffd48144;width:100%;text-align:left;padding:14px 0 0;display:grid;gap:6px}
 #panels .moreProject:after{display:none}
 .moreProject span{color:#edc27b;font:10px monospace;letter-spacing:.12em;text-transform:uppercase}
