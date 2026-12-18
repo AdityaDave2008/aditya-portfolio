@@ -315,7 +315,7 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 <details class="menu"><summary>Links</summary><div class="fly"><a id="cv" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing">Résumé <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://github.com/AdityaDave2008">GitHub <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a id="report">Research paper <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></details>
 <button class="pill" data-open="contact">Contact</button></nav></header>
 <main id="mind">
-<canvas width="950" height="950" aria-hidden="true" id="gold"></canvas>
+<canvas width="800" height="800" aria-hidden="true" id="gold"></canvas>
 <svg id="leads" aria-hidden="true"><g id="w0"><path/><path class="signal" pathLength="100"/><circle r="3"/></g><g id="w1"><path/><path class="signal" pathLength="100"/><circle r="3"/></g></svg>
 <div id="panels" aria-live="polite"><article></article><article></article></div>
 <div class="timeline"><button id="prev" aria-label="Previous chapter">‹</button><div id="dots"></div><button id="next" aria-label="Next chapter">›</button></div>
@@ -784,25 +784,28 @@ function anatomy(){
  return new Float32Array(points);
 }
 const neurons=anatomy();
-function brainImage(canvas,angle){
+function brainImage(canvas,angle,opening){
  const ctx=canvas.getContext('2d'),n=canvas.width;
- const c=Math.cos(angle),s=Math.sin(angle),k=n*.39;
+ const c=Math.cos(angle),s=Math.sin(angle),k=n*(.398-.066*opening),gap=.36*opening;
  const pix=ctx.createImageData(n,n),data=pix.data;
  const depths=new Float32Array(n*n).fill(-2);
  const project=new Float32Array(neurons.length);
  for(let i=0;i<neurons.length;i+=4){
   const x=neurons[i],z=neurons[i+2];
   project[i]=n*.5+k*(x*c+z*s);
-  project[i+1]=n*.5+k*neurons[i+1];
+  const h=neurons[i+1],slice=(h<-.36?-1.5:h<0?-.5:h<.36?.5:1.5);
+  project[i+1]=n*.5+k*(h+slice*gap);
+  project[i+3]=slice;
   project[i+2]=z*c-x*s;
  }
  // Fine illuminated filaments with darker, recessed sulci.
  for(let i=4;i<neurons.length;i+=4){
-  if(i%1364===0)continue;
+  if(i%1364===0||opening>.001&&project[i+3]!==project[i-1])continue;
   const x=project[i-4],y=project[i-3],d=project[i-2];
   const dx=project[i]-x,dy=project[i+1]-y,dz=project[i+2]-d;
   const count=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy)));
-  const glow=(.32+.68*neurons[i+3])*(.69+.51*d-.26*neurons[i+1]);
+  const edge=Math.min(Math.abs(neurons[i+1]),Math.abs(Math.abs(neurons[i+1])-.36));
+  const glow=(opening*Math.max(0,1-edge*38)+.32+.68*neurons[i+3])*(.69+.51*d-.26*neurons[i+1]);
   const glint=i%28===0?.28:0;
   for(let j=0;j<count;j++){
    const t=j/count,idx=Math.round(y+t*dy)*n+Math.round(x+t*dx),depth=d+dz*t;
@@ -815,6 +818,36 @@ function brainImage(canvas,angle){
   }
  }
  ctx.putImageData(pix,0,0);
+ // Light paths bridge the three exposed interfaces in model coordinates.
+ if(opening<.01)return;
+ ctx.save();ctx.globalAlpha=opening;ctx.globalCompositeOperation='lighter';
+ for(let layer=0;layer<3;layer++){
+  const mid=n/2+k*((layer-1)*(.36+gap));
+  const top=mid-gap*k/2,bottom=mid+gap*k/2;
+  const spread=k*(layer===1?.8:.66);
+  for(let j=0;j<23;j++){
+   const t=j*2.39996+angle+layer;
+   const radius=spread*Math.sqrt((j+.5)/23);
+   const x=n/2+radius*Math.cos(t),z=Math.sin(t);
+   const offset=radius*.18*Math.sin(t+.6);
+   ctx.strokeStyle='rgba(255,175,57,'+(.46+.29*z)+')';
+   ctx.lineWidth=n*(j%5?.001:.002);
+   ctx.beginPath();ctx.moveTo(x,top);ctx.bezierCurveTo(x,mid,x+offset,mid,x+offset,bottom);ctx.stroke();
+   ctx.fillStyle='#ffd879';
+   for(const [px,py] of [[x,top],[x+offset,bottom]]){
+    ctx.beginPath();ctx.arc(px,py,n*.0023,0,Math.PI*2);ctx.fill();
+   }
+   if(j%3===0){
+    const f=(angle/Math.PI*3+j*.73)%1;
+    const px=x+offset*f*f*(3-2*f),py=top+(bottom-top)*f*(1.5-1.5*f+f*f);
+    const halo=ctx.createRadialGradient(px,py,0,px,py,n*.017);
+    halo.addColorStop(0,'#fff6cd');halo.addColorStop(.23,'#ffc35ea0');halo.addColorStop(1,'#ee8d0000');
+    ctx.fillStyle=halo;ctx.fillRect(px-n*.017,py-n*.017,n*.034,n*.034);
+   }
+  }
+ }
+ ctx.restore();
+
 }
 const detail=$('#detail');
 $('#report').href=paperUrl;
@@ -891,7 +924,7 @@ function updateMind(){
  }
  const opacity=motionPreference.matches?1:Math.max(.62,Math.min(1,(.5-Math.abs(delta))*6));
  const a=(i+delta)*Math.PI*2/max;
- if(lastAngle!==a){brainImage($('#gold'),a);lastAngle=a}
+ if(lastAngle!==a){brainImage($('#gold'),a,Math.min(1,1.12*Math.sin(a/2)));lastAngle=a}
  const mobile=compact.matches,W=innerWidth,H=$('#mind').clientHeight;
  const size=$('#gold').clientWidth;
  cards.forEach((card,j)=>{
