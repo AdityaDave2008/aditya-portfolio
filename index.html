@@ -894,7 +894,8 @@ surface.onkeydown=e=>{
  }
  e.preventDefault();drawSoon();
 };
-// One continuous folded surface. The only camera motion is yaw around the vertical axis.
+// Connected volumes share one depth buffer and one rotation.
+const seams=new Set();
 function anatomy(){
  const {sin,cos,abs,pow,PI}=Math,points=[];
  for(let j=0;j<=132;j++){
@@ -908,11 +909,35 @@ function anatomy(){
    const g=sin(a)+cos(b)+.83*sin(12*Y+2*sin(6*Z-2*X))+.35*cos(16*Z-11*X+4*Y);
    const groove=Math.exp(-g*g*2.45);
    const fold=1-.09*groove+.034*sin(12*Z+4*X)*sin(7*Y+X*4);
-   const width=X*fold*(1+.12*y*y+.07*z*z);
+   const width=X*fold*(1+.12*y*y+.07*z*z)*.93;
    const h=Y*fold*(1+.16*x*x+.12*z*z)+.04*z*z+.04*sin(5*X)*z;
-   points.push(width,h,Z*fold*(1+.11*y*y),1-groove);
+   const fissure=.045*Math.exp(-x*x*320)*Math.max(0,-y);
+   const base=.14*Math.max(0,y)*Math.tanh(z*4);
+   points.push(width,h*.89-.305-base+fissure,Z*fold*(1+.11*y*y)*1.06,1-groove);
   }
  }
+ // Fine transverse folds distinguish the cerebellum below the rear lobes.
+ function volume(rows,sample){
+  seams.add(points.length-1364);
+  for(let row=0;row<=rows;row++){
+   const t=row/rows,lat=PI*(t-.5);
+   for(let i=0;i<=340;i++){
+    const a=i*PI/170;
+    sample(cos(a),sin(a),cos(lat),sin(lat),t);
+   }
+  }
+ }
+ volume(52,(x,z,r,y,t)=>{
+  const ridge=cos(74*t+2*x*r+z);
+  const f=r*(1+.027*ridge-.1*Math.exp(-x*x*20));
+  points.push(.65*x*f,.35+.31*y-.075*z*r,.47+.485*z*f,.6+.35*ridge);
+ });
+ // Tapered midbrain, pons and medulla along a curved centerline.
+ volume(48,(x,z,r,y,t)=>{
+  const pons=Math.exp(-Math.pow((t-.38)/.17,2));
+  const radius=(.21-.118*t+.072*pons)*Math.min(1,Math.sqrt(1-y*y)*4.2);
+  points.push(x*radius,.07+1.02*t,.05+.29*t*t-.11*pons+z*radius,.85);
+ });
  return new Float32Array(points);
 }
 const neurons=anatomy();
@@ -920,16 +945,17 @@ const neurons=anatomy();
 const normals=new Float32Array(neurons.length),project=new Float32Array(neurons.length);
 for(let i=0;i<neurons.length;i+=4){
  const l=i%1364===0?i+1356:i-4,r=i%1364===1360?i-1356:i+4;
- const t=i<1364?i:i-1364,b=i+1364>=neurons.length?i:i+1364;
+ const row=i-i%1364;
+ const t=i<1364||seams.has(row-1364)?i:i-1364,b=i+1364>=neurons.length||seams.has(row)?i:i+1364;
  const x=neurons[b]-neurons[t],y=neurons[b+1]-neurons[t+1],z=neurons[b+2]-neurons[t+2];
  const u=neurons[r]-neurons[l],v=neurons[r+1]-neurons[l+1],w=neurons[r+2]-neurons[l+2];
  const X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u,len=Math.hypot(X,Y,Z)||1;
  normals[i]=X/len;normals[i+1]=Y/len;normals[i+2]=Z/len;
 }
 let pix,depths,settleTimer;
-function brainImage(canvas,angle,opening){
+function brainImage(canvas,angle){
  const ctx=canvas.getContext('2d'),n=canvas.width;
- const c=Math.cos(angle),s=Math.sin(angle),k=n*(.398-.066*opening),gap=.36*opening;
+ const c=Math.cos(angle),s=Math.sin(angle),k=n*.386;
  pix??=ctx.createImageData(n,n);depths??=new Float32Array(n*n);
  depths.fill(-2);const data=pix.data;data.fill(0);
  for(let i=0;i<neurons.length;i+=4){
@@ -941,28 +967,25 @@ function brainImage(canvas,angle,opening){
   const edge=Math.max(0,.84*X+.14*Y+.52*Z)**9;
   project[i+3]=(.32+.68*neurons[i+3])*(.18+.64*diffuse+.52*glint+.43*edge+.29*(1-Math.abs(Z))**3);
  }
- // Split at three horizontal planes after projection to keep each cut crisp.
+
  function face(a,b,d){
   const x=project[a],y=project[a+1],u=project[b]-x,v=project[b+1]-y,w=project[d]-x,h=project[d+1]-y,det=u*h-v*w;
   if(det<.00001)return;
   const left=Math.ceil(x+Math.min(0,u,w)),right=x+Math.max(0,u,w),bottom=y+Math.max(0,v,h);
   for(let j=Math.ceil(y+Math.min(0,v,h));j<=bottom;j++){
-   const level=(j-n/2)/k,layer=level<-.36?-1.5:level<0?-.5:level<.36?.5:1.5;
-   const row=j+Math.round(layer*gap*k);
-   const rim=opening*Math.max(0,1-Math.min(Math.abs(level),Math.abs(Math.abs(level)-.36))*k/3);
    for(let i=left;i<=right;i++){
     const p=((i-x)*h-(j-y)*w)/det,q=((j-y)*u-(i-x)*v)/det,r=1-p-q;
     if(p<0||q<0||r<0)continue;
-    const idx=row*n+i,z=r*project[a+2]+p*project[b+2]+q*project[d+2];
+    const idx=j*n+i,z=r*project[a+2]+p*project[b+2]+q*project[d+2];
     if(z<=depths[idx])continue;
     depths[idx]=z;
-    const light=r*project[a+3]+p*project[b+3]+q*project[d+3]+rim*.83;
+    const light=r*project[a+3]+p*project[b+3]+q*project[d+3];
     const o=idx*4;
     data[o]=290*light;data[o+1]=193*light+30*light*light;data[o+2]=95*light*light+12*light;data[o+3]=255;
    }
   }
  }
- for(let a=0;a<neurons.length-1364;a+=4)if(a%1364!==1360){
+ for(let a=0;a<neurons.length-1364;a+=4)if(a%1364!==1360&&!seams.has(a-a%1364)){
   face(a,a+1364,a+4);face(a+4,a+1364,a+1368);
  }
  // Render the surface as an engraved contour map with illuminated edges.
@@ -980,37 +1003,21 @@ function brainImage(canvas,angle,opening){
   data[o]=Math.min(255,325*v);data[o+1]=219*v;data[o+2]=118*v*v+35*v;
  }
  ctx.putImageData(pix,0,0);
+ // Project neural pathways from the same model coordinates as the mesh.
  tracks.length=0;
- const scale=600/n;
- for(let i=0;i<9;i++){
-  const y=300+(i-4)*k*scale*.13;
-  const x=300-k*scale*(.58-.038*Math.abs(i-4));
-  tracks.push([x,y,600-x,y,22*Math.cos(angle+i),1-opening]);
+ const point=(x,y,z)=>[300+231.6*(x*c+z*s),300+231.6*y,z*c-x*s];
+ for(let j=0;j<36;j++){
+  const theta=j*2.39996,h=.69*Math.sin(j*1.41),r=Math.sqrt(1-h*h);
+  const tip=point(.81*r*Math.cos(theta),-.31+.7*h-.09*r*Math.sin(theta),.98*r*Math.sin(theta));
+  const branch=point(.62*r*Math.cos(theta+.45),-.31+.54*h,.72*r*Math.sin(theta+.45));
+  const start=j%4===0?point(0,.99,.3):point(.29*Math.sin(theta*2),-.13+.17*Math.cos(theta),.39*Math.cos(theta*2));
+  const bend=j%4===0?point(0,.43,-.11):point(.46*Math.sin(theta),-.29+.32*Math.sin(theta*3),.53*Math.cos(theta));
+  tracks.push([start,bend,branch,tip,.67+.29*tip[2]]);
  }
- // Light paths bridge the three exposed interfaces in model coordinates.
- if(opening<.01)return;
- ctx.save();ctx.globalAlpha=opening;ctx.globalCompositeOperation='lighter';
- for(let layer=0;layer<3;layer++){
-  const mid=n/2+k*((layer-1)*(.36+gap));
-  const top=mid-gap*k/2,bottom=mid+gap*k/2;
-  const spread=k*(layer===1?.8:.66);
-  for(let j=0;j<23;j++){
-   const t=j*2.39996+angle+layer;
-   const radius=spread*Math.sqrt((j+.5)/23);
-   const x=n/2+radius*Math.cos(t),z=Math.sin(t);
-   const offset=radius*.18*Math.sin(t+.6);
-   ctx.strokeStyle='rgba(255,175,57,'+(.46+.29*z)+')';
-   ctx.lineWidth=n*(j%5?.001:.002);
-   ctx.beginPath();ctx.moveTo(x,top);ctx.bezierCurveTo(x,mid,x+offset,mid,x+offset,bottom);ctx.stroke();
-   ctx.fillStyle='#ffd879';
-   for(const [px,py] of [[x,top],[x+offset,bottom]]){
-    ctx.beginPath();ctx.arc(px,py,n*.0023,0,Math.PI*2);ctx.fill();
-   }
-   if(j%3===0)tracks.push([x*scale,top*scale,(x+offset)*scale,bottom*scale,0,opening]);
-  }
- }
- ctx.restore();
-
+ // Clip the scan and neural light to the silhouette, including the stem.
+ mask.clearRect(0,0,600,600);
+ mask.drawImage(canvas,0,0,600,600);
+ if(motionPreference.matches)paintSignals(0,true);
 }
 const detail=$('#detail');
 const tracks=[],flow=$('#flow'),ink=flow.getContext('2d');
@@ -1019,28 +1026,57 @@ glow.width=glow.height=32;
 const brush=glow.getContext('2d'),light=brush.createRadialGradient(16,16,0,16,16,16);
 light.addColorStop(0,'#fffde4');light.addColorStop(.12,'#fff1aa');light.addColorStop(.26,'#ffbd47aa');light.addColorStop(1,'#ed890000');
 brush.fillStyle=light;brush.fillRect(0,0,32,32);
+const silhouette=document.createElement('canvas');
+silhouette.width=silhouette.height=600;
+const mask=silhouette.getContext('2d');
 let pulseFrame=0;
-function pulses(time){
+function paintSignals(time,still=false){
  ink.clearRect(0,0,600,600);
- tracks.forEach(([x,y,end,bottom,bend,alpha],i)=>{
-  if(!alpha)return;
-  const f=(time/(i<9?3400+i*170:1100+i*34)+i*.618)%1;
-  for(let tail=0;tail<5;tail++){
-   let t=Math.max(0,f-tail*.014);
-   if(i%2)t=1-t;
-   const u=t*t*(3-2*t);
-   const px=x+(end-x)*u,py=y+(bottom-y)*t*(1.5-1.5*t+t*t)+bend*Math.sin(t*Math.PI*2);
-   const r=tail?4:12;
-   ink.globalAlpha=alpha*Math.min(1,6*f,6*(1-f))*(tail?.48-tail*.09:1);
-   ink.drawImage(glow,px-r,py-r,r*2,r*2);
+ ink.save();
+ ink.globalCompositeOperation='lighter';
+ tracks.forEach(([a,b,c,d,alpha],i)=>{
+  ink.globalAlpha=alpha;
+  ink.strokeStyle='rgba(255,196,100,.36)';
+  ink.lineWidth=.85;
+  ink.beginPath();ink.moveTo(a[0],a[1]);ink.bezierCurveTo(b[0],b[1],c[0],c[1],d[0],d[1]);ink.stroke();
+  const f=(time/(2100+130*(i%9))+i*.618)%1;
+  for(let tail=0;tail<6;tail++){
+   let t=Math.max(0,f-tail*.012);
+   if(i%3===1)t=1-t;
+   const u=1-t;
+   const x=u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0];
+   const y=u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1];
+   const r=tail?3:10;
+   ink.globalAlpha=alpha*Math.min(1,7*f,7*(1-f))*(tail?.46-tail*.07:1);
+   ink.drawImage(glow,x-r,y-r,r*2,r*2);
   }
  });
+ ink.globalAlpha=1;
+ const y=300-246*Math.cos(time*.00073);
+ if(!still){
+  const band=ink.createLinearGradient(0,y-28,0,y+28);
+  band.addColorStop(0,'#ffae2500');band.addColorStop(.5,'#ffb22d77');band.addColorStop(1,'#ffae2500');
+  ink.fillStyle=band;ink.fillRect(0,y-28,600,56);
+  ink.fillStyle='#fff1ad';ink.fillRect(0,y-1,600,2);
+ }
+ ink.globalCompositeOperation='destination-in';
+ ink.drawImage(silhouette,0,0);
+ ink.restore();
+ if(!still){
+  ink.fillStyle='#ffd87a55';ink.fillRect(25,y,550,1);
+  ink.fillStyle='#ffe39c';
+  for(const x of [25,574])ink.fillRect(x,y-4,2,9);
+ }
+}
+function pulses(time){
+ paintSignals(time);
  pulseFrame=requestAnimationFrame(pulses);
 }
 function syncPulses(){
  cancelAnimationFrame(pulseFrame);
  ink.clearRect(0,0,600,600);
- if(!motionPreference.matches&&!document.hidden&&!detail.open)pulseFrame=requestAnimationFrame(pulses);
+ if(motionPreference.matches)paintSignals(0,true);
+ else if(!document.hidden&&!detail.open)pulseFrame=requestAnimationFrame(pulses);
 }
 document.addEventListener('visibilitychange',syncPulses);
 motionPreference.addEventListener('change',syncPulses);
@@ -1158,13 +1194,13 @@ function updateMind(){
  const a=(i+delta)*Math.PI*2/max;
  $('#needle').setAttribute('transform','rotate('+(progress*60-60)+')');
  if(lastAngle!==a){
-  const opening=Math.min(1,1.12*Math.sin(a/2));
+
   const draw=res=>{
    if(mindControl.width!==res){
     mindControl.width=mindControl.height=res;
     pix=depths=null;
    }
-   brainImage(mindControl,a+1.2,opening);
+   brainImage(mindControl,a+1.27);
   };
   clearTimeout(settleTimer);
   if(lastAngle<0||motionPreference.matches)draw(800);
@@ -1189,7 +1225,7 @@ function updateMind(){
   const box=card.getBoundingClientRect();
   const x=mobile?box.left+box.width*(j?.68:.32):j?box.left:box.right;
   const end=mobile?(j?box.top:box.bottom):box.top+half;
-  const ox=W/2+side*size*(mobile?.12:.28),oy=H/2+(mobile?side*size*.21:(y-H/2)*.31);
+  const ox=W/2+side*size*(mobile?.08:.21),oy=H/2+(mobile?side*size*.15-size*.06:(y-H/2)*.24-size*.07);
   const path=mobile?`M${ox} ${oy}L${x} ${(oy+end)/2}V${end}`:`M${ox} ${oy}L${x-side*W*.038} ${end}H${x}`;
   const g=$('#w'+j);
   g.style.opacity=opacity;
