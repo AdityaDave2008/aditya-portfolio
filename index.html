@@ -325,6 +325,45 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 @media(max-width:830px) and (orientation:portrait){
  #panels article{width:84%;padding:5px 10px}
 }
+#dial{position:absolute;left:50%;top:50%;width:min(47vw,75svh);transform:translate(-50%,-50%);pointer-events:none}
+#mind{background:radial-gradient(ellipse 37% 48% at center,#291902 0%,#0a0702 53%,#000 100%)}
+#panels small{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em}
+#panels small:before{content:"";width:20px;height:1px;background:#d8a956}
+#panels p{color:#c7c6c3;text-wrap:pretty}
+#panels h2{text-wrap:balance}
+#panels button:hover:after{transform:translate(3px,-3px)}
+#panels article{overflow-wrap:break-word}
+#leads circle{stroke:#ffdb812d;stroke-width:9}
+#hint{color:#b5afa5}
+#dots button{font-weight:500}
+@media(min-width:1000px) and (min-height:620px){
+ #panels article{width:min(24vw,395px);padding:1.3vw}
+ #panels h1{font-size:clamp(62px,6.2vw,110px);line-height:.91;letter-spacing:-.072em;margin:21px 0}
+ #panels h2{margin:16px 0}
+ #panels button{margin-top:22px}
+ .timeline{bottom:6vh}
+ #hint{bottom:2.8vh}
+}
+@media(max-width:830px) and (orientation:portrait){
+ #gold,#dial{width:min(78vw,37svh)}
+ #panels article{width:86%;padding:4px}
+ #panels small{font-size:10px}
+ #panels h2{text-wrap:initial}
+}
+@media(max-width:830px) and (orientation:portrait) and (max-height:720px){
+ #gold,#dial{width:30svh}
+ #panels small{display:none}
+ #panels p{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #panels article{transition:top .44s cubic-bezier(.22,.7,.25,1),left .45s,right .45s}
+ #panels article>*{animation:arrive .42s ease-out backwards}
+ #panels article>p{animation-delay:.06s}
+ #panels article>button{animation-delay:.1s}
+ @keyframes arrive{from{opacity:.65;translate:0 8px}}
+ #dial{animation:appear .85s ease-out}
+ @keyframes appear{from{opacity:0;scale:.96;transform-origin:0 0}}
+}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
 <header><nav class="wrap"><button class="logo" data-stop="0" aria-label="Introduction"><svg class="mark"><use href="#ad"/></svg></button>
@@ -337,6 +376,11 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 <details class="menu"><summary>Links</summary><div class="fly"><a id="cv" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing">Résumé <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://github.com/AdityaDave2008">GitHub <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a id="report">Research paper <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></details>
 <button class="pill" data-open="contact">Contact</button></nav></header>
 <main id="mind">
+<svg id="dial" viewBox="-250 -250 500 500" aria-hidden="true">
+<circle r="237" fill="none" stroke="#efbe6326" stroke-dasharray="88 36.093"/>
+<g id="ticks" stroke="#f7c56d"></g>
+<g id="needle"><circle cy="-237" r="6" fill="#ffc66133"/><circle cy="-237" r="2.4" fill="#ffe09c"/></g>
+</svg>
 <canvas width="800" height="800" role="button" tabindex="0" aria-label="Next chapter" id="gold"></canvas>
 <svg id="leads" aria-hidden="true"><g id="w0"><path/><path class="signal" pathLength="100"/><circle r="3"/></g><g id="w1"><path/><path class="signal" pathLength="100"/><circle r="3"/></g></svg>
 <div id="panels" aria-live="polite"><article></article><article></article></div>
@@ -816,7 +860,7 @@ for(let i=0;i<neurons.length;i+=4){
  const X=y*w-z*v,Y=z*u-x*w,Z=x*v-y*u,len=Math.hypot(X,Y,Z)||1;
  normals[i]=X/len;normals[i+1]=Y/len;normals[i+2]=Z/len;
 }
-let pix,depths;
+let pix,depths,settleTimer;
 function brainImage(canvas,angle,opening){
  const ctx=canvas.getContext('2d'),n=canvas.width;
  const c=Math.cos(angle),s=Math.sin(angle),k=n*(.398-.066*opening),gap=.36*opening;
@@ -866,8 +910,8 @@ function brainImage(canvas,angle,opening){
   const weight=Math.min(1,Math.abs(z-depths[idx+1])*16+Math.abs(z-depths[idx+n])*16);
   const line=Math.max(0,1-contour/(.038+.51*weight));
   const dot=i%7===0&&j%7===0?.16:0;
-  const v=Math.min(1,edge>.085?1:.045+.19*lum+line*(.49+.49*lum)+dot);
-  data[o]=Math.min(255,325*v);data[o+1]=211*v;data[o+2]=82*v*v+30*v;
+  const v=Math.min(1,edge>.085?1:.055+.23*lum+line*(.57+.48*lum)+dot);
+  data[o]=Math.min(255,325*v);data[o+1]=219*v;data[o+2]=118*v*v+35*v;
  }
  ctx.putImageData(pix,0,0);
  // Light paths bridge the three exposed interfaces in model coordinates.
@@ -952,6 +996,8 @@ function seek(i){
  window.scrollTo({top:max*i/(chapters.length-1),behavior:motionPreference.matches?'instant':'smooth'});
 }
 const names=['Intro','Hardware','Apps','Research','Leadership','Contact'];
+$('#ticks').innerHTML=Array.from({length:120},(_,i)=>
+ '<path transform="rotate('+3*i+')" opacity="'+(i%10?.26:.8)+'" d="M0 -244v'+(i%10?2:7)+'"/>').join('');
 const mindControl=$('#gold');
 mindControl.onclick=()=>seek((page+1)%chapters.length);
 mindControl.onkeydown=e=>{
@@ -986,9 +1032,26 @@ function updateMind(){
   mindControl.setAttribute('aria-label','Go to '+names[(i+1)%names.length]);
   $('#hint').textContent=i===max?'Tap the brain to restart':'Scroll or tap the brain to advance';
  }
- const opacity=motionPreference.matches?1:Math.max(.62,Math.min(1,(.5-Math.abs(delta))*6));
+ const opacity=motionPreference.matches?1:Math.max(.8,Math.min(1,(.5-Math.abs(delta))*6));
  const a=(i+delta)*Math.PI*2/max;
- if(lastAngle!==a){brainImage($('#gold'),a+1.2,Math.min(1,1.12*Math.sin(a/2)));lastAngle=a}
+ $('#needle').setAttribute('transform','rotate('+(progress*60-60)+')');
+ if(lastAngle!==a){
+  const opening=Math.min(1,1.12*Math.sin(a/2));
+  const draw=res=>{
+   if(mindControl.width!==res){
+    mindControl.width=mindControl.height=res;
+    pix=depths=null;
+   }
+   brainImage(mindControl,a+1.2,opening);
+  };
+  clearTimeout(settleTimer);
+  if(lastAngle<0||motionPreference.matches)draw(800);
+  else {
+   draw(480);
+   settleTimer=setTimeout(()=>draw(800),130);
+  }
+  lastAngle=a;
+ }
  const mobile=compact.matches,W=innerWidth,H=$('#mind').clientHeight;
  const size=$('#gold').clientWidth;
  cards.forEach((card,j)=>{
@@ -997,13 +1060,13 @@ function updateMind(){
   card.style[j?'right':'left']=(mobile?offset*1.6:offset)+'%';
   const half=card.offsetHeight/2;
   let y=mobile?(j?H-65-half:65+half):H*stops[i][j]/100;
-  y+=delta*side*(mobile?12:62);
+  y+=delta*side*(mobile?4:36);
   if(!mobile)y=Math.min(H-half-35,Math.max(half+55,y));
   card.style.top=y+'px';card.style.opacity=opacity;
   const box=card.getBoundingClientRect();
   const x=mobile?box.left+box.width*(j?.68:.32):j?box.left:box.right;
-  const end=mobile?(j?box.top:box.bottom):y;
-  const ox=W/2+side*size*(mobile?.12:.31),oy=H/2+(mobile?side*size*.21:(y-H/2)*.31);
+  const end=mobile?(j?box.top:box.bottom):box.top+half;
+  const ox=W/2+side*size*(mobile?.12:.28),oy=H/2+(mobile?side*size*.21:(y-H/2)*.31);
   const path=mobile?`M${ox} ${oy}L${x} ${(oy+end)/2}V${end}`:`M${ox} ${oy}L${x-side*W*.038} ${end}H${x}`;
   const g=$('#w'+j);
   g.style.opacity=opacity;
@@ -1011,6 +1074,12 @@ function updateMind(){
   g.lastElementChild.setAttribute('cx',ox);g.lastElementChild.setAttribute('cy',oy);
  });
 }
+cards.forEach(card=>card.addEventListener('transitionrun',e=>{
+ if(e.propertyName!=='top'||e.target!==card)return;
+ const start=performance.now();
+ function follow(){queueMind();if(performance.now()-start<480)requestAnimationFrame(follow)}
+ follow();
+}));
 function queueMind(){if(!request)request=requestAnimationFrame(updateMind)}
 addEventListener('scroll',queueMind,{passive:true});
 addEventListener('resize',queueMind);
