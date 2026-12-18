@@ -364,6 +364,33 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
  #dial{animation:appear .85s ease-out}
  @keyframes appear{from{opacity:0;scale:.96;transform-origin:0 0}}
 }
+/* Both callouts use the same type scale and content-driven row heights. */
+#panels article{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;row-gap:clamp(10px,1.6vh,18px);overflow-wrap:normal}
+#panels article :is(h1,h2,p,button){margin:0}
+#panels article :is(h1,h2,p){text-wrap:balance}
+#panels article button{justify-self:start;min-height:28px}
+#panels article small{letter-spacing:.12em;font-size:clamp(10px,.8vw,12px)}
+#panels article h2{font-size:min(2.46vw,40px);line-height:1.08}
+#panels article h1{font-size:min(4.45vw,72px);line-height:.92;letter-spacing:-.055em}
+#panels article p{font-size:clamp(14px,1.18vw,19px);line-height:1.48;color:#d5d3ce}
+#panels article h1 span{display:block}
+@media(min-width:831px),(orientation:landscape){
+ #panels article{width:min(24vw,400px);padding:1vw;grid-template-rows:auto var(--title,auto) var(--copy,auto) auto}
+ #panels article:has(h1)+article h2{font-size:min(2.55vw,41px)}
+}
+@media(max-width:830px) and (orientation:portrait){
+ #panels article{row-gap:5px;width:84%}
+ #panels article h1 span{display:inline}
+ #panels article h1,#panels article h2{font-size:clamp(20px,3svh,29px);line-height:1.06}
+ #panels article p{font-size:clamp(13px,1.75svh,16px);line-height:1.32;text-wrap:pretty}
+ #panels article button{min-height:24px}
+}
+@media(orientation:landscape) and (max-height:580px){
+ #panels article{row-gap:5px;grid-template-rows:var(--title,auto) var(--copy,auto) auto}
+ #panels article small{display:none}
+ #panels article p{font-size:clamp(11px,1.6vw,14px);line-height:1.25}
+ #panels article button{font-size:12px;min-height:22px}
+}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
 <header><nav class="wrap"><button class="logo" data-stop="0" aria-label="Introduction"><svg class="mark"><use href="#ad"/></svg></button>
@@ -980,12 +1007,12 @@ document.addEventListener('click',e=>{
  if(anchor){e.preventDefault();if(anchor.hash==='#top'){detail.close();seek(0)}else showPanel(anchor.hash.slice(1))}
 });
 const chapters=[
- [['Introduction','Aditya Dave','I build hardware, write software, and study how AI gets things wrong.','About me','about'],['Education','Electrical & Computer Engineering','De Anza College and Ohlone College. Transferring in Fall 2027.','Skills & education','about']],
- [['Hardware','Textbook stand','I printed a screw-free stand that holds a physics textbook open.','Explore the build',1],['Design','TAPELLE','How could a keyboard give longer nails more room?','Try the keycap','story']],
- [['iPad apps','Odontiv','An inventory app for tracking dental supplies, costs, and expiration dates.','View app',3],['iPad apps','Chef’s Ledger','A kitchen inventory app with shopping lists and low-stock alerts.','View app',4]],
- [['AI research','ClearPolicy','I found 3 mismatched labels after checking 10 ballot measures against official results.','Read findings',5],['Electronics','NeoPixel','Programmable lighting, an Arduino Nano, and a custom printed enclosure.','See the build',6]],
- [['Product leadership','BTGH','I coordinated two interns to design an athlete event registration flow.','Experience','about'],['Teaching','Water safety','Teaching swimmers helps me find new ways to explain the same skill.','My background','about']],
- [['Next steps','Summer 2027','I’m looking for internships and research in software, AI, and electronics.','Get in touch','contact'],['Portfolio','All projects','Explore my eight projects, from published apps to early prototypes.','Open projects','work']]
+ [['Introduction','Aditya Dave','I build hardware, write software, and investigate where AI goes wrong.','About me','about'],['Education','Electrical & Computer Engineering','I study at De Anza and Ohlone colleges. I’m transferring in Fall 2027.','Skills & education','about']],
+ [['Hardware','Textbook stand','I 3D printed a stand that holds my physics book open without screws.','Explore the build',1],['Design','TAPELLE','I explored how changing a keycap’s shape could make room for longer nails.','Try the keycap','story']],
+ [['iPad apps','Odontiv','Track dental supplies, monitor costs, and check expiration dates.','View app',3],['iPad apps','Chef’s Ledger','Track kitchen supplies, build shopping lists, and get low-stock alerts.','View app',4]],
+ [['AI research','ClearPolicy','I checked 10 ballot measures against official results and found 3 label errors.','Read findings',5],['Electronics','NeoPixel','I programmed LED effects in C++ and built a housing for the Arduino Nano.','See the build',6]],
+ [['Product leadership','BTGH','I led two interns in designing how athletes sign up for events.','My experience','about'],['Teaching','Water safety','I teach swimmers by finding different ways to explain the same skill.','My background','about']],
+ [['Next steps','Summer 2027','I’m looking for internships and research in software, AI, and electronics.','Get in touch','contact'],['Portfolio','All projects','Explore eight projects, from published iPad apps to hardware prototypes.','Open projects','work']]
 ];
 const stops=[[30,64,4,5],[61,29,6,3],[38,69,3,7],[67,36,5,4],[34,58,7,3],[57,32,3,6]];
 const cards=[...document.querySelectorAll('#panels article')];
@@ -1015,6 +1042,20 @@ chapters.forEach((pair,i)=>{
 });
 $('#prev').onclick=()=>seek(page-1);$('#next').onclick=()=>seek(page+1);
 $('.logo').onclick=()=>seek(0);
+let lastLayout='';
+function balanceText(i){
+ const key=[i,innerWidth,innerHeight].join('/');
+ if(key===lastLayout)return;
+ lastLayout=key;
+ const panel=$('#panels');
+ panel.style.removeProperty('--title');
+ panel.style.removeProperty('--copy');
+ if(compact.matches)return;
+ const height=selector=>Math.max(...cards.map(card=>card.querySelector(selector).offsetHeight));
+ const title=height('h1,h2'),copy=height('p');
+ panel.style.setProperty('--title',title+'px');
+ panel.style.setProperty('--copy',copy+'px');
+}
 function updateMind(){
  request=0;
  const max=chapters.length-1;
@@ -1025,13 +1066,14 @@ function updateMind(){
   cards.forEach((card,j)=>{
    const [label,title,copy,action,key]=chapters[i][j];
    const tag=i===0&&j===0?'h1':'h2';
-   card.innerHTML=`<small>${label}</small><${tag}>${title}</${tag}><p>${copy}</p><button data-${typeof key==='number'?'project':'open'}="${key}">${action}</button>`;
+   card.innerHTML=`<small>${label}</small><${tag}>${tag==='h1'?title.replace(' Dave',' <span>Dave</span>'):title}</${tag}><p>${copy}</p><button data-${typeof key==='number'?'project':'open'}="${key}">${action}</button>`;
   });
   [...$('#dots').children].forEach((b,k)=>b.setAttribute('aria-current',i===k));
   $('#prev').disabled=i===0;$('#next').disabled=i===max;
   mindControl.setAttribute('aria-label','Go to '+names[(i+1)%names.length]);
   $('#hint').textContent=i===max?'Tap the brain to restart':'Scroll or tap the brain to advance';
  }
+ balanceText(i);
  const opacity=motionPreference.matches?1:Math.max(.8,Math.min(1,(.5-Math.abs(delta))*6));
  const a=(i+delta)*Math.PI*2/max;
  $('#needle').setAttribute('transform','rotate('+(progress*60-60)+')');
@@ -1057,7 +1099,7 @@ function updateMind(){
  cards.forEach((card,j)=>{
   const side=j?1:-1;
   const offset=stops[i][j+2];
-  card.style[j?'right':'left']=(mobile?offset*1.6:offset)+'%';
+  card.style[j?'right':'left']=(mobile?Math.min(9,offset*1.6):offset)+'%';
   const half=card.offsetHeight/2;
   let y=mobile?(j?H-65-half:65+half):H*stops[i][j]/100;
   y+=delta*side*(mobile?4:36);
