@@ -262,7 +262,7 @@ nav .pill:hover,.pill:hover{background:white;color:black}
 #hint{bottom:20px;color:#ddd;font-size:13px;white-space:nowrap}
 #detail{border:1px solid var(--line);background:var(--bg);color:white;border-radius:20px;width:min(1140px,96vw);max-height:90dvh;padding:0;overscroll-behavior:contain}
 #detail::backdrop{background:#000c;backdrop-filter:blur(10px)}
-.closeBar{position:sticky;top:0;text-align:right;padding:12px 24px;z-index:3;background:#090909f5}
+.closeBar{position:sticky;top:0;text-align:center;padding:12px 24px;z-index:3;background:#090909f5}
 #return{padding:7px 14px;border:1px solid var(--line);border-radius:20px}
 #detail .block{padding:16px 0 40px;border:0;width:92%}
 #detail #story,#story .stage{height:min(72svh,720px);position:relative;background:none}
@@ -417,14 +417,31 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 @keyframes stream{to{stroke-dashoffset:-100}}
 #flow{pointer-events:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:beat 3.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){#flow,#gold{animation:none}}
+#intro{max-width:68ch;line-height:1.75;font-size:clamp(17px,1.6vw,21px);color:#eee;padding:18px 0}
+#return{text-align:center;min-width:100px}
+#panels article button.moreProject{border:0;border-top:1px solid #ffd48144;width:100%;text-align:left;padding:14px 0 0;display:grid;gap:6px}
+#panels .moreProject:after{display:none}
+.moreProject span{color:#edc27b;font:10px monospace;letter-spacing:.12em;text-transform:uppercase}
+.moreProject strong{font-size:clamp(18px,1.75vw,29px);letter-spacing:-.04em}
+.moreProject em{color:#ccc;font:400 clamp(14px,1.05vw,17px)/1.42 Arial,sans-serif}
+@media(max-width:830px),(max-height:640px){
+ #panels article button.moreProject{padding:4px 0 0;border:0;color:#ffd481}
+ #panels .moreProject strong{font-size:14px;letter-spacing:0}
+ #panels .moreProject em,#panels .moreProject span{display:none}
+}
+@media(max-width:830px) and (orientation:portrait){
+ #panels article:has(.moreProject){grid-template-columns:auto 1fr;column-gap:16px}
+ #panels article:has(.moreProject) :is(small,h2,p){grid-column:1/-1}
+ #panels article button.moreProject{padding:0}
+}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
 <header><nav class="wrap"><button class="logo" data-stop="0" aria-label="Introduction"><svg class="mark"><use href="#ad"/></svg></button>
 <details class="menu"><summary>Work</summary><div class="fly">
 <button data-open="story">TAPELLE spotlight</button><button data-open="work">All projects</button>
 <details><summary>Hardware</summary><button data-project="0">TAPELLE</button><button data-project="1">Textbook stand</button><button data-project="6">NeoPixel lightsaber</button><button data-project="7">Embedded sensors</button></details>
-<details><summary>Apps & software</summary><button data-project="3">Odontiv</button><button data-project="4">Chef’s Ledger</button><button data-project="2">KairoAI</button></details>
-<button data-project="5">ClearPolicy research</button></div></details>
+<details><summary>Apps</summary><button data-project="3">Odontiv</button><button data-project="4">Chef’s Ledger</button><button data-project="2">KairoAI</button><button data-project="9">Wovira</button></details>
+<details><summary>Research</summary><button data-project="5">ClearPolicy</button><button data-project="8">Linear algebra paper</button></details></div></details>
 <details class="menu"><summary>About</summary><div class="fly"><button data-open="about">Overview</button><button data-open="experience">Experience</button><button data-open="education">Education</button><button data-open="skills">Skills</button><button data-open="certifications">Certifications</button></div></details>
 <details class="menu"><summary>Links</summary><div class="fly"><a id="cv" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1Lxl7qp5xESJxLWNhlzs0SuEl1x2Wj7KpKTAzbSWz_LQ/edit?usp=sharing">Résumé <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://github.com/AdityaDave2008">GitHub <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a href="https://www.linkedin.com/in/aditya-dave-2b23a8270/">LinkedIn <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a><a id="report">Research paper <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></details>
 <button class="pill" data-open="contact">Contact</button></nav></header>
@@ -440,8 +457,8 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 <div class="timeline"><button id="prev" aria-label="Previous chapter">‹</button><div id="dots"></div><button id="next" aria-label="Next chapter">›</button></div>
 <div id="hint">Scroll to explore</div>
 </main>
-<dialog id="detail"><div class="closeBar"><button id="return">Close ×</button></div>
-<section id="work" class="wrap block"><small>Project index / 08</small><h2>Selected work<em>.</em></h2><div class="filters"></div><div id="list"></div></section>
+<dialog id="detail"><div class="closeBar"><button id="return">Close</button></div>
+<section id="work" class="wrap block"><small>Project index / 10</small><h2>Selected work<em>.</em></h2><div class="filters"></div><div id="list"></div></section>
 <section id="story"><div class="stage"><div class="wrap">
 <div class="copy">
 <div class="scene"><div class="label">Hardware spotlight</div><h2>TAPELLE<em>.</em></h2><p>What happens when a fingernail reaches the keyboard first? I’m exploring how keycap design can make typing more comfortable for people with long nails.</p><div class="row"><a href="#about">Skip to experience ↓</a></div></div>
@@ -489,9 +506,9 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 </svg>
 <div class="bottom"><a id="advance" href="#about"><span>↓</span> Scroll to explore</a><div id="steps"></div><small><button id="tryKey">Press the keycap</button></small></div>
 </div></div></section>
-<section id="about" class="wrap block"><small>About me</small><h2 id="bioTitle"></h2>
-<div class="bioNav"><button data-open="experience">Experience</button><button data-open="education">Education</button><button data-open="skills">Skills</button><button data-open="certifications">Certifications</button></div>
-<div class="bioGrid"><div class="entry" id="experience"><small>Aug to Dec 2026</small><div>
+<section id="about" class="wrap block"><small>Profile</small><h2 id="bioTitle"></h2>
+<div class="bioNav"><button data-open="intro">About me</button><button data-open="experience">Experience</button><button data-open="education">Education</button><button data-open="skills">Skills</button><button data-open="certifications">Certifications</button></div>
+<div class="bioGrid"><p id="intro">I’m Aditya Dave, an electrical and computer engineering student at De Anza College and Ohlone College. I designed and printed a stand to keep my physics textbook open while I work. That’s how a lot of my projects start. I like taking a problem I can see and working through the details, from the shape of a keycap to the code that lights up a lightsaber. Outside class, I work as a lifeguard and teach swimming. Explaining a stroke to a beginner has taught me to pay attention to where someone gets stuck, a habit I bring to building apps, too.</p><div class="entry" id="experience"><small>Aug to Dec 2026</small><div>
 <h3>Beyond the Game Health</h3><p class="role">Product Lead Intern</p>
 <ul><li>Coordinated two interns working on product design and development.</li>
 <li>Defined the first BTGH OS registration flow, from browsing events to receiving confirmation.</li></ul></div></div>
@@ -500,14 +517,15 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 <ul><li>Checked 10 California ballot measures against official results and found 3 mismatched labels.</li>
 <li>Proposed 12 questions to test how AI systems handle citations and uncertainty.</li></ul>
 <a id="paper">Read the research paper ↗</a></div></div>
-<div class="entry"><small>Since May 2023</small><div>
+<div class="entry"><small>Since May 2023 · <span id="tenure"></span></small><div>
 <h3>Silliman Family Aquatic Center</h3><p class="role">Lifeguard & Water Safety Instructor</p>
-<ul><li>Monitor swimmers and teach water safety.</li><li>Adapt swim drills and explanations to each student’s needs.</li></ul></div></div>
+<ul><li>I’ve made about eight rescues while lifeguarding at Silliman.</li><li>Adapt swim drills and explanations to each student’s needs.</li></ul></div></div>
 <div class="entry" id="education"><small>Transferring Fall 2027</small><div>
 <h3>De Anza College & Ohlone College</h3><p class="role">Electrical & Computer Engineering</p>
-<ul><li>Coursework in data structures, linear algebra, and electricity and magnetism.</li>
-
-<li>Graduated with honors from Newark Memorial High School.</li></ul></div></div>
+<ul><li><b>Math</b> · Calculus I, II and III, Honors Linear Algebra, Statistics</li>
+<li><b>Physics</b> · Mechanics, Electricity and Magnetism</li>
+<li><b>Computer science</b> · Java, C++, Intermediate C++, Data Structures</li></ul></div></div>
+<div class="entry" id="highSchool"><small>High school</small><div><h3>Newark Memorial High School</h3><p class="role">Graduated with honors</p></div></div>
 <section id="skills">
 <h3>Software</h3><p>Swift, SwiftUI, C++, React, Node.js</p>
 <h3>Tools & frameworks</h3><p>Xcode, GitHub, CloudKit, PDFKit</p>
@@ -561,11 +579,11 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
         link: "https://github.com/AdityaDave2008/heavy-duty-textbook-stand#readme", linkText: "View CAD and printable files"
       },
       {
-        title: "KairoAI", category: "Software", status: "In progress",
-        subtitle: "AI sports coaching idea",
-        summary: "I’m planning a coaching app that gives athletes feedback during practice.",
+        title: "KairoAI", category: "Apps", status: "In progress",
+        subtitle: "AI sports coaching",
+        summary: "I’m developing an app that turns an athlete’s practice observations into a specific adjustment to try next.",
         tags: ["AI", "App design", "Sports", "UX"],
-        details: ["Starting with a single coaching feature.", "Exploring how players can judge whether a suggestion helped."],
+        details: ["I’m starting with one repeatable coaching task before expanding to other sports.", "Exploring how players can judge whether a suggestion helped."],
         plan: ["Build one working feedback feature", "Let a small group try it", "Improve it from their feedback"]
       },
       {
@@ -610,7 +628,16 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
         tags: ["ESP32", "Raspberry Pi", "Sensors", "OpenCV"],
         details: ["Interested in connecting hardware with software and testing the results."],
         plan: ["Choose one problem to solve", "Pick the hardware", "Build a small prototype and test it"]
-      }
+      },
+      {title:"Using Matrices to Solve Electrical Circuits",category:"Research",status:"Completed",
+       subtitle:"A comparison of substitution and Gaussian elimination",
+       summary:"For my linear algebra honors paper, I solved the same three-node and five-node circuits two ways.",
+       details:["I used Ohm’s law and Kirchhoff’s current law to write the node equations, then checked the voltages by calculating currents.","Both methods gave the same voltages. With five nodes, the matrix made it easier to track the equations."],
+       tags:["Linear algebra","Nodal analysis","Gaussian elimination"],link:"https://docs.google.com/document/d/1FY-6nsriaMYo-0GLCtwym9hUUeqKl9Hv/view",linkText:"Read the paper"},
+      {title:"Wovira",category:"Apps",status:"In progress",subtitle:"A digital wardrobe for iPhone",
+       summary:"I’m building an iPhone app that suggests outfits from clothes you already own.",
+       details:["The app isolates garments from photos and organizes them in a digital wardrobe.","I’m combining AI outfit suggestions with a rotating 3D avatar for outfit previews."],
+       tags:["SwiftUI","RealityKit","Image processing","AI styling"]}
     ];
 
 
@@ -714,12 +741,14 @@ function visual(p,i){
  const art=[
  '<svg width="116" height="92" aria-hidden="true"><use href="#ad"/></svg><b>TAPELLE</b><span>Keyboard design · Interactive illustration</span>',
  '',
- glyph('<circle cx="28" cy="31" r="17"/><path d="M19 29H19.2M27 24H27.2M34 31H34.2M26 36H26.2M22 49H34M28 49V59M48 9 54 3M51 20H60"/>')+'<strong>01</strong><b>Sports coaching feedback</b><span>Early design concept</span>',
+ glyph('<circle cx="28" cy="31" r="17"/><path d="M19 29H19.2M27 24H27.2M34 31H34.2M26 36H26.2M22 49H34M28 49V59M48 9 54 3M51 20H60"/>')+'<strong>01</strong><b>Sports coaching feedback</b><span>Early prototype</span>',
  glyph('<path d="M31 10C5 -2 5 23 12 32S16 58 23 57 25 36 32 36 34 57 41 57 45 40 52 32 60 -3 31 10ZM21 16Q26 13 33 18"/>')+'<strong>Odontiv</strong><b>Inventory tracking</b><span>Supplies, receipts and costs</span>',
  glyph('<path d="M15 37C-2 33 4 10 19 15 23 1 41 1 45 15 61 10 67 33 49 37V55H15ZM15 46H49M25 38 22 29M39 38 42 29"/>')+'<strong>Chef’s Ledger</strong><b>Low stock ↓</b><span>Plan the next shopping trip</span>',
  '<strong>3 of 10</strong><b>Labels disagreed</b><span>California ballot measures reviewed</span>',
  '<div class="leds"></div><b>NeoPixel Lightsaber</b><span>Arduino Nano · C++ · In progress</span>',
- '<strong>Sensor →</strong><b>Microcontroller → Data</b><span>Proposed system</span>'
+ '<strong>Sensor →</strong><b>Microcontroller → Data</b><span>Proposed system</span>',
+ '<strong>Ax = b</strong><b>3 and 5 nodes</b><span>Linear algebra honors paper · Fall 2026</span>',
+ glyph('<path d="M22 10L7 18 3 31 15 35 17 29V55H47V29L49 35 61 31 57 18 42 10Q32 24 22 10Z"/>')+'<b>Wovira</b><span>Digital wardrobe · 3D previews</span>'
  ];
  return `<aside class="visual">${i===1?gallery():art[i]}
  ${p.link?'<a class="pill" href="'+p.link+'" target="_blank" rel="noopener">'+(p.category==='Apps'?'Open App Store':p.linkText)+' <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a>':''}
@@ -728,7 +757,7 @@ function visual(p,i){
 function filter(category){
  for(const b of $('.filters').children)b.setAttribute('aria-pressed',b.textContent===category);
  $('#list').replaceChildren();
- for(const i of [0,3,1,5,4,6,2,7]){
+ for(const i of [0,3,1,5,4,6,2,9,8,7]){
  const p=projects[i];
  if(category!=='All'&&category!==p.category)continue;
  const d=document.createElement('details');
@@ -747,7 +776,7 @@ function filter(category){
  if(i===0)$('#replay').onclick=()=>showPanel('story');
  }
 }
-for(const category of ['All','Apps','Hardware','Research','Software']){
+for(const category of ['All','Apps','Hardware','Research']){
  const b=document.createElement('button');b.textContent=category;b.onclick=()=>filter(category);$('.filters').append(b);
 }
 filter('All');
@@ -1052,20 +1081,24 @@ function paintSignals(time,still=false){
   }
  });
  ink.globalAlpha=1;
- const y=300-246*Math.cos(time*.00073);
+ const y=300-246*Math.cos(time*.00073),xScan=300+261*Math.sin(time*.00057);
  if(!still){
   const band=ink.createLinearGradient(0,y-28,0,y+28);
   band.addColorStop(0,'#ffae2500');band.addColorStop(.5,'#ffb22d77');band.addColorStop(1,'#ffae2500');
   ink.fillStyle=band;ink.fillRect(0,y-28,600,56);
-  ink.fillStyle='#fff1ad';ink.fillRect(0,y-1,600,2);
+  const vertical=ink.createLinearGradient(xScan-24,0,xScan+24,0);
+  vertical.addColorStop(0,'#ffae2500');vertical.addColorStop(.5,'#ffb22d66');vertical.addColorStop(1,'#ffae2500');
+  ink.fillStyle=vertical;ink.fillRect(xScan-24,0,48,600);
+  ink.fillStyle='#fff1ad';ink.fillRect(0,y-1,600,2);ink.fillRect(xScan-1,0,2,600);
+  ink.drawImage(glow,xScan-16,y-16,32,32);
  }
  ink.globalCompositeOperation='destination-in';
  ink.drawImage(silhouette,0,0);
  ink.restore();
  if(!still){
-  ink.fillStyle='#ffd87a55';ink.fillRect(25,y,550,1);
+  ink.fillStyle='#ffd87a55';ink.fillRect(25,y,550,1);ink.fillRect(xScan,25,1,550);
   ink.fillStyle='#ffe39c';
-  for(const x of [25,574])ink.fillRect(x,y-4,2,9);
+  for(const x of [25,574]){ink.fillRect(x,y-4,2,9);ink.fillRect(xScan-4,x,9,2)}
  }
 }
 function pulses(time){
@@ -1097,14 +1130,14 @@ document.addEventListener('keydown',e=>{
  if(menu){dismissMenus();menu.querySelector('summary').focus()}
 });
 function showPanel(which){
- const topic=which==='about'?'experience':which;
+ const topic=which==='about'?'intro':which;
  const options=[...document.querySelectorAll('.bioNav button')];
  const selected=options.find(btn=>btn.dataset.open===topic);
  if(selected){
   which='about';
   $('#bioTitle').textContent=selected.textContent;
   for(const btn of options)btn.setAttribute('aria-pressed',String(btn===selected));
-  for(const group of document.querySelectorAll('.bioGrid > *'))group.hidden=(group.id||'experience')!==topic;
+  for(const group of document.querySelectorAll('.bioGrid > *'))group.hidden=(group.id==='highSchool'?'education':group.id||'experience')!==topic;
  }
  for(const el of detail.querySelectorAll(':scope > section,:scope > footer'))el.hidden=el.id!==which&&!(which==='contact'&&el.tagName==='FOOTER');
  if(!detail.open){detail.showModal();syncPulses()}
@@ -1122,15 +1155,19 @@ document.addEventListener('click',e=>{
  const anchor=e.target.closest('a[href^="#"]');
  if(anchor){e.preventDefault();if(anchor.hash==='#top'){detail.close();seek(0)}else showPanel(anchor.hash.slice(1))}
 });
+const today=new Date();
+const months=(today.getFullYear()-2023)*12+today.getMonth()-4;
+const duration=Math.floor(months/12)+' years'+(months%12?' '+months%12+' month'+(months%12===1?'':'s'):'');
+$('#tenure').textContent=duration;
 const chapters=[
  [['Introduction','Aditya Dave','I build hardware, write software, and investigate where AI goes wrong.','About me','about'],['Education','Electrical & Computer Engineering','I study at De Anza and Ohlone colleges. I’m transferring in Fall 2027.','My education','education']],
- [['Hardware','Textbook stand','I 3D printed a stand that holds my physics book open without screws.','Explore the build',1],['Design','TAPELLE','I explored how changing a keycap’s shape could make room for longer nails.','Try the keycap','story']],
- [['iPad apps','Odontiv','Track dental supplies, monitor costs, and check expiration dates.','View app',3],['iPad apps','Chef’s Ledger','Track kitchen supplies, build shopping lists, and get low-stock alerts.','View app',4]],
- [['AI research','ClearPolicy','I checked 10 ballot measures against official results and found 3 label errors.','Read findings',5],['Electronics · In progress','NeoPixel Lightsaber','I’m building a lightsaber and programming its blade in C++ on an Arduino Nano.','See the build',6]],
- [['Product leadership','BTGH','I led two interns in designing how athletes sign up for events.','My experience','experience'],['Teaching','Water safety','I teach swimmers by finding different ways to explain the same skill.','Certifications','certifications']],
- [['Next steps','Summer 2027','I’m looking for internships and research in software, AI, and electronics.','Get in touch','contact'],['Portfolio','All projects','Explore eight projects, from published iPad apps to hardware prototypes.','Open projects','work']]
+ [['Hardware','Textbook stand','I 3D printed a stand that holds my physics book open without screws.','Explore the build',1],['Electronics · In progress','NeoPixel Lightsaber','I’m programming a lightsaber blade in C++ using an Arduino Nano.','See the build',6],['Design','TAPELLE','A keycap designed for longer nails.',0],['Planned','Embedded sensors','A camera and sensor prototype.',7]],
+ [['iPad apps','Odontiv','Track dental supplies, monitor costs, and check expiration dates.','View app',3],['iPad apps','Chef’s Ledger','Track kitchen supplies, build shopping lists, and get low-stock alerts.','View app',4],['In development','Wovira','AI outfit ideas from your own wardrobe.',9],['In development','KairoAI','Personal coaching feedback for athletes.',2]],
+ [['AI research','ClearPolicy','I checked 10 ballot measures against official results and found 3 label errors.','Read findings',5],['Linear algebra · Honors','Circuit analysis','I compared substitution and Gaussian elimination on three-node and five-node circuits.','Explore the paper',8]],
+ [['Product leadership','BTGH','I led two interns in designing how athletes sign up for events.','My experience','experience'],['Since May 2023','Lifeguard & Water Safety Instructor','I’ve made about eight rescues at Silliman, where I also teach swimming.','My experience','experience']],
+ [['Next steps','Summer 2027','I’m looking for internships and research in software, AI, and electronics.','Get in touch','contact'],['Portfolio','All projects','Explore ten projects, from published iPad apps to hardware prototypes.','Open projects','work']]
 ];
-const stops=[[30,64,4,5],[61,29,6,3],[38,69,3,7],[67,36,5,4],[34,58,7,3],[57,32,3,6]];
+const stops=[[30,64,4,5],[54,42,5,4],[46,52,4,5],[67,36,5,4],[34,58,7,3],[57,32,3,6]];
 const cards=[...document.querySelectorAll('#panels article')];
 const compact=matchMedia('(max-width:830px) and (orientation:portrait)');
 let page=-1,request=0,lastAngle=-1;
@@ -1183,6 +1220,12 @@ function updateMind(){
    const [label,title,copy,action,key]=chapters[i][j];
    const tag=i===0&&j===0?'h1':'h2';
    card.innerHTML=`<small>${label}</small><${tag}>${tag==='h1'?title.replace(' Dave',' <span>Dave</span>'):title}</${tag}><p>${copy}</p><button data-${typeof key==='number'?'project':'open'}="${key}">${action}</button>`;
+  });
+  chapters[i].slice(2).forEach(([type,name,description,id],j)=>{
+   const extra=document.createElement('button');
+   extra.className='moreProject';extra.dataset.project=id;
+   extra.innerHTML='<span>'+type+'</span><strong>'+name+' ↗</strong><em>'+description+'</em>';
+   cards[j].append(extra);
   });
   [...$('#dots').children].forEach((b,k)=>b.setAttribute('aria-current',i===k));
   $('#prev').disabled=i===0;$('#next').disabled=i===max;
