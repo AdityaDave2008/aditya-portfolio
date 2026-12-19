@@ -395,20 +395,20 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 .bioNav button{color:#bbb;padding:10px 0;font-size:clamp(13px,1.5vw,16px);border-bottom:2px solid transparent}
 .bioNav button[aria-pressed=true],.bioNav button:hover{color:#ffcf79;border-color:currentColor}
 #about .bioGrid{grid-template-columns:1fr;gap:0}
-#about .entry,#skills,#certifications{display:grid;grid-template-columns:minmax(155px,30%) 1fr;gap:0 24px;align-items:baseline;background:none;border:0;padding:0}
+#about .entry,#skills{display:grid;grid-template-columns:minmax(155px,30%) 1fr;gap:0 24px;align-items:baseline;background:none;border:0;padding:0}
 #about .entry{padding:22px 0;border-bottom:1px solid var(--line)}
 #about .entry>small,#detail .testnote small,#about>small{color:#edc27b}
-#skills>*,#certifications>*{padding:21px 0;line-height:1.5;font-size:clamp(15px,1.55vw,19px);background:none}
-#skills p,#certifications p{color:#ccc}
-#skills h3,#certifications h3{position:relative;color:#fff}
-:is(#skills,#certifications) h3:not(:first-child):before{content:'';position:absolute;top:0;left:0;width:333.333%;height:1px;background:#ffffff19}
+#skills>*>*{padding:21px 0;line-height:1.5;font-size:clamp(15px,1.55vw,19px);background:none}
+#skills p p{color:#ccc}
+#skills h3 h3{position:relative;color:#fff}
+:is(#skills) h3:not(:first-child):before{content:'';position:absolute;top:0;left:0;width:333.333%;height:1px;background:#ffffff19}
 .testnote{border-left:2px solid #edc27b;margin:18px 0;padding-left:14px}
 .testnote p{margin-top:5px}
 @media(max-width:680px){
- #about .entry,#skills,#certifications{grid-template-columns:1fr}
- #skills h3,#certifications h3{padding:15px 0 4px}
- #skills p,#certifications p{padding:0 0 15px}
- :is(#skills,#certifications) h3:not(:first-child):before{width:100%}
+ #about .entry,#skills{grid-template-columns:1fr}
+ #skills h3 h3{padding:15px 0 4px}
+ #skills p p{padding:0 0 15px}
+ :is(#skills) h3:not(:first-child):before{width:100%}
  .bioNav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:12px}
  .bioNav button{text-align:left}
 }
@@ -433,6 +433,29 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
  #panels article:has(.moreProject) :is(small,h2,p){grid-column:1/-1}
  #panels article button.moreProject{padding:0}
 }
+#certifications{min-width:0;padding-top:15px}
+.credLayout,.courseGroups{display:grid;grid-template-columns:1fr 1.22fr;gap:clamp(16px,3vw,42px)}
+#certifications h3{font-size:clamp(19px,2vw,24px);margin:0 0 15px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#credList button{display:flex;align-items:center;text-align:left;gap:14px;width:100%;padding:12px 8px;border-bottom:1px solid var(--line);font-size:15px}
+#credList button:before{content:'';width:6px;height:6px;border-radius:50%;background:#555;flex:none}
+#credList [aria-current=true]{color:#ffda85;background:linear-gradient(90deg,#ffc35c12,transparent)}
+#credList [aria-current=true]:before{background:#ffda85;box-shadow:0 0 10px #ffb638}
+#credDeck{border:1px solid #e8bd693d;background:radial-gradient(ellipse at top,#2b200e,#10100f 75%);border-radius:16px;display:grid;grid-template-rows:1fr auto;touch-action:pan-y pinch-zoom}
+#credSlide{text-align:center;display:grid;justify-items:center;align-content:center;gap:12px;padding:18px;min-height:230px}
+#credSlide strong{font-size:clamp(22px,2.4vw,32px);line-height:1.12;text-wrap:balance;letter-spacing:-.035em}
+#credSlide span,.credControls span{color:#edc27b;letter-spacing:.1em;font:12px monospace;text-transform:uppercase}
+#credSlide img{max-width:100%;height:clamp(170px,30vh,340px);object-fit:contain}
+.credControls{display:flex;align-items:center;justify-content:center;gap:26px;padding:0 0 14px}
+.credControls button{border:1px solid #ffffff40;width:42px;height:42px;border-radius:50%;font-size:20px}
+.credTraining{border-top:1px solid var(--line);padding-top:25px;margin-top:28px;color:#ccc}
+.credTraining h3{color:white}
+.credTraining h3 span{font:13px Arial;color:#ffd582;border:1px solid #ffcc7038;border-radius:20px;padding:5px 11px}
+.courseGroups{grid-template-columns:repeat(3,1fr);gap:22px}
+.courseGroups h4{color:#fff;margin:5px 0 12px;font-size:16px}
+.courseGroups ul{margin:0;padding-left:17px;font-size:15px;line-height:1.42}
+.courseGroups li{margin-bottom:9px}
+.courseGroups li::marker{color:#d2a452}
+@media(max-width:735px){.credLayout,.courseGroups{grid-template-columns:1fr}#credList{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#credList button{font-size:13px;gap:6px;padding:9px 3px}#credSlide{min-height:175px}}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
 <header><nav class="wrap"><button class="logo" data-stop="0" aria-label="Introduction"><svg class="mark"><use href="#ad"/></svg></button>
@@ -533,10 +556,34 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 <h3>Research</h3><p>AI evaluation, user research, technical writing</p>
 </section>
 <section id="certifications">
-<h3>Water safety</h3><p>Water Safety Instructor, Shallow Water Lifeguarding, Waterpark Lifeguarding</p>
-<h3>Emergency response</h3><p>Title 22 first aid, Emergency Oxygen</p>
-<h3>Facility operations</h3><p>Slide and River Operator</p>
-<h3>IBM SkillsBuild</h3><p>Completed courses in AI, data, IT, and cybersecurity</p>
+<div class="credLayout">
+<div><h3>Earned certifications</h3><div id="credList"></div></div>
+<div id="credDeck" role="region" aria-label="Certification slideshow" aria-roledescription="carousel">
+<div id="credSlide" aria-live="polite" aria-atomic="true"></div>
+<div class="credControls"><button aria-label="Previous certification">←</button><span id="credCount"></span><button aria-label="Next certification">→</button></div>
+</div></div>
+<div class="credTraining"><h3>LinkedIn Learning <span>In progress · 14 courses</span></h3>
+<div class="courseGroups">
+<div><h4>Electronics & PCB design</h4><ul>
+<li>Learning Soldering for Electronics</li>
+<li>Learning Altium</li>
+<li>Learning PCB Design with OrCAD</li>
+<li>Electronics Foundations: Fundamentals</li>
+<li>Electronics Foundations: Basic Circuits</li>
+<li>Electronics Foundations: Semiconductor Devices</li>
+</ul></div>
+<div><h4>Arduino & embedded systems</h4><ul>
+<li>Learning Arduino: Foundations</li>
+<li>Learning Arduino: Interfacing with Hardware</li>
+<li>Learning Arduino: Interfacing with Analog Devices</li>
+<li>Introduction to Embedded Systems with Rust</li>
+</ul></div>
+<div><h4>MATLAB & numerical methods</h4><ul>
+<li>Learning MATLAB</li><li>MATLAB Essential Training</li><li>Accelerated MATLAB</li>
+<li>Programming Foundations: Numerical Mathematics and Calculations</li>
+</ul></div>
+</div></div>
+<div class="credTraining"><h3>IBM SkillsBuild <span>Completed coursework</span></h3>AI, data, IT, and cybersecurity</div>
 </section>
 </div></section>
 <section id="contact" class="wrap block"><small>Contact</small><h2>Let’s build something<em>.</em></h2><p>I’m looking for summer 2027 internships and research opportunities in software, electronics, and AI.</p><div class="row"><a class="pill" href="mailto:realmwonders36@gmail.com">realmwonders36@gmail.com <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2H14V13" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div></section>
@@ -1048,6 +1095,49 @@ function brainImage(canvas,angle){
  if(motionPreference.matches)paintSignals(0,true);
 }
 const detail=$('#detail');
+{
+// Optional third field holds the path to the actual credential image.
+const credentials=[
+ ['Water Safety Instructor','Water safety'],
+ ['Shallow Water Lifeguarding','Water safety'],
+ ['Waterpark Lifeguarding','Water safety'],
+ ['Title 22 First Aid','Emergency response'],
+ ['Emergency Oxygen','Emergency response'],
+ ['Slide and River Operator','Facility operations']
+];
+const deck=$('#credDeck'),slide=$('#credSlide'),list=$('#credList');
+const icons=[
+ '<path d="M5 42q7-7 14 0t14 0t14 0t13 0M5 52q7-7 14 0t14 0t14 0t13 0M14 36l15-14-12-9 10-6M29 22l15 13"/><circle cx="46" cy="20" r="7"/>',
+ '<path d="M23 7h18v16h16v18H41v16H23V41H7V23h16Z"/><path d="M12 32h12l4-6 6 12 4-6h14"/>',
+ '<path d="M8 52h48M11 43h10c18 0 9-26 28-26h6M11 35h8c10 0 6-26 30-26h6M51 18v34M42 22v30M42 32h9m-9 9h9"/>'
+];
+let current=0,startX=null;
+function select(index){
+ current=(index+credentials.length)%credentials.length;
+ const [title,area,src]=credentials[current];
+ [...list.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
+ slide.replaceChildren();
+ function renderIcon(){
+ slide.innerHTML='<svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#ffd582" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[current<3?0:current<5?1:2]+'</svg><span>'+area+'</span><strong>'+title+'</strong>';
+ }
+ if(src){
+ const img=new Image();img.alt=title+' certificate';img.onerror=()=>{if(img.isConnected)renderIcon()};img.src=src;slide.append(img);
+ }else renderIcon();
+ $('#credCount').textContent='0'+(current+1)+' / 0'+credentials.length;
+ if(!motionPreference.matches)slide.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240});
+}
+credentials.forEach(([title],i)=>{const button=document.createElement('button');button.textContent=title;button.onclick=()=>select(i);list.append(button)});
+deck.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>select(current+(i?1:-1)));
+deck.onpointerdown=e=>{startX=e.clientX};
+deck.onpointercancel=()=>{startX=null};
+deck.onpointerup=e=>{if(startX!==null&&Math.abs(e.clientX-startX)>40)select(current+(e.clientX<startX?1:-1));startX=null};
+$('#certifications').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();select(current+(e.key==='ArrowRight'?1:-1));
+ if(list.contains(e.target))list.children[current].focus();
+};
+select(0);
+}
 const tracks=[],flow=$('#flow'),ink=flow.getContext('2d');
 const glow=document.createElement('canvas');
 glow.width=glow.height=32;
