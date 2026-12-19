@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 :root{--bg:#ffffff;--ink:#09213b;--dim:#435e76;--blue:#0064b7;--line:#153d6426;--glass:#ffffffe6;color-scheme:light}
 .dark{--bg:#061b2c;--ink:#f0faff;--dim:#b7d4eb;--blue:#80cdff;--line:#ffffff33;--glass:#061b2ce6;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+body{letter-spacing:.012em;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
 a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}
 button{background:none;border:0;padding:0}
 a:hover,button:hover{color:var(--blue)}
@@ -16,7 +16,7 @@ a:hover,button:hover{color:var(--blue)}
 header{position:fixed;top:0;width:100%;background:var(--glass);backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid var(--line)}
 nav,.row,footer,.filters{display:flex;align-items:center;gap:26px}
 nav{height:72px;font-size:14px;font-weight:600}
-.logo{margin-right:auto;display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:-.6px}
+.logo{margin-right:auto;display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:normal}
 .mark{width:40px;height:32px}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:19px;background:var(--ink);color:var(--bg);padding:14px 23px;border-radius:40px;font-size:15px;font-weight:600;transition:.25s}
 .pill:hover{background:#0068c6;color:white;transform:translateY(-2px)}
@@ -30,10 +30,10 @@ small,.label{font:600 12px/1.5 monospace;letter-spacing:1.35px;text-transform:up
 .label{display:flex;align-items:center;gap:12px}
 .label:before{content:'';width:28px;height:2px;background:currentColor}
 h1,h2,h3,p{margin:0}
-h1{font-size:min(9.6vw,152px);line-height:.87;letter-spacing:-.083em;margin: .21em 0 .24em -.055em}
+h1{font-size:min(9.6vw,152px);line-height:.87;letter-spacing:normal;margin: .21em 0 .24em -.055em}
 em{color:var(--blue);font-style:normal}
 p{color:var(--dim);max-width:46ch}
-.copy p{font-size:clamp(18px,1.5vw,23px);line-height:1.45;letter-spacing:-.025em;max-width:37ch}
+.copy p{font-size:clamp(18px,1.5vw,23px);line-height:1.45;letter-spacing:normal;max-width:37ch}
 .row{margin-top:32px;font-weight:600;font-size:15px}
 #device{position:absolute;left:75%;top:51%;width:min(51vw,76svh,820px);transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
 #float{animation:float 6s ease-in-out infinite}
@@ -44,7 +44,7 @@ p{color:var(--dim);max-width:46ch}
 #steps{display:flex;gap:6px}
 #steps button{width:34px;height:36px;background:linear-gradient(var(--line),var(--line)) center/100% 3px no-repeat}
 #steps [aria-current=true]{background-image:linear-gradient(var(--blue),var(--blue))}
-h2{font-size:clamp(44px,5.6vw,88px);line-height:1;letter-spacing:-.07em;margin:20px 0 30px}
+h2{font-size:clamp(44px,5.6vw,88px);line-height:1;letter-spacing:normal;margin:20px 0 30px}
 [hidden]{display:none!important}
 .block{padding:100px 0;border-top:1px solid var(--line);scroll-margin-top:50px}
 .filters{gap:8px;flex-wrap:wrap;margin-bottom:40px}
@@ -52,7 +52,7 @@ h2{font-size:clamp(44px,5.6vw,88px);line-height:1;letter-spacing:-.07em;margin:2
 .filters [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .item,.entry{width:100%;display:grid;grid-template-columns:18% 1fr 22% 40px;align-items:center;text-align:left;border-top:1px solid var(--line);padding:28px 0;transition:.25s}
 .item:hover{padding-left:12px}
-strong,h3{font-size:clamp(23px,2.3vw,36px);letter-spacing:-.045em;line-height:1.16}
+strong,h3{font-size:clamp(23px,2.3vw,36px);letter-spacing:normal;line-height:1.16}
 .item span{color:var(--dim);font-size:14px}
 .item b{font-size:26px;text-align:center}
 .entry{scroll-margin-top:80px;grid-template-columns:25% 1fr;align-items:start;gap:12px}
@@ -109,7 +109,7 @@ details[open]>summary:after{transform:translateY(1px) rotate(225deg)}
 .info p{margin:16px 0;max-width:60ch}
 .info .tag{font-size:12px;padding:6px 11px}
 .visual{background:radial-gradient(ellipse at top right,#48bfff44,transparent 75%),var(--ice);border:1px solid var(--line);border-radius:24px;padding:32px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:295px;text-align:center}
-.visual strong{font-size:clamp(30px,4vw,62px);color:var(--blue);letter-spacing:-.065em}
+.visual strong{font-size:clamp(30px,4vw,62px);color:var(--blue);letter-spacing:normal}
 .visual span{font-size:14px;color:var(--dim)}
 .visual img{width:100%;max-height:310px;object-fit:contain;border-radius:14px}
 .visual .pill{margin-top:17px;font-size:14px}
@@ -248,8 +248,8 @@ nav .pill:hover,.pill:hover{background:white;color:black}
 @keyframes spark{0%,10%{stroke-dashoffset:10;opacity:0}18%{opacity:1}79%,100%{stroke-dashoffset:-101;opacity:0}}
 #panels article{position:absolute;width:min(23vw,332px);padding:clamp(18px,2vw,32px);border-radius:16px;background:linear-gradient(125deg,#141414f7,#080808f7);border:1px solid #ffffff29;transform:translateY(-50%);box-shadow:0 10px 40px #0006}
 #panels small{font:500 12px/1.5 monospace;letter-spacing:.13em;color:#ddd}
-#panels h1,#panels h2{font-size:clamp(24px,2.35vw,38px);letter-spacing:-.045em;line-height:1.06;margin:12px 0}
-#panels h1{font-size:clamp(38px,4.7vw,82px);letter-spacing:-.068em}
+#panels h1,#panels h2{font-size:clamp(24px,2.35vw,38px);letter-spacing:normal;line-height:1.06;margin:12px 0}
+#panels h1{font-size:clamp(38px,4.7vw,82px);letter-spacing:normal}
 #panels p{font-size:clamp(15px,1.15vw,18px);line-height:1.5;color:#ddd}
 #panels button{margin-top:18px;border-bottom:1px solid #fff7;font-size:14px;padding-bottom:2px;font-weight:600}
 .timeline,#dots{display:flex;align-items:center;justify-content:center;gap:8px}
@@ -338,7 +338,7 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 #dots button{font-weight:500}
 @media(min-width:1000px) and (min-height:620px){
  #panels article{width:min(24vw,395px);padding:1.3vw}
- #panels h1{font-size:clamp(62px,6.2vw,110px);line-height:.91;letter-spacing:-.072em;margin:21px 0}
+ #panels h1{font-size:clamp(62px,6.2vw,110px);line-height:.91;letter-spacing:normal;margin:21px 0}
  #panels h2{margin:16px 0}
  #panels button{margin-top:22px}
  .timeline{bottom:6vh}
@@ -371,7 +371,7 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 #panels article button{justify-self:start;min-height:28px}
 #panels article small{letter-spacing:.12em;font-size:clamp(10px,.8vw,12px)}
 #panels article h2{font-size:min(2.46vw,40px);line-height:1.08}
-#panels article h1{font-size:min(4.45vw,72px);line-height:.92;letter-spacing:-.055em}
+#panels article h1{font-size:min(4.45vw,72px);line-height:.92;letter-spacing:normal}
 #panels article p{font-size:clamp(14px,1.18vw,19px);line-height:1.48;color:#d5d3ce}
 #panels article h1 span{display:block}
 @media(min-width:831px),(orientation:landscape){
@@ -421,7 +421,7 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 #panels article button.moreProject{border:0;border-top:1px solid #ffd48144;width:100%;text-align:left;padding:14px 0 0;display:grid;gap:6px}
 #panels .moreProject:after{display:none}
 .moreProject span{color:#edc27b;font:10px monospace;letter-spacing:.12em;text-transform:uppercase}
-.moreProject strong{font-size:clamp(18px,1.75vw,29px);letter-spacing:-.04em}
+.moreProject strong{font-size:clamp(18px,1.75vw,29px);letter-spacing:normal}
 .moreProject em{color:#ccc;font:400 clamp(14px,1.05vw,17px)/1.42 Arial,sans-serif}
 @media(max-width:830px),(max-height:640px){
  #panels article button.moreProject{padding:4px 0 0;border:0;color:#ffd481}
@@ -442,7 +442,7 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 #credList [aria-current=true]:before{background:#ffda85;box-shadow:0 0 10px #ffb638}
 #credDeck{border:1px solid #e8bd693d;background:radial-gradient(ellipse at top,#2b200e,#10100f 75%);border-radius:16px;display:grid;grid-template-rows:1fr auto;touch-action:pan-y pinch-zoom}
 #credSlide{text-align:center;display:grid;justify-items:center;align-content:center;gap:12px;padding:18px;min-height:230px}
-#credSlide strong{font-size:clamp(22px,2.4vw,32px);line-height:1.12;text-wrap:balance;letter-spacing:-.035em}
+#credSlide strong{font-size:clamp(22px,2.4vw,32px);line-height:1.12;text-wrap:balance;letter-spacing:normal}
 #credSlide span,.credControls span{color:#edc27b;letter-spacing:.1em;font:12px monospace;text-transform:uppercase}
 #credSlide img{max-width:100%;height:clamp(170px,30vh,340px);object-fit:contain}
 .credControls{display:flex;align-items:center;justify-content:center;gap:26px;padding:0 0 14px}
