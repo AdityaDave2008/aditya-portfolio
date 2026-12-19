@@ -456,6 +456,12 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 .courseGroups li{margin-bottom:9px}
 .courseGroups li::marker{color:#d2a452}
 @media(max-width:735px){.credLayout,.courseGroups{grid-template-columns:1fr}#credList{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#credList button{font-size:13px;gap:6px;padding:9px 3px}#credSlide{min-height:175px}}
+#credSlide a{display:grid;gap:15px;width:100%;min-width:0;margin:0}
+#credSlide img{display:block;width:100%;height:auto;border-radius:5px;background:white}
+#credSlide,#credDeck{min-width:0}
+#credSlide{min-height:0;padding:14px}
+.facilityCert{color:#ccc;padding:12px 8px;font-size:15px}
+@media(max-width:735px){.facilityCert{font-size:13px;padding:9px 3px}}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="ad" viewBox="0 0 100 70"><path fill="currentColor" fill-rule="evenodd" d="M0 64 29 6H45L64 64H47L36 26 18 64ZM50 6H70C110 6 110 64 71 64L66 48H71C89 48 89 22 70 22H55Z"/></symbol></svg>
 <header><nav class="wrap"><button class="logo" data-stop="0" aria-label="Introduction"><svg class="mark"><use href="#ad"/></svg></button>
@@ -557,7 +563,7 @@ nav.wrap{height:46px}#panels article{width:26%;padding:10px}
 </section>
 <section id="certifications">
 <div class="credLayout">
-<div><h3>Earned certifications</h3><div id="credList"></div></div>
+<div><h3>Earned certifications</h3><div id="credList"></div><div class="facilityCert">Slide and River Operator</div></div>
 <div id="credDeck" role="region" aria-label="Certification slideshow" aria-roledescription="carousel">
 <div id="credSlide" aria-live="polite" aria-atomic="true"></div>
 <div class="credControls"><button aria-label="Previous certification">←</button><span id="credCount"></span><button aria-label="Next certification">→</button></div>
@@ -1096,41 +1102,40 @@ function brainImage(canvas,angle){
 }
 const detail=$('#detail');
 {
-// Optional third field holds the path to the actual credential image.
 const credentials=[
- ['Water Safety Instructor','Water safety'],
- ['Shallow Water Lifeguarding','Water safety'],
- ['Waterpark Lifeguarding','Water safety'],
- ['Title 22 First Aid','Emergency response'],
- ['Emergency Oxygen','Emergency response'],
- ['Slide and River Operator','Facility operations']
+ ['Water Safety Instructor','images/cert12.png'],
+ ['Shallow Water Lifeguarding','images/cert5.png'],
+ ['Waterpark Skills','images/cert1.png'],
+ ['Title 22 First Aid','images/cert6.png'],
+ ['Administering Emergency Oxygen','images/cert4.png']
 ];
 const deck=$('#credDeck'),slide=$('#credSlide'),list=$('#credList');
-const icons=[
- '<path d="M5 42q7-7 14 0t14 0t14 0t13 0M5 52q7-7 14 0t14 0t14 0t13 0M14 36l15-14-12-9 10-6M29 22l15 13"/><circle cx="46" cy="20" r="7"/>',
- '<path d="M23 7h18v16h16v18H41v16H23V41H7V23h16Z"/><path d="M12 32h12l4-6 6 12 4-6h14"/>',
- '<path d="M8 52h48M11 43h10c18 0 9-26 28-26h6M11 35h8c10 0 6-26 30-26h6M51 18v34M42 22v30M42 32h9m-9 9h9"/>'
-];
 let current=0,startX=null;
 function select(index){
  current=(index+credentials.length)%credentials.length;
- const [title,area,src]=credentials[current];
+ const [title,src]=credentials[current];
  [...list.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
  slide.replaceChildren();
- function renderIcon(){
- slide.innerHTML='<svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#ffd582" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[current<3?0:current<5?1:2]+'</svg><span>'+area+'</span><strong>'+title+'</strong>';
- }
- if(src){
- const img=new Image();img.alt=title+' certificate';img.onerror=()=>{if(img.isConnected)renderIcon()};img.src=src;slide.append(img);
- }else renderIcon();
+ const link=document.createElement('a');
+ link.href=src;link.target='_blank';link.rel='noopener';
+ const img=new Image();
+ img.alt=title+' certificate issued to Aditya Dave by the American Red Cross';
+ img.src=src;img.draggable=false;
+ link.append(img);
+ const caption=document.createElement('span');
+ caption.textContent='View full size ↗';
+ link.append(caption);
+ slide.append(link);
  $('#credCount').textContent='0'+(current+1)+' / 0'+credentials.length;
  if(!motionPreference.matches)slide.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240});
 }
 credentials.forEach(([title],i)=>{const button=document.createElement('button');button.textContent=title;button.onclick=()=>select(i);list.append(button)});
 deck.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>select(current+(i?1:-1)));
-deck.onpointerdown=e=>{startX=e.clientX};
+let dragged=false;
+deck.onpointerdown=e=>{startX=e.clientX;dragged=false};
+deck.addEventListener('click',e=>{if(dragged&&e.detail){e.preventDefault();e.stopPropagation()}},true);
 deck.onpointercancel=()=>{startX=null};
-deck.onpointerup=e=>{if(startX!==null&&Math.abs(e.clientX-startX)>40)select(current+(e.clientX<startX?1:-1));startX=null};
+deck.onpointerup=e=>{if(startX!==null&&Math.abs(e.clientX-startX)>40){dragged=true;select(current+(e.clientX<startX?1:-1))}startX=null};
 $('#certifications').onkeydown=e=>{
  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();select(current+(e.key==='ArrowRight'?1:-1));
